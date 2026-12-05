@@ -346,3 +346,6 @@ As escolhas ficam guardadas para a vez seguinte.
 ## V7.7.4
 - Actualizar peças: novo botão "Mostrar apenas as faltas", por cima de "Recomeçar contagem". Mostra só as peças que ainda faltam (as por contar também contam como faltas), também as das minifiguras.
 - Enquanto contas, as peças ficam na lista; ao tocares outra vez no botão ("Actualizar as faltas") saem as que já estão completas. "Mostrar todas" volta à lista inteira.
+
+## V7.7.5
+- Corrigido: no modo escuro do telemóvel, o botão "Mostrar apenas as faltas" ficava com letras claras em fundo branco e não se lia.
