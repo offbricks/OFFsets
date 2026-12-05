@@ -113,6 +113,7 @@ button{cursor:pointer}
 #ovParts .dlg{padding-bottom:150px}#partsCancel2,#partsDone2{display:none!important} /* no Gestor de peças os botões são flutuantes */
 .pfabs{position:fixed;right:max(4vw,14px);bottom:18px;display:flex;flex-direction:column;align-items:flex-end;gap:10px;z-index:21}.pfabs>div{display:flex;gap:8px}
 .pfabs .fab{padding:11px 16px;font-size:17px}
+.fab.ptop{position:fixed;left:max(4vw,14px);bottom:18px;z-index:21;width:52px;height:52px;padding:0;font-size:24px;line-height:1}
 .fab.pc{background:var(--card);color:var(--ink);box-shadow:0 5px 0 #8a8a8a,0 8px 20px rgba(0,0,0,.3)}.fab.pc:active{box-shadow:0 2px 0 #8a8a8a}
 .fab.pd{background:var(--g);box-shadow:0 5px 0 #145a2b,0 8px 20px rgba(0,0,0,.3)}.fab.pd:active{box-shadow:0 2px 0 #145a2b}
 footer{max-width:1240px;margin:20px auto 0;padding:12px max(4vw,14px);display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute)}
@@ -495,7 +496,8 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
   <div class="msg" id="partsMsg"></div>
   <div id="partsList" class="flist" style="margin-top:10px"></div>
   <!-- botões flutuantes: sempre visíveis, mesmo com muitas peças -->
-  <div class="pfabs"><div><button type="button" class="fab top" id="pTop" aria-label="Voltar ao topo da lista">↑ Topo</button><button type="button" class="fab top hide" id="pToFigs">↓ Minifiguras</button></div>
+  <button type="button" class="fab top ptop" id="pTop" aria-label="Voltar ao topo da lista" title="Voltar ao topo">↑</button>
+  <div class="pfabs"><div><button type="button" class="fab top hide" id="pToFigs">↓ Minifiguras</button></div>
    <div><button type="button" class="fab pc" data-close id="partsCancel">Cancelar</button><button type="button" class="fab pd" id="partsDone">Concluído</button></div></div>
  </div>
 </div>
@@ -624,7 +626,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V7.7.6';
+const VERSION='V7.7.7';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];

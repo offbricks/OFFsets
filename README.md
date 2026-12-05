@@ -353,3 +353,6 @@ As escolhas ficam guardadas para a vez seguinte.
 ## V7.7.6
 - Gestor de peças: os botões "Cancelar" e "Concluído" passam a ser flutuantes (sempre visíveis no fundo do ecrã, como o "+ Adicionar set").
 - Novos botões flutuantes "↑ Topo" (volta ao início da lista) e "↓ Minifiguras" (vai directo ao início da primeira minifigura, útil em sets com muitas peças).
+
+## V7.7.7
+- Gestor de peças: o botão de voltar ao topo passa a ser só uma seta (↑), no canto inferior esquerdo.
