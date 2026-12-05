@@ -359,3 +359,6 @@ As escolhas ficam guardadas para a vez seguinte.
 
 ## V7.7.8
 - Gestor de peças: o botão "↓ Minifiguras" passa para cima, ao lado de "Mostrar apenas as faltas". Em baixo ficam só a seta do topo, "Cancelar" e "Concluído".
+
+## V7.7.9
+- Gestor de peças: os três botões de baixo (seta do topo, "Cancelar" e "Concluído") ficam juntos, centrados por baixo da lista das peças, todos da mesma altura.

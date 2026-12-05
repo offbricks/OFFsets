@@ -111,9 +111,9 @@ button{cursor:pointer}
 .fab{background:var(--r);color:#fff;border:0;border-radius:16px;padding:14px 22px;font:600 18px Fredoka,sans-serif;box-shadow:0 5px 0 #8f0b0c,0 8px 20px rgba(0,0,0,.25);z-index:5}
 .fab:active{transform:translateY(3px);box-shadow:0 2px 0 #8f0b0c}
 #ovParts .dlg{padding-bottom:100px}#partsCancel2,#partsDone2{display:none!important} /* no Gestor de peças os botões são flutuantes */
-.pfabs{position:fixed;right:max(4vw,14px);bottom:18px;display:flex;flex-direction:column;align-items:flex-end;gap:10px;z-index:21}.pfabs>div{display:flex;gap:8px}
-.pfabs .fab{padding:11px 16px;font-size:17px}
-.fab.ptop{position:fixed;left:max(4vw,14px);bottom:18px;z-index:21;width:52px;height:52px;padding:0;font-size:24px;line-height:1}
+.pfabs{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;display:flex;align-items:center;justify-content:center;gap:10px;z-index:21} /* centrados por baixo da lista das peças */
+.pfabs .fab{height:52px;padding:0 18px;font-size:17px}
+.pfabs .fab.ptop{width:52px;height:52px;padding:0;font-size:24px;line-height:1;flex:none}
 .fab.pc{background:var(--card);color:var(--ink);box-shadow:0 5px 0 #8a8a8a,0 8px 20px rgba(0,0,0,.3)}.fab.pc:active{box-shadow:0 2px 0 #8a8a8a}
 .fab.pd{background:var(--g);box-shadow:0 5px 0 #145a2b,0 8px 20px rgba(0,0,0,.3)}.fab.pd:active{box-shadow:0 2px 0 #145a2b}
 footer{max-width:1240px;margin:20px auto 0;padding:12px max(4vw,14px);display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute)}
@@ -496,9 +496,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
   <div class="msg" id="partsMsg"></div>
   <div id="partsList" class="flist" style="margin-top:10px"></div>
   <!-- botões flutuantes: sempre visíveis, mesmo com muitas peças -->
-  <button type="button" class="fab top ptop" id="pTop" aria-label="Voltar ao topo da lista" title="Voltar ao topo">↑</button>
-  <div class="pfabs">
-   <div><button type="button" class="fab pc" data-close id="partsCancel">Cancelar</button><button type="button" class="fab pd" id="partsDone">Concluído</button></div></div>
+  <div class="pfabs"><button type="button" class="fab top ptop" id="pTop" aria-label="Voltar ao topo da lista" title="Voltar ao topo">↑</button><button type="button" class="fab pc" data-close id="partsCancel">Cancelar</button><button type="button" class="fab pd" id="partsDone">Concluído</button></div>
  </div>
 </div>
 
@@ -626,7 +624,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V7.7.8';
+const VERSION='V7.7.9';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
