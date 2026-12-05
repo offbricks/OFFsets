@@ -362,3 +362,6 @@ As escolhas ficam guardadas para a vez seguinte.
 
 ## V7.7.9
 - Gestor de peças: os três botões de baixo (seta do topo, "Cancelar" e "Concluído") ficam juntos, centrados por baixo da lista das peças, todos da mesma altura.
+
+## V7.8.0
+- Actualizar peças: ao tocar em "Concluído" (e em "Gravar" no resumo das peças em falta), a app grava o set e sai da ficha. Já não é preciso tocar também em "Guardar" na ficha. Se faltar escolher alguma coisa na ficha (ex.: número interno), fica na ficha com o aviso.
