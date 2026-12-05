@@ -110,6 +110,11 @@ button{cursor:pointer}
 .fab.top{background:var(--b);box-shadow:0 5px 0 #003a85,0 8px 20px rgba(0,0,0,.25);padding:14px 16px}.fab.top:active{box-shadow:0 2px 0 #003a85}
 .fab{background:var(--r);color:#fff;border:0;border-radius:16px;padding:14px 22px;font:600 18px Fredoka,sans-serif;box-shadow:0 5px 0 #8f0b0c,0 8px 20px rgba(0,0,0,.25);z-index:5}
 .fab:active{transform:translateY(3px);box-shadow:0 2px 0 #8f0b0c}
+#ovParts .dlg{padding-bottom:150px}#partsCancel2,#partsDone2{display:none!important} /* no Gestor de peças os botões são flutuantes */
+.pfabs{position:fixed;right:max(4vw,14px);bottom:18px;display:flex;flex-direction:column;align-items:flex-end;gap:10px;z-index:21}.pfabs>div{display:flex;gap:8px}
+.pfabs .fab{padding:11px 16px;font-size:17px}
+.fab.pc{background:var(--card);color:var(--ink);box-shadow:0 5px 0 #8a8a8a,0 8px 20px rgba(0,0,0,.3)}.fab.pc:active{box-shadow:0 2px 0 #8a8a8a}
+.fab.pd{background:var(--g);box-shadow:0 5px 0 #145a2b,0 8px 20px rgba(0,0,0,.3)}.fab.pd:active{box-shadow:0 2px 0 #145a2b}
 footer{max-width:1240px;margin:20px auto 0;padding:12px max(4vw,14px);display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute)}
 footer .pw{margin-left:auto;margin-right:0;display:flex;align-items:center;gap:6px}
 footer .pw img{height:25px;width:auto;display:block}
@@ -489,7 +494,9 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
   <div class="tools" style="margin-top:0"><input id="qp" type="search" autocomplete="off" placeholder="Procurar peça, cor ou número…" aria-label="Procurar peça"><select id="pFilter" aria-label="Filtro"><option value="">Todas</option><option value="miss">Só as em falta</option><option value="todo">Por contar</option></select><select id="pSort" aria-label="Ordenar"><option value="">Ordem do set</option><option value="cor">Ordenar por cor</option><option value="ref">Ordenar por referência</option><option value="qtd">Ordenar por quantidade</option></select></div>
   <div class="msg" id="partsMsg"></div>
   <div id="partsList" class="flist" style="margin-top:10px"></div>
-  <div class="acts"><span class="sp"></span><button type="button" class="btn" data-close id="partsCancel">Cancelar</button><button type="button" class="btn p" id="partsDone">Concluído</button></div>
+  <!-- botões flutuantes: sempre visíveis, mesmo com muitas peças -->
+  <div class="pfabs"><div><button type="button" class="fab top" id="pTop" aria-label="Voltar ao topo da lista">↑ Topo</button><button type="button" class="fab top hide" id="pToFigs">↓ Minifiguras</button></div>
+   <div><button type="button" class="fab pc" data-close id="partsCancel">Cancelar</button><button type="button" class="fab pd" id="partsDone">Concluído</button></div></div>
  </div>
 </div>
 
@@ -617,7 +624,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V7.7.5';
+const VERSION='V7.7.6';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -1606,7 +1613,7 @@ let pOnlyMiss=false,pMissSnap=new Set(),pInv=[],pEdit=false,pF=new Map(),pValMod
 const figRowsOf=(m,parts)=>{const av=Math.max(0,(+m.qty||1)-(+m.missing||0));return parts.map(p=>({...p,k:'F:'+m.id+':'+p.k,pk:p.k,fig:m.id,pq:+p.qty||1,qty:(+p.qty||1)*av}))};
 const pRowMiss=p=>pEdit?pMiss(p):(pMissOld.get(p.k)||0);
 async function openParts(){
- const n=normNum($('#iNum').value);if(!n)return;pMode='set';pOnlyMiss=false;
+ const n=normNum($('#iNum').value);if(!n)return;pMode='set';pOnlyMiss=false;$('#ovParts .dlg').style.paddingBottom='';
  pEdit=!locked;pRecount=false;pMissOld=new Map();(form.missParts||[]).forEach(p=>pMissOld.set(p.k,Math.max(pMissOld.get(p.k)||0,+p.missing||0)));pInv=[];pF=new Map();
  pFigs=Array.isArray(form.minifigs)?form.minifigs.map(m=>({...m,mp:(m.mp||[]).map(p=>({...p}))})):[];pFigParts={};pFigFail=0;
  const chk=new Set(form.partsChecked||[]);pValMode=chk.size>0; // a validação só começa se já tinha começado, com um ✓ ou a contar com +
@@ -1679,7 +1686,12 @@ function renderParts(){
   figs+=figHeadHTML(f)+R.map(partRow).join('')});
  $('#partsList').innerHTML=(L.length?L.map(partRow).join(''):OM&&figs?'':`<p class="hint" style="margin:0">${OM?'Não falta nenhuma peça.':'Nenhuma peça.'}</p>`)+figs+(X.length&&!OM?`<div class="psep" id="pSep">${xTxt()}</div>`+srt(X).map(partRow).join(''):'');
  $$('#partsList .fph img').forEach(i=>i.onerror=()=>{i.parentNode.innerHTML=PART});
+ $('#pToFigs').classList.toggle('hide',!$('#partsList .pfig'));
 }
+$('#pTop').onclick=()=>$('#ovParts').scrollTo({top:0,behavior:'smooth'});
+$('#pToFigs').onclick=()=>{const f=$('#partsList .pfig');if(!f)return;const d=$('#ovParts .dlg');d.style.paddingBottom='';
+ const below=d.getBoundingClientRect().bottom-f.getBoundingClientRect().top;if(below<innerHeight)d.style.paddingBottom=(150+innerHeight-below)+'px'; // espaço por baixo para a minifigura chegar ao cimo do ecrã
+ f.scrollIntoView({block:'start',behavior:'smooth'})}; // vai ao início da primeira minifigura
 ['#qp','#pFilter'].forEach(s=>$(s).addEventListener('input',renderParts));
 $('#pSort').value=store.get('offsets.psort','');$('#pSort').addEventListener('input',()=>{store.set('offsets.psort',$('#pSort').value);renderParts()});
 $('#partsList').addEventListener('click',e=>{
