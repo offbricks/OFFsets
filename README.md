@@ -356,3 +356,6 @@ As escolhas ficam guardadas para a vez seguinte.
 
 ## V7.7.7
 - Gestor de peças: o botão de voltar ao topo passa a ser só uma seta (↑), no canto inferior esquerdo.
+
+## V7.7.8
+- Gestor de peças: o botão "↓ Minifiguras" passa para cima, ao lado de "Mostrar apenas as faltas". Em baixo ficam só a seta do topo, "Cancelar" e "Concluído".
