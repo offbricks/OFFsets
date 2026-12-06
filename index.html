@@ -292,7 +292,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
   <button class="tab" data-t="vend" aria-pressed="false">Vendidos <small id="cVend"></small></button>
   <button class="tab" data-t="figs" aria-pressed="false">Minifiguras <small id="cFigs"></small></button>
   <button class="tab" data-t="miss" aria-pressed="false">Peças em falta <small id="cMiss"></small></button>
-  <button class="tab" data-t="stock" aria-pressed="false">Stock de peças <small id="cStock"></small></button>
+  <button class="tab" data-t="stock" aria-pressed="false">Armazém <small id="cStock"></small></button>
  </div>
  <div class="tools hide" id="tools">
   <input id="q" type="search" autocomplete="off" placeholder="Procurar por número, nome, tema, localização…" aria-label="Procurar">
@@ -309,7 +309,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
  </div>
  <div class="tools hide" id="missTools">
   <input id="qm" type="search" autocomplete="off" placeholder="Procurar por referência, nome, cor ou set…" aria-label="Procurar peça em falta">
-  <select id="missSort" aria-label="Ordenar peças em falta"><option value="ref">Ordenar por referência</option><option value="cor">Ordenar por cor</option><option value="qtd">Ordenar por quantidade</option></select><select id="missStock" aria-label="Stock"><option value="">Todas as peças em falta</option><option value="have">Só as que tenho no stock</option></select>
+  <select id="missSort" aria-label="Ordenar peças em falta"><option value="ref">Ordenar por referência</option><option value="cor">Ordenar por cor</option><option value="qtd">Ordenar por quantidade</option></select><select id="missStock" aria-label="Stock"><option value="">Todas as peças em falta</option><option value="have">Só as que tenho no Armazém</option></select>
  </div>
  <div class="tools hide" id="stockTools">
   <input id="qs" type="search" autocomplete="off" placeholder="Procurar peça pelo número ou nome (ex.: 3005, brick 1 x 1)…" aria-label="Procurar peça">
@@ -624,7 +624,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V7.8.3';
+const VERSION='V7.8.4';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -782,7 +782,7 @@ function renderMissAll(){
  </div></div>`).join(''); // 3 linhas: referência e quantidade, descrição, cor; tocando na peça mostra os sets onde faz falta
  $$('#grid .fph img').forEach(i=>i.onerror=()=>{i.parentNode.innerHTML=PART});
  const e=$('#empty');
- if(!list.length){e.classList.remove('hide');e.innerHTML='<p>'+(map.size?($('#missStock').value==='have'?'Nenhuma das peças em falta está registada no stock de peças.':'Nenhuma peça corresponde à procura.'):'Não há peças em falta. Marca-as na ficha de cada set, em <b>Peças em falta</b>.')+(need.size?' A ir buscar as peças das minifiguras em falta…':'')+'</p>'}
+ if(!list.length){e.classList.remove('hide');e.innerHTML='<p>'+(map.size?($('#missStock').value==='have'?'Nenhuma das peças em falta está registada no Armazém.':'Nenhuma peça corresponde à procura.'):'Não há peças em falta. Marca-as na ficha de cada set, em <b>Peças em falta</b>.')+(need.size?' A ir buscar as peças das minifiguras em falta…':'')+'</p>'}
  else e.classList.add('hide');
 }
 $('#qm').addEventListener('input',render);$('#missStock').addEventListener('input',render);
@@ -2099,7 +2099,7 @@ function loadCat(){if(CAT)return Promise.resolve(CAT);if(catLoading)return catLo
   j.byId=new Map(j.p.map(x=>[String(x[0]).toLowerCase(),x]));j.low=j.p.map(x=>(x[0]+' '+x[1]).toLowerCase().replace(/\s+x\s+/g,'x'));CAT=j;
   // sugestão inicial (só na primeira vez): uma gaveta por categoria principal, com as subcategorias juntas
   if(!stock.init){const tops=[...new Set(j.c.map(c=>c[0]))];j.c.forEach(c=>{const k=c[0]+'|'+c[1];if(stock.g[k]==null)stock.g[k]=tops.indexOf(c[0])+1});stock.init=1;saveStock()}
-  // V7.8.3: nova subcategoria "Slope, Curved Inverted" (antes estava junta em "Slope, Curved"): começa na mesma gaveta
+  // V7.8.1: nova subcategoria "Slope, Curved Inverted" (antes estava junta em "Slope, Curved"): começa na mesma gaveta
   if(!stock.mig781){const g=stock.g['Slope|Curved'];if(stock.g['Slope|Curved Inverted']==null&&g!=null)stock.g['Slope|Curved Inverted']=g;stock.mig781=1;saveStock()}
   render();return j}).catch(()=>{catErr=true;catLoading=null;render()});
  return catLoading}
@@ -2120,7 +2120,7 @@ const havePartsIn=g=>Object.keys(stock.p).filter(id=>drawerOf(id)===g);
 
 function renderStock(){
  const e=$('#empty'),grid=$('#grid');
- if(!CAT){grid.innerHTML='';e.classList.remove('hide');e.innerHTML=catErr?'<p>Não foi possível abrir a lista de peças. Verifica a internet e volta a tocar em <b>Stock de peças</b>.</p>':'<p>A abrir a lista de peças…</p>';if(!catErr)loadCat();return}
+ if(!CAT){grid.innerHTML='';e.classList.remove('hide');e.innerHTML=catErr?'<p>Não foi possível abrir a lista de peças. Verifica a internet e volta a tocar em <b>Armazém</b>.</p>':'<p>A abrir a lista de peças…</p>';if(!catErr)loadCat();return}
  const q=$('#qs').value.trim().toLowerCase(),mode=$('#skView').value;
  if(q){ // procura na lista toda: número exato primeiro, depois todas as palavras
   const qn=q.replace(/\s+x\s+/g,'x'),ws=qn.split(/\s+/),exact=CAT.byId.get(q);
@@ -2206,7 +2206,7 @@ document.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;c
 // peças em falta: em que gaveta está e se a tens no stock
 function stockHit(p){if(!CAT)return '';const h=stock.p[p.part];if(!h)return '';const g=drawerOf(p.part),c=h.c||[];
  const cor=c.length?(c.some(x=>x.cor&&p.color&&x.cor.toLowerCase()===String(p.color).toLowerCase())?' · mesma cor':' · outra cor?'):'';
- return `<button type="button" class="ghit" data-part="${esc(p.part)}">📦 Tens no stock${g?' · Gaveta '+g:''}${cor}</button>`}
+ return `<button type="button" class="ghit" data-part="${esc(p.part)}">📦 Tens no Armazém${g?' · Gaveta '+g:''}${cor}</button>`}
 
 /* ---------- diálogos ---------- */
 function show(s){$(s).classList.add('on');document.body.style.overflow='hidden'}
