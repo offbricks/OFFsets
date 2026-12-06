@@ -373,3 +373,7 @@ As escolhas ficam guardadas para a vez seguinte.
 ## V7.8.2
 - Peças em falta: imagem da peça 15% maior. Cada peça mostra só 3 linhas: referência e quantidade; descrição; cor.
 - Tocando na peça abrem-se os sets (e minifiguras) onde faz falta, com o ✓ para marcar como encontrada; tocando outra vez fecha. Tocar na imagem continua a mostrá-la em grande.
+
+## V7.8.3
+- Peças em falta: por baixo da imagem de cada peça aparece o número da gaveta onde essa peça se arruma (pela categoria do BrickLink e a arrumação do Stock de peças).
+- Peças com número de variante do Rebrickable (ex.: 973c01, 3069b) usam a peça base da lista do BrickLink (973, 3069). As peças das minifiguras (cabeças, troncos, pernas) não têm gaveta, porque essas categorias não estão na lista.
