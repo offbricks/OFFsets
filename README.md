@@ -367,5 +367,5 @@ As escolhas ficam guardadas para a vez seguinte.
 - Actualizar peças: ao tocar em "Concluído" (e em "Gravar" no resumo das peças em falta), a app grava o set e sai da ficha. Já não é preciso tocar também em "Guardar" na ficha. Se faltar escolher alguma coisa na ficha (ex.: número interno), fica na ficha com o aviso.
 
 ## V7.8.1
-- Stock de peças: nova subcategoria "Slope, Curved Inverted" (14 tipos de peça, ex.: 1750, 5174, 11301), separada de "Slope, Curved". O Slope fica com 3 subcategorias: Curved, Curved Inverted e Inverted (80 categorias e subcategorias com subcategoria, 132 no total).
+- Stock de peças: nova subcategoria "Slope, Curved Inverted" (14 tipos de peça, ex.: 1750, 5174, 11301), separada de "Slope, Curved". O Slope fica com 3 subcategorias: Curved, Curved Inverted e Inverted (agora são 55 subcategorias; 132 categorias e subcategorias no total).
 - Quem já tinha as gavetas arrumadas: a nova subcategoria começa na mesma gaveta de "Slope, Curved"; pode mudar-se na gaveta.
