@@ -398,3 +398,8 @@ As escolhas ficam guardadas para a vez seguinte.
 - Não deixa repetir números (a12 e A12 contam como o mesmo).
 - A sugestão "Próximo livre" continua a ser o número seguinte aos que só têm algarismos.
 - Ordenar por número interno fica na ordem natural: 2, 10, A2, A10. Os números antigos ficam como estavam.
+
+## V7.8.9
+- Gestor de peças: o telefone dá uma vibração curta a cada toque no +, no − e no ✓ ao validar as peças.
+- Pode desligar-se nas Definições → "Vibração" (vem ligada).
+- O telefone é que decide se deixa vibrar: no Android funciona no navegador; no iPhone (iOS 18 ou mais recente) dá um "toque" leve e segue a opção de vibração do sistema.

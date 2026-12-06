@@ -425,6 +425,10 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
    <div class="acts" style="margin-top:8px"><button class="btn" id="btnBsRun">Atualizar agora</button></div>
    <div class="msg" id="bsRunMsg"></div>
   </div>
+  <div class="sec"><h4>Vibração</h4>
+   <label class="chk"><input type="checkbox" id="iBuzz"> Vibrar ao contar peças (+, − e ✓ no Gestor de peças)</label>
+   <p class="hint">Uma vibração curta a cada toque. Nota: o telefone decide se deixa vibrar (no iPhone segue a opção "Vibração/Toque" do sistema).</p>
+  </div>
   <div class="sec"><h4>Cópia de segurança</h4>
    <p class="hint" style="margin-top:0">Os dados ficam guardados neste dispositivo. Exporta de vez em quando para não os perderes. A cópia JSON leva também a chave do Rebrickable e o endereço do Cloudflare: não a envies a outras pessoas.</p>
    <div class="acts" style="margin-top:8px">
@@ -637,7 +641,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V7.8.8';
+const VERSION='V7.8.9';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -1715,10 +1719,16 @@ function pGoFigs(){const f=$('#partsList .pfig');if(!f)return;const d=$('#ovPart
  f.scrollIntoView({block:'start',behavior:'smooth'})} // vai ao início da primeira minifigura
 ['#qp','#pFilter'].forEach(s=>$(s).addEventListener('input',renderParts));
 $('#pSort').value=store.get('offsets.psort','');$('#pSort').addEventListener('input',()=>{store.set('offsets.psort',$('#pSort').value);renderParts()});
+// vibração curta ao contar peças (Android: vibrate; iPhone: o "toque" de um interruptor escondido, iOS 18 ou mais recente)
+const KBZ='offsets.buzz';let buzzOn=store.get(KBZ,true),buzzSw=null;
+function buzz(){if(!buzzOn)return;try{if(navigator.vibrate&&navigator.vibrate(45))return}catch(e){}
+ try{if(!buzzSw){buzzSw=document.createElement('label');buzzSw.setAttribute('aria-hidden','true');buzzSw.style.cssText='position:fixed;left:-99px;top:0;width:1px;height:1px;overflow:hidden;opacity:0';
+  const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;buzzSw.appendChild(i);document.body.appendChild(buzzSw)}buzzSw.click()}catch(e){}}
+$('#iBuzz').addEventListener('change',e=>{buzzOn=e.target.checked;store.set(KBZ,buzzOn)});
 $('#partsList').addEventListener('click',e=>{
  const zf=e.target.closest('.fph'),zi=zf&&zf.querySelector('img');if(zi){zoomImg(zi.getAttribute('src'));return} // toque em qualquer sítio da miniatura
  if(!pEdit)return;
- const btn=e.target.closest('button[data-chk],button[data-d]');if(!btn)return;
+ const btn=e.target.closest('button[data-chk],button[data-d]');if(!btn)return;buzz();
  const row=btn.closest('.frow'),k=row.dataset.k,p=pInv.find(x=>x.k===k);if(!p)return;const f=pF.get(k);
  if(btn.dataset.chk!==undefined){if(f==null)pValMode=true;if(f===p.qty)pF.delete(k);else pF.set(k,p.qty)} // ✓: tenho todas (ou volta a "–")
  else if(+btn.dataset.d>0){if(f==null){pValMode=true;pF.set(k,1)}else pF.set(k,Math.min(p.qty,f+1))} // + : contar as que tens
@@ -1955,7 +1965,7 @@ $('#btnBsKey').onclick=async()=>{
 
 /* ---------- definições ---------- */
 $('#btnCfg').onclick=()=>{{const u=memUsed();$('#memUse').textContent=`Memória usada neste navegador: ${mbTxt(u)} de cerca de 5 MB (partilhada com as outras apps em offbricks.github.io).`+(u>=MEM_WARN?' Está quase cheia.':'');$('#memUse').style.color=u>=MEM_WARN?'var(--r)':'';
-  const lb=store.get(KBK,0);$('#memUse').textContent+=(persisted===true?' Armazenamento protegido: o navegador não apaga estes dados sozinho.':persisted===false?' O navegador não aceitou proteger os dados: exporta cópias com frequência.':'')+(lb?` Última cópia: ${new Date(lb).toLocaleDateString('pt-PT')}.`:' Ainda não fizeste nenhuma cópia.')}$('#iAutoBs').checked=bsAuto.on;$('#iBsDay').value=bsAuto.perDay;bsStatus();$('#iKey').value=key;$('#iBsKey').value=bsurl;$('#bsKeyMsg').textContent='';$('#keyMsg').textContent='';$('#bkMsg').textContent='';$('#chkMsg').textContent='';show('#ovCfg')};
+  const lb=store.get(KBK,0);$('#memUse').textContent+=(persisted===true?' Armazenamento protegido: o navegador não apaga estes dados sozinho.':persisted===false?' O navegador não aceitou proteger os dados: exporta cópias com frequência.':'')+(lb?` Última cópia: ${new Date(lb).toLocaleDateString('pt-PT')}.`:' Ainda não fizeste nenhuma cópia.')}$('#iAutoBs').checked=bsAuto.on;$('#iBuzz').checked=buzzOn;$('#iBsDay').value=bsAuto.perDay;bsStatus();$('#iKey').value=key;$('#iBsKey').value=bsurl;$('#bsKeyMsg').textContent='';$('#keyMsg').textContent='';$('#bkMsg').textContent='';$('#chkMsg').textContent='';show('#ovCfg')};
 
 /* ---------- temas e subtemas (sugestões) ---------- */
 const KT='offsets.themes';
