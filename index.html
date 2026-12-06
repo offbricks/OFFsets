@@ -199,7 +199,7 @@ label.f .mpre input{border:0;border-radius:0;flex:1;min-width:0}
 .fph.big{width:96px;height:120px;background:#fff;border-radius:10px;border:1px solid var(--line)}
 .fvals input,#fFig input{text-align:center}#fFig #fcLoc,#fFig #fcTheme,#fFig #fcSub{text-align:center}
 .fstate{font-size:12px;font-weight:800;margin-top:4px;color:var(--mute)}
-.mpc .fph{width:64px;height:64px}.mpc h3{color:var(--ink)}
+.mpc .fph{width:74px;height:74px}#grid .mpc:not(.skc){cursor:pointer}#grid .mpc:not(.skc) .mopen{display:none}#grid .mpc.open .mopen{display:block}#grid .mpc.open{border-color:var(--b)}.mpc h3{color:var(--ink)}
 .mset{display:inline-flex;align-items:stretch;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--field)}
 .mset .fset{border:0;border-radius:0;background:transparent}
 .mset .ok{border:0;border-left:1px solid var(--line);background:#e3f4e8;color:#1d5e33;font-weight:800;min-width:40px;min-height:32px;font-size:15px}
@@ -624,7 +624,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V7.8.1';
+const VERSION='V7.8.2';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -766,6 +766,7 @@ const fromBtn=(g,f)=>{const sn=String(f.num||'').replace(/-1$/,'');
  const label=f.src==='loose'?(f.int?f.int+' · ':'')+f.fig:sn+(f.int?' - nº'+f.int:'')+(f.fig?' · '+f.fig:'');
  const open=f.src==='loose'?`data-fc="${esc(f.id)}"`:`data-id="${esc(f.id)}"`;
  return `<span class="mset"><button type="button" class="fset${f.dest==='ven'?' v':''}${f.fig?' ffig':''}" ${open}>${esc(label)}${f.n>1?' ×'+f.n:''}${f.src==='whole'?' <small>(falta inteira)</small>':''}</button><button type="button" class="ok" data-ok="${esc(f.id)}" data-k="${esc(g.k)}" data-src="${f.src}" data-mid="${esc(f.mid||'')}" aria-label="Peça encontrada">✓</button></span>`};
+let missOpen=new Set(); // peças em falta abertas (a mostrar os sets onde fazem falta)
 function renderMissAll(){
  const q=$('#qm').value.trim().toLowerCase(),{map,need}=missAll();if(need.size)missFetch([...need]);
  if(!CAT&&Object.keys(stock.p).length)loadCat();
@@ -774,11 +775,11 @@ function renderMissAll(){
  if($('#missStock').value==='have')list=list.filter(g=>stock.p[g.part]);
  const ref=(a,b)=>String(a.part).localeCompare(String(b.part),'pt',{numeric:true,sensitivity:'base'}),cor=(a,b)=>String(a.color||'').localeCompare(String(b.color||''),'pt'),so=$('#missSort').value;
  list.sort(so==='cor'?(a,b)=>cor(a,b)||ref(a,b):so==='qtd'?(a,b)=>b.total-a.total||ref(a,b):(a,b)=>ref(a,b)||cor(a,b));
- $('#grid').innerHTML=list.map(g=>`<div class="fcard mpc"><div class="fph">${partImg(g.img)}</div><div style="flex:1;min-width:0">
+ $('#grid').innerHTML=list.map(g=>`<div class="fcard mpc${missOpen.has(g.k)?' open':''}" data-mk="${esc(g.k)}"><div class="fph">${partImg(g.img)}</div><div style="flex:1;min-width:0">
   <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><h3>${esc(g.part)}</h3><span class="qtyb" style="color:var(--r)">×${g.total}</span></div>
-  <div class="meta">${esc(g.name||'')}</div><div class="meta">${colorTxt(g)}</div>${stockHit(g)}
-  <div class="fsets">${g.from.map(f=>fromBtn(g,f)).join('')}</div>
- </div></div>`).join('');
+  <div class="meta">${esc(g.name||'')}</div><div class="meta">${colorTxt(g)}</div>
+  <div class="mopen">${stockHit(g)}<div class="fsets">${g.from.map(f=>fromBtn(g,f)).join('')}</div></div>
+ </div></div>`).join(''); // 3 linhas: referência e quantidade, descrição, cor; tocando na peça mostra os sets onde faz falta
  $$('#grid .fph img').forEach(i=>i.onerror=()=>{i.parentNode.innerHTML=PART});
  const e=$('#empty');
  if(!list.length){e.classList.remove('hide');e.innerHTML='<p>'+(map.size?($('#missStock').value==='have'?'Nenhuma das peças em falta está registada no stock de peças.':'Nenhuma peça corresponde à procura.'):'Não há peças em falta. Marca-as na ficha de cada set, em <b>Peças em falta</b>.')+(need.size?' A ir buscar as peças das minifiguras em falta…':'')+'</p>'}
@@ -2098,7 +2099,7 @@ function loadCat(){if(CAT)return Promise.resolve(CAT);if(catLoading)return catLo
   j.byId=new Map(j.p.map(x=>[String(x[0]).toLowerCase(),x]));j.low=j.p.map(x=>(x[0]+' '+x[1]).toLowerCase().replace(/\s+x\s+/g,'x'));CAT=j;
   // sugestão inicial (só na primeira vez): uma gaveta por categoria principal, com as subcategorias juntas
   if(!stock.init){const tops=[...new Set(j.c.map(c=>c[0]))];j.c.forEach(c=>{const k=c[0]+'|'+c[1];if(stock.g[k]==null)stock.g[k]=tops.indexOf(c[0])+1});stock.init=1;saveStock()}
-  // V7.8.1: nova subcategoria "Slope, Curved Inverted" (antes estava junta em "Slope, Curved"): começa na mesma gaveta
+  // V7.8.2: nova subcategoria "Slope, Curved Inverted" (antes estava junta em "Slope, Curved"): começa na mesma gaveta
   if(!stock.mig781){const g=stock.g['Slope|Curved'];if(stock.g['Slope|Curved Inverted']==null&&g!=null)stock.g['Slope|Curved Inverted']=g;stock.mig781=1;saveStock()}
   render();return j}).catch(()=>{catErr=true;catLoading=null;render()});
  return catLoading}
@@ -2218,7 +2219,9 @@ function ask(t,p,yes,alt,word,no){return new Promise(res=>{$('#askT').textConten
 
 /* ---------- eventos da lista ---------- */
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;tab=tab===b.dataset.t?null:b.dataset.t;['#q','#qf','#qm','#qs'].forEach(s=>$(s).value='');$$('.tab').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.t===tab)));render()});
-$('#grid').addEventListener('click',e=>{const zm=e.target.closest('.fcard .fph img');if(zm){zoomImg(zm.getAttribute('src'));return}const fc=e.target.closest('[data-fc]');if(fc){openFigCard(fc.dataset.fc);return}const ok=e.target.closest('.ok[data-ok]');if(ok){resolvePart(ok.dataset.ok,ok.dataset.k,ok.dataset.src,ok.dataset.mid);return}const fo=e.target.closest('.fother[data-fig]');if(fo){openFigSets(fo.dataset.fig);return}const f=e.target.closest('.fset[data-id]');if(f){openSet(f.dataset.id);return}const c=e.target.closest('.card');if(c)openSet(c.dataset.id)});
+$('#grid').addEventListener('click',e=>{const zm=e.target.closest('.fcard .fph img');if(zm){zoomImg(zm.getAttribute('src'));return}const fc=e.target.closest('[data-fc]');if(fc){openFigCard(fc.dataset.fc);return}const ok=e.target.closest('.ok[data-ok]');if(ok){resolvePart(ok.dataset.ok,ok.dataset.k,ok.dataset.src,ok.dataset.mid);return}const fo=e.target.closest('.fother[data-fig]');if(fo){openFigSets(fo.dataset.fig);return}const f=e.target.closest('.fset[data-id]');if(f){openSet(f.dataset.id);return}
+ const mp=e.target.closest('.mpc[data-mk]');if(mp){if(e.target.closest('.mopen'))return;const k=mp.dataset.mk;if(missOpen.has(k))missOpen.delete(k);else missOpen.add(k);mp.classList.toggle('open',missOpen.has(k));return}
+ const c=e.target.closest('.card');if(c)openSet(c.dataset.id)});
 ['#q','#fTheme','#sort'].forEach(s=>$(s).addEventListener('input',render));
 $('#fab').onclick=()=>{if(tab==='figs')openFigCard(null);else openSet(null)};
 

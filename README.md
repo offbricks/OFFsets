@@ -369,3 +369,7 @@ As escolhas ficam guardadas para a vez seguinte.
 ## V7.8.1
 - Stock de peças: nova subcategoria "Slope, Curved Inverted" (14 tipos de peça, ex.: 1750, 5174, 11301), separada de "Slope, Curved". O Slope fica com 3 subcategorias: Curved, Curved Inverted e Inverted (agora são 55 subcategorias; 132 categorias e subcategorias no total).
 - Quem já tinha as gavetas arrumadas: a nova subcategoria começa na mesma gaveta de "Slope, Curved"; pode mudar-se na gaveta.
+
+## V7.8.2
+- Peças em falta: imagem da peça 15% maior. Cada peça mostra só 3 linhas: referência e quantidade; descrição; cor.
+- Tocando na peça abrem-se os sets (e minifiguras) onde faz falta, com o ✓ para marcar como encontrada; tocando outra vez fecha. Tocar na imagem continua a mostrá-la em grande.
