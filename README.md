@@ -383,3 +383,8 @@ As escolhas ficam guardadas para a vez seguinte.
 
 ## V7.8.5
 - Armazém: novo botão "Número de gavetas" (de 1 a 500; começa com 100). Aumentar acrescenta gavetas vazias no fim. Reduzir tira as últimas gavetas; se alguma tiver categorias, a app avisa e deixa escolher para que gaveta passam (ou ficam "Sem gaveta" para arrumar depois). As peças registadas no Armazém não se perdem.
+
+## V7.8.6
+- OFFspares: novo separador "Set montado". Tira uma foto ao set montado (ou escolhe uma imagem guardada) e o Brickognize sugere até 5 sets parecidos, com imagem e percentagem de certeza. O set pode ter algumas peças em falta.
+- Em cada sugestão: "Abrir no OFFsets" (se já tens o set, abre a ficha) ou "Adicionar ao OFFsets" (começa um set novo com o número preenchido e vai buscar os dados à NET). Também há links para o Rebrickable e o BrickLink.
+- A foto só diz que set é; para saber se está a 100%, valida as peças no Gestor de peças.

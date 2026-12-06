@@ -637,7 +637,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V7.8.5';
+const VERSION='V7.8.6';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -2293,6 +2293,10 @@ if(!TEST){
  });
 }
 render();memCheck();bkRemind();if(!TEST)askPersist();
+// vindo do OFFspares (set montado identificado): abre a ficha do set se já o tens, senão começa um set novo com o número preenchido
+(()=>{const q=new URLSearchParams(location.search).get('set');if(!q)return;history.replaceState(null,'',location.pathname);
+ const n=normNum(q);if(!n)return;const own=sets.filter(x=>normNum(x.num)===n),s=own.find(x=>x.dest!=='vend')||own[0];
+ if(s){openSet(s.id);return}openSet(null);$('#iNum').value=n;if(key)$('#btnLook').click()})();
 if(navigator.onLine)loadThemes(false);
 if(!TEST&&bsAuto.on&&bsurl&&navigator.onLine)setTimeout(()=>runBsAuto(false),5000);
 }
