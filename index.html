@@ -425,9 +425,12 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
    <div class="acts" style="margin-top:8px"><button class="btn" id="btnBsRun">Atualizar agora</button></div>
    <div class="msg" id="bsRunMsg"></div>
   </div>
-  <div class="sec"><h4>Vibração</h4>
-   <label class="chk"><input type="checkbox" id="iBuzz"> Vibrar ao contar peças (+, − e ✓ no Gestor de peças)</label>
-   <p class="hint">Uma vibração curta a cada toque. Nota: o telefone decide se deixa vibrar (no iPhone segue a opção "Vibração/Toque" do sistema).</p>
+  <div class="sec"><h4>Vibração e som ao contar peças</h4>
+   <p class="hint" style="margin-top:0">A cada toque no +, no − e no ✓ do Gestor de peças.</p>
+   <label class="chk"><input type="checkbox" id="iBuzz"> Vibrar</label>
+   <div class="row" style="margin-top:6px;align-items:end"><label class="f">Som<select id="iSnd"><option value="0">Sem som</option><option value="1">1 · Clique curto</option><option value="2">2 · Beep clássico</option><option value="3">3 · Gota</option><option value="4">4 · Moeda</option><option value="5">5 · Sino</option><option value="6">6 · Bolha</option></select></label>
+    <div class="acts" style="margin:0"><button type="button" class="btn" data-snd="plus">+</button><button type="button" class="btn" data-snd="minus">−</button><button type="button" class="btn" data-snd="ok">✓</button></div></div>
+   <p class="hint">Toca em +, − ou ✓ para ouvir. O aparelho decide se deixa vibrar (no iPhone e no PC normalmente não vibra; o som funciona com o volume ligado e, no iPhone, sem o modo silêncio).</p>
   </div>
   <div class="sec"><h4>Cópia de segurança</h4>
    <p class="hint" style="margin-top:0">Os dados ficam guardados neste dispositivo. Exporta de vez em quando para não os perderes. A cópia JSON leva também a chave do Rebrickable e o endereço do Cloudflare: não a envies a outras pessoas.</p>
@@ -641,7 +644,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V7.8.9';
+const VERSION='V7.9.0';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -1719,16 +1722,30 @@ function pGoFigs(){const f=$('#partsList .pfig');if(!f)return;const d=$('#ovPart
  f.scrollIntoView({block:'start',behavior:'smooth'})} // vai ao início da primeira minifigura
 ['#qp','#pFilter'].forEach(s=>$(s).addEventListener('input',renderParts));
 $('#pSort').value=store.get('offsets.psort','');$('#pSort').addEventListener('input',()=>{store.set('offsets.psort',$('#pSort').value);renderParts()});
-// vibração curta ao contar peças (Android: vibrate; iPhone: o "toque" de um interruptor escondido, iOS 18 ou mais recente)
-const KBZ='offsets.buzz';let buzzOn=store.get(KBZ,true),buzzSw=null;
-function buzz(){if(!buzzOn)return;try{if(navigator.vibrate&&navigator.vibrate(45))return}catch(e){}
+// vibração curta e/ou som ao contar peças (Android: vibrate; iPhone: o "toque" de um interruptor escondido, iOS 18 ou mais recente)
+const KBZ='offsets.buzz',KSN='offsets.snd';let buzzOn=store.get(KBZ,true),sndN=+store.get(KSN,3)||0,buzzSw=null,sndAc=null;
+function tone(f,t0,d,type,v,f2){const a=sndAc,o=a.createOscillator(),g=a.createGain(),t=a.currentTime+t0;
+ o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
+ g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.02)}
+const SNDS=[null,
+ {plus:()=>tone(1800,0,.05,'sine',.4),minus:()=>tone(1200,0,.05,'sine',.4),ok:()=>{tone(1800,0,.05,'sine',.4);tone(2400,.06,.06,'sine',.4)}},
+ {plus:()=>tone(1000,0,.09,'square',.12),minus:()=>tone(700,0,.09,'square',.12),ok:()=>{tone(1000,0,.08,'square',.12);tone(1500,.1,.12,'square',.12)}},
+ {plus:()=>tone(600,0,.12,'sine',.45,1400),minus:()=>tone(1000,0,.12,'sine',.45,500),ok:()=>{tone(600,0,.1,'sine',.45,1400);tone(900,.11,.14,'sine',.45,2000)}},
+ {plus:()=>{tone(988,0,.06,'square',.1);tone(1319,.06,.14,'square',.1)},minus:()=>tone(660,0,.1,'square',.1),ok:()=>{tone(988,0,.06,'square',.1);tone(1319,.06,.08,'square',.1);tone(1976,.14,.18,'square',.1)}},
+ {plus:()=>{tone(1320,0,.35,'sine',.35);tone(2640,0,.2,'sine',.08)},minus:()=>tone(880,0,.3,'sine',.35),ok:()=>{tone(1320,0,.3,'sine',.3);tone(1760,.12,.45,'sine',.3)}},
+ {plus:()=>tone(300,0,.08,'triangle',.6,700),minus:()=>tone(500,0,.08,'triangle',.6,250),ok:()=>{tone(300,0,.07,'triangle',.6,700);tone(450,.08,.1,'triangle',.6,1000)}}];
+function beep(kind,n=sndN){const S=SNDS[n];if(!S)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;sndAc=sndAc||new C();if(sndAc.state==='suspended')sndAc.resume();S[kind]()}catch(e){}}
+function vibe(){try{if(navigator.vibrate&&navigator.vibrate(45))return}catch(e){}
  try{if(!buzzSw){buzzSw=document.createElement('label');buzzSw.setAttribute('aria-hidden','true');buzzSw.style.cssText='position:fixed;left:-99px;top:0;width:1px;height:1px;overflow:hidden;opacity:0';
   const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;buzzSw.appendChild(i);document.body.appendChild(buzzSw)}buzzSw.click()}catch(e){}}
+function buzz(kind){if(buzzOn)vibe();beep(kind)}
 $('#iBuzz').addEventListener('change',e=>{buzzOn=e.target.checked;store.set(KBZ,buzzOn)});
+$('#iSnd').addEventListener('change',e=>{sndN=+e.target.value||0;store.set(KSN,sndN);beep('plus')});
+$('#ovCfg').addEventListener('click',e=>{const b=e.target.closest('[data-snd]');if(b)beep(b.dataset.snd,+$('#iSnd').value||0)});
 $('#partsList').addEventListener('click',e=>{
  const zf=e.target.closest('.fph'),zi=zf&&zf.querySelector('img');if(zi){zoomImg(zi.getAttribute('src'));return} // toque em qualquer sítio da miniatura
  if(!pEdit)return;
- const btn=e.target.closest('button[data-chk],button[data-d]');if(!btn)return;buzz();
+ const btn=e.target.closest('button[data-chk],button[data-d]');if(!btn)return;buzz(btn.dataset.chk!==undefined?'ok':+btn.dataset.d>0?'plus':'minus');
  const row=btn.closest('.frow'),k=row.dataset.k,p=pInv.find(x=>x.k===k);if(!p)return;const f=pF.get(k);
  if(btn.dataset.chk!==undefined){if(f==null)pValMode=true;if(f===p.qty)pF.delete(k);else pF.set(k,p.qty)} // ✓: tenho todas (ou volta a "–")
  else if(+btn.dataset.d>0){if(f==null){pValMode=true;pF.set(k,1)}else pF.set(k,Math.min(p.qty,f+1))} // + : contar as que tens
@@ -1965,7 +1982,7 @@ $('#btnBsKey').onclick=async()=>{
 
 /* ---------- definições ---------- */
 $('#btnCfg').onclick=()=>{{const u=memUsed();$('#memUse').textContent=`Memória usada neste navegador: ${mbTxt(u)} de cerca de 5 MB (partilhada com as outras apps em offbricks.github.io).`+(u>=MEM_WARN?' Está quase cheia.':'');$('#memUse').style.color=u>=MEM_WARN?'var(--r)':'';
-  const lb=store.get(KBK,0);$('#memUse').textContent+=(persisted===true?' Armazenamento protegido: o navegador não apaga estes dados sozinho.':persisted===false?' O navegador não aceitou proteger os dados: exporta cópias com frequência.':'')+(lb?` Última cópia: ${new Date(lb).toLocaleDateString('pt-PT')}.`:' Ainda não fizeste nenhuma cópia.')}$('#iAutoBs').checked=bsAuto.on;$('#iBuzz').checked=buzzOn;$('#iBsDay').value=bsAuto.perDay;bsStatus();$('#iKey').value=key;$('#iBsKey').value=bsurl;$('#bsKeyMsg').textContent='';$('#keyMsg').textContent='';$('#bkMsg').textContent='';$('#chkMsg').textContent='';show('#ovCfg')};
+  const lb=store.get(KBK,0);$('#memUse').textContent+=(persisted===true?' Armazenamento protegido: o navegador não apaga estes dados sozinho.':persisted===false?' O navegador não aceitou proteger os dados: exporta cópias com frequência.':'')+(lb?` Última cópia: ${new Date(lb).toLocaleDateString('pt-PT')}.`:' Ainda não fizeste nenhuma cópia.')}$('#iAutoBs').checked=bsAuto.on;$('#iBuzz').checked=buzzOn;$('#iSnd').value=String(sndN);$('#iBsDay').value=bsAuto.perDay;bsStatus();$('#iKey').value=key;$('#iBsKey').value=bsurl;$('#bsKeyMsg').textContent='';$('#keyMsg').textContent='';$('#bkMsg').textContent='';$('#chkMsg').textContent='';show('#ovCfg')};
 
 /* ---------- temas e subtemas (sugestões) ---------- */
 const KT='offsets.themes';

@@ -403,3 +403,8 @@ As escolhas ficam guardadas para a vez seguinte.
 - Gestor de peças: o telefone dá uma vibração curta a cada toque no +, no − e no ✓ ao validar as peças.
 - Pode desligar-se nas Definições → "Vibração" (vem ligada).
 - O telefone é que decide se deixa vibrar: no Android funciona no navegador; no iPhone (iOS 18 ou mais recente) dá um "toque" leve e segue a opção de vibração do sistema.
+
+## V7.9.0
+- Gestor de peças: além da vibração, pode tocar um som a cada toque no +, no − e no ✓ (o ✓ tem um som um pouco mais alegre). Dá para ter os dois ao mesmo tempo.
+- Definições → "Vibração e som ao contar peças": caixa "Vibrar" e lista "Som" com 6 sons (Clique curto, Beep clássico, Gota, Moeda, Sino, Bolha) ou "Sem som". Os botões +, − e ✓ ao lado deixam ouvir o som escolhido.
+- Vem com vibração ligada e o som "Gota". No iPhone e no PC normalmente só se ouve o som (o aparelho não deixa vibrar).
