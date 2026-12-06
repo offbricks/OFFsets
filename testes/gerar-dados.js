@@ -51,7 +51,7 @@ for(let i=0;i<120;i++){const id=chance(.8)?'fig-'+String(int(1,4000)).padStart(6
 const someSetFig=sets.find(s=>s.minifigs&&s.minifigs.length&&s.dest!=='vend');
 if(someSetFig){const m=someSetFig.minifigs[0];figs[m.id]={name:'ficha antiga',int:'M900',notes:'antiga'}}
 // stock de peças
-const stock={g:{},n:{},p:{}};
+const stock={g:{},n:{},p:{},size:120}; // número de gavetas mudado (V7.8.5)
 const CATS=JSON.parse(fs.readFileSync(path.join(__dirname,'..','pecas.json'))).c;
 CATS.forEach((c,i)=>{if(chance(.6))stock.g[c[0]+'|'+c[1]]=Math.min(100,i%90+1)}); // categoria -> gaveta (as que faltam a app arruma)
 for(let g=1;g<=10;g++)if(chance(.5))stock.n[g]='Gaveta '+g;

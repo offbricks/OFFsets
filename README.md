@@ -380,3 +380,6 @@ As escolhas ficam guardadas para a vez seguinte.
 
 ## V7.8.4
 - O separador "Stock de peças" passa a chamar-se "Armazém" (também nas mensagens: "Tens no Armazém", "Só as que tenho no Armazém").
+
+## V7.8.5
+- Armazém: novo botão "Número de gavetas" (de 1 a 500; começa com 100). Aumentar acrescenta gavetas vazias no fim. Reduzir tira as últimas gavetas; se alguma tiver categorias, a app avisa e deixa escolher para que gaveta passam (ou ficam "Sem gaveta" para arrumar depois). As peças registadas no Armazém não se perdem.

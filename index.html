@@ -199,7 +199,8 @@ label.f .mpre input{border:0;border-radius:0;flex:1;min-width:0}
 .fph.big{width:96px;height:120px;background:#fff;border-radius:10px;border:1px solid var(--line)}
 .fvals input,#fFig input{text-align:center}#fFig #fcLoc,#fFig #fcTheme,#fFig #fcSub{text-align:center}
 .fstate{font-size:12px;font-weight:800;margin-top:4px;color:var(--mute)}
-.mpc .fph{width:74px;height:74px}#grid .mpc:not(.skc){cursor:pointer}#grid .mpc:not(.skc) .mopen{display:none}#grid .mpc.open .mopen{display:block}#grid .mpc.open{border-color:var(--b)}.mimg{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px}.mgav{font-size:13px;font-weight:800;color:var(--b);white-space:nowrap}.mpc h3{color:var(--ink)}
+.mpc .fph{width:74px;height:74px}#grid .mpc:not(.skc){cursor:pointer}#grid .mpc:not(.skc) .mopen{display:none}#grid .mpc.open .mopen{display:block}#grid .mpc.open{border-color:var(--b)}.snrow{display:flex;gap:10px;align-items:center;justify-content:center;margin:6px 0 12px}.snrow .btn{min-width:56px;font-size:22px}.snrow input{width:110px;text-align:center;font-size:22px;font-weight:800;min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink)}
+.mimg{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px}.mgav{font-size:13px;font-weight:800;color:var(--b);white-space:nowrap}.mpc h3{color:var(--ink)}
 .mset{display:inline-flex;align-items:stretch;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--field)}
 .mset .fset{border:0;border-radius:0;background:transparent}
 .mset .ok{border:0;border-left:1px solid var(--line);background:#e3f4e8;color:#1d5e33;font-weight:800;min-width:40px;min-height:32px;font-size:15px}
@@ -314,7 +315,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
  <div class="tools hide" id="stockTools">
   <input id="qs" type="search" autocomplete="off" placeholder="Procurar peça pelo número ou nome (ex.: 3005, brick 1 x 1)…" aria-label="Procurar peça">
   <select id="skView" aria-label="Mostrar"><option value="all">Todas as gavetas</option><option value="used">Só gavetas com categorias</option><option value="have">Peças que tenho</option></select>
-  <button type="button" class="btn" id="skCatsBtn">Distribuir categorias</button>
+  <button type="button" class="btn" id="skCatsBtn">Distribuir categorias</button><button type="button" class="btn" id="skNBtn">Número de gavetas</button>
  </div>
  <div class="figbar hide" id="catBar"><span style="flex:1;min-width:180px">Mostra os teus sets à venda a clientes: um link leve para enviar por WhatsApp, Messenger ou outra rede social.</span><button type="button" class="btn y" id="btnCat">📤 Criar catálogo</button></div>
  <div class="figbar hide" id="figBar"><span id="figBarT"></span><button type="button" class="btn y" id="btnFigUpd">Ir buscar minifiguras</button></div>
@@ -603,6 +604,18 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
  </div>
 </div>
 
+<!-- Armazém: número de gavetas -->
+<div class="ov" id="ovSn" role="dialog" aria-modal="true" aria-labelledby="snTitle">
+ <div class="dlg">
+  <h2><span id="snTitle">Número de gavetas</span><span style="flex:1"></span><button type="button" class="ibtn" data-close aria-label="Fechar">✕</button></h2>
+  <p class="hint" style="margin-top:0">As gavetas novas aparecem no fim, vazias. Ao reduzir, saem as últimas gavetas.</p>
+  <div class="snrow"><button type="button" class="btn" id="snMinus" aria-label="Menos uma gaveta">−</button><input id="snIn" type="number" inputmode="numeric" min="1" max="500" aria-label="Número de gavetas"><button type="button" class="btn" id="snPlus" aria-label="Mais uma gaveta">+</button></div>
+  <div class="msg" id="snMsg"></div>
+  <div id="snMove" class="hide"><label class="f">Passar essas categorias para<select id="snTo"></select></label></div>
+  <div class="acts"><span class="sp"></span><button type="button" class="btn" data-close>Cancelar</button><button type="button" class="btn p" id="snOk">Guardar</button></div>
+ </div>
+</div>
+
 <!-- Stock de peças: distribuir categorias -->
 <div class="ov" id="ovSc" role="dialog" aria-modal="true" aria-labelledby="scTitle">
  <div class="dlg">
@@ -624,7 +637,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V7.8.4';
+const VERSION='V7.8.5';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -673,7 +686,7 @@ function stats(list){
   tiles=[['Valor investido',eur(0)],['Valor atual',eur(0)],['Valorização',sgn(0)],['Valor para venda',eur(0)]];
  }else if(tab==='stock'){
   const ids=Object.keys(stock.p),used=new Set(Object.values(stock.g).map(Number));
-  tiles=[['Peças que tenho',ids.length.toLocaleString('pt-PT')],['Gavetas usadas',used.size+' de '+SK_N],['Categorias',CAT?CAT.c.length:'…'],['Peças na lista',CAT?CAT.p.length.toLocaleString('pt-PT'):'…']];
+  tiles=[['Peças que tenho',ids.length.toLocaleString('pt-PT')],['Gavetas usadas',used.size+' de '+skN()],['Categorias',CAT?CAT.c.length:'…'],['Peças na lista',CAT?CAT.p.length.toLocaleString('pt-PT'):'…']];
  }else if(tab==='vend'){
   const LF=Object.values(figData).filter(f=>f.loose&&f.dest==='vend');
   const paid=sum(list,'paid')+sum(LF,'paid'),sold=sum(list,'sale')+sum(LF,'sold');
@@ -2089,7 +2102,7 @@ $('#fileImp').onchange=async e=>{
 /* ---------- Stock de peças: peças soltas em gavetas, com a lista de peças do BrickLink (pecas.json) ---------- */
 // offsets.stock: g = gaveta de cada categoria {"Top|Sub":nº}; n = nome dado a cada gaveta {nº:"…"};
 // p = peças que tens {id:{t:data, c:[{cor,q}]}}  (c vazio = tens, sem cor nem quantidade registadas)
-const KSK='offsets.stock',SK_N=100;
+const KSK='offsets.stock',skN=()=>Math.max(1,Math.min(500,+stock.size||100)); // número de gavetas (100 de início; muda-se em "Número de gavetas")
 let stock=store.get(KSK,null);if(!stock||typeof stock!=='object')stock={};
 stock.g=stock.g||{};stock.n=stock.n||{};stock.p=stock.p||{};
 const saveStock=()=>{if(!store.set(KSK,stock))saveFail();else memCheck()};
@@ -2141,7 +2154,7 @@ function renderStock(){
   return}
  // gavetas 1–100
  const free=CAT.c.map((c,i)=>i).filter(i=>!stock.g[catKey(i)]);
- const cards=[];for(let g=1;g<=SK_N;g++){const cs=drawerCats(g);if(mode==='used'&&!cs.length)continue;const n=havePartsIn(g).length;
+ const cards=[];for(let g=1;g<=skN();g++){const cs=drawerCats(g);if(mode==='used'&&!cs.length)continue;const n=havePartsIn(g).length;
   cards.push(`<div role="button" tabindex="0" class="fcard gcard${cs.length?'':' gempty'}" data-drawer="${g}"><span class="gno"><small>Gaveta</small>${g}</span><span style="flex:1;min-width:0;text-align:left">
    <b class="gt">${esc(stock.n[g]||(cs.length?cs.map(catName).join(' · '):'Livre'))}</b>
    ${stock.n[g]&&cs.length?`<span class="meta">${esc(cs.map(catName).join(' · '))}</span>`:''}
@@ -2190,12 +2203,31 @@ $('#sgAddSel').addEventListener('change',e=>{const i=e.target.value;if(i==='')re
 $('#sgCats').addEventListener('click',e=>{const b=e.target.closest('[data-out]');if(!b)return;delete stock.g[catKey(+b.dataset.out)];saveStock();sgRender();render()});
 /* todas as categorias de uma vez: escolher a gaveta de cada uma */
 function openCatList(onlyFree){const L=CAT.c.map((c,i)=>i).filter(i=>!onlyFree||!stock.g[catKey(i)]);
- const opts=g=>'<option value="">Sem gaveta</option>'+Array.from({length:SK_N},(_,k)=>`<option value="${k+1}"${+g===k+1?' selected':''}>Gaveta ${k+1}</option>`).join('');
+ const opts=g=>'<option value="">Sem gaveta</option>'+Array.from({length:skN()},(_,k)=>`<option value="${k+1}"${+g===k+1?' selected':''}>Gaveta ${k+1}</option>`).join('');
  $('#scTitle').textContent=onlyFree?'Categorias sem gaveta':'Distribuir categorias pelas gavetas';
  $('#scList').innerHTML=L.map(i=>`<label class="f sccat">${esc(catName(i))} <small>(${CAT.p.filter(x=>x[2]===i).length})</small><select data-ci="${i}">${opts(stock.g[catKey(i)])}</select></label>`).join('')||'<p class="hint">Todas as categorias já têm gaveta.</p>';
  show('#ovSc')}
 $('#scList').addEventListener('change',e=>{const s=e.target.closest('select[data-ci]');if(!s)return;const k=catKey(+s.dataset.ci);if(s.value)stock.g[k]=+s.value;else delete stock.g[k];saveStock();render()});
 $('#skCatsBtn').onclick=()=>{if(CAT)openCatList(false)};
+// número de gavetas: aumentar acrescenta gavetas vazias no fim; reduzir tira as últimas (as categorias que lá estavam passam para outra gaveta ou ficam sem gaveta)
+const snVal=()=>Math.max(1,Math.min(500,parseInt($('#snIn').value)||0));
+function snCheck(){const n=snVal(),old=skN(),m=$('#snMsg');m.className='msg';
+ const gone=Object.entries(stock.g).filter(([k,g])=>+g>n).map(([k,g])=>({k,g:+g}));
+ const ds=[...new Set(gone.map(x=>x.g))].sort((a,b)=>a-b);
+ if(n<old&&ds.length){const nm=[...new Set(gone.map(x=>{const[t,sb]=x.k.split('|');return sb?t+', '+sb:t}))];
+  m.className='msg err';m.textContent=`${ds.length>1?'As gavetas '+joinPt(ds.map(String))+' têm':'A gaveta '+ds[0]+' tem'} categorias (${nm.slice(0,6).join(' · ')}${nm.length>6?' …':''}). Escolhe para onde passam:`;
+  $('#snTo').innerHTML='<option value="">Sem gaveta (arrumar depois)</option>'+Array.from({length:n},(_,i)=>`<option value="${i+1}">Gaveta ${i+1}${stock.n[i+1]?' · '+esc(stock.n[i+1]):''}</option>`).join('');$('#snMove').classList.remove('hide')}
+ else{$('#snMove').classList.add('hide');const fic=n>1?`Ficam ${n} gavetas`:'Fica 1 gaveta';
+  m.textContent=n>old?`${fic}: ${n-old>1?'as gavetas '+(old+1)+' a '+n+' são novas, vazias':'a gaveta '+n+' é nova, vazia'}.`:n<old?`${fic}: ${old-n>1?'saem as gavetas '+(n+1)+' a '+old+' (estão vazias)':'sai a gaveta '+old+' (está vazia)'}.`:`Tens ${n} gaveta${n>1?'s':''}.`}}
+$('#skNBtn').onclick=()=>{$('#snIn').value=skN();snCheck();show('#ovSn')};
+$('#snIn').addEventListener('input',snCheck);
+$('#snMinus').onclick=()=>{$('#snIn').value=Math.max(1,snVal()-1);snCheck()};
+$('#snPlus').onclick=()=>{$('#snIn').value=Math.min(500,snVal()+1);snCheck()};
+$('#snOk').onclick=()=>{const n=snVal(),old=skN();if(n===old){hide('#ovSn');return}
+ let moved=0;if(n<old){const to=+$('#snTo').value||0;Object.keys(stock.g).forEach(k=>{if(+stock.g[k]>n){moved++;if(to)stock.g[k]=to;else delete stock.g[k]}});
+  Object.keys(stock.n).forEach(g=>{if(+g>n)delete stock.n[g]})}
+ stock.size=n;saveStock();hide('#ovSn');render();
+ flash(n>old?`Agora tens ${n} gavetas (mais ${n-old}).`:`Agora tens ${n} gavetas.${moved?` ${moved} categoria${moved>1?'s':''} ${+$('#snTo').value?'passaram para a gaveta '+$('#snTo').value:'ficaram sem gaveta'}.`:''}`,'ok')};
 document.addEventListener('click',e=>{
  if(e.target.id==='skFreeBtn'){openCatList(true);return}
  const hv=e.target.closest('[data-have]');if(hv){const id=hv.dataset.have;if(!stock.p[id]){stock.p[id]={t:today(),c:[]};saveStock();render();flash(`${id} registada no stock${drawerOf(id)?' (gaveta '+drawerOf(id)+')':''}.`,'ok')}else openPart(id);return}
