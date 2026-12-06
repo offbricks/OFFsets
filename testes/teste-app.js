@@ -56,7 +56,8 @@ const INV_FIG=[row('3626c','Minifig Head',14,'Yellow',1),row('973c01','Torso',4,
  }
  // peças em falta: marcar uma como encontrada
  passo='peças em falta';await p.click('.tab[data-t="miss"]');await p.waitForTimeout(500);
- if(await p.$('.mpc .ok')){await p.click('.mpc .ok');await p.waitForTimeout(200);if(await p.$('#askYes:visible'))await p.click('#askYes');await p.waitForTimeout(300)}
+ if(await p.$('.mpc .ok')){await p.click('#grid .mpc .meta');await p.waitForTimeout(150); // abrir a peça mostra os sets e o ✓
+  await p.click('#grid .mpc.open .ok');await p.waitForTimeout(200);if(await p.$('#askYes:visible'))await p.click('#askYes');await p.waitForTimeout(300)}
  // stock: pesquisa
  passo='stock';await p.click('.tab[data-t="stock"]');await p.waitForTimeout(800);
  const q=await p.$('#qs');if(q){await q.fill('brick 1 x 2');await p.waitForTimeout(500)}
