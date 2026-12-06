@@ -388,3 +388,7 @@ As escolhas ficam guardadas para a vez seguinte.
 - OFFspares: novo separador "Set montado". Tira uma foto ao set montado (ou escolhe uma imagem guardada) e o Brickognize sugere até 5 sets parecidos, com imagem e percentagem de certeza. O set pode ter algumas peças em falta.
 - Em cada sugestão: "Abrir no OFFsets" (se já tens o set, abre a ficha) ou "Adicionar ao OFFsets" (começa um set novo com o número preenchido e vai buscar os dados à NET). Também há links para o Rebrickable e o BrickLink.
 - A foto só diz que set é; para saber se está a 100%, valida as peças no Gestor de peças.
+
+## V7.8.7
+- Minifiguras iguais no mesmo set deixam de aparecer como "×2": cada exemplar tem a sua linha, na ficha do set (cada uma com o seu Tem / Incompleta / Falta) e no Gestor de peças (cada uma com a sua secção e as suas peças, contadas à parte).
+- Por baixo continua tudo igual (o set guarda quantas faltam e as peças em falta, somadas). As peças continuam com "×" (ex.: ×2 de uma peça).
