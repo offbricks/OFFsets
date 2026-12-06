@@ -408,3 +408,8 @@ As escolhas ficam guardadas para a vez seguinte.
 - Gestor de peças: além da vibração, pode tocar um som a cada toque no +, no − e no ✓ (o ✓ tem um som um pouco mais alegre). Dá para ter os dois ao mesmo tempo.
 - Definições → "Vibração e som ao contar peças": caixa "Vibrar" e lista "Som" com 6 sons (Clique curto, Beep clássico, Gota, Moeda, Sino, Bolha) ou "Sem som". Os botões +, − e ✓ ao lado deixam ouvir o som escolhido.
 - Vem com vibração ligada e o som "Gota". No iPhone e no PC normalmente só se ouve o som (o aparelho não deixa vibrar).
+
+## V7.9.1
+- Ficha do set: o botão "Actualizar peças" (ou "Gestor de peças do set") passa para o lado de "Ver instruções (LEGO)".
+- As listas de minifiguras e de peças em falta ficam fechadas: abrem para baixo com os botões "Ver faltas minifiguras" e "Ver faltas peças" (e fecham com "Esconder"). Em cada ficha começam sempre fechadas.
+- Se a lista de minifiguras ainda não foi carregada, o aviso continua a aparecer logo.

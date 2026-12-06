@@ -225,6 +225,7 @@ label.f .mpre input{border:0;border-radius:0;flex:1;min-width:0}
 .prow{grid-template-columns:48px minmax(0,1fr) auto}
 .prow .fph{height:48px;background:#fff}
 .sw{display:inline-block;width:11px;height:11px;border-radius:3px;border:1px solid rgba(0,0,0,.25);vertical-align:-1px;margin-right:3px}
+.acts.duo{flex-wrap:nowrap}.acts.duo .btn{flex:1 1 0;min-width:0;text-align:center;justify-content:center;white-space:normal;line-height:1.2}
 .step{display:flex;align-items:center;gap:4px}
 .step button{width:36px;height:36px;border-radius:10px;border:2px solid var(--line);background:var(--card);font-weight:800;font-size:18px;line-height:1;color:var(--ink)}
 .step span{min-width:26px;text-align:center;font-weight:800}
@@ -357,10 +358,11 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
   </div>
 
   <div class="sec hide" id="infoSec"><h4>Informação do set <small id="infoSrc"></small></h4><div id="infoBox" class="ibox"></div>
-   <div class="acts" style="margin-top:8px"><a class="btn" id="btnInstr" target="_blank" rel="noopener">Ver instruções (LEGO)</a></div></div>
-  <div class="sec hide" id="figSec"><h4>Minifiguras <small id="figSecN"></small></h4><div id="figList" class="flist"></div></div>
-  <div class="sec hide" id="partSec"><h4>Peças em falta <small id="partSecN"></small></h4><div id="partMiss" class="flist"></div>
-   <div class="acts" style="margin-top:8px"><button type="button" class="btn" id="btnParts">Gestor de peças do set</button></div></div>
+   <div class="acts duo" style="margin-top:8px"><a class="btn" id="btnInstr" target="_blank" rel="noopener">Ver instruções (LEGO)</a><button type="button" class="btn" id="btnParts">Gestor de peças do set</button></div></div>
+  <div class="sec hide" id="figSec"><h4>Minifiguras <small id="figSecN"></small></h4>
+   <div class="acts" style="margin:0 0 8px"><button type="button" class="btn" id="figTog" aria-expanded="false">Ver faltas minifiguras ▾</button></div><div id="figList" class="flist hide"></div></div>
+  <div class="sec hide" id="partSec"><h4>Peças em falta <small id="partSecN"></small></h4>
+   <div class="acts" style="margin:0 0 8px"><button type="button" class="btn" id="partTog" aria-expanded="false">Ver faltas peças ▾</button></div><div id="partMiss" class="flist hide"></div></div>
 
   <div class="sec"><h4>O meu exemplar</h4>
    <fieldset style="margin:0"><legend>Destino</legend><div class="seg" data-k="dest"><button type="button" data-v="col">Coleção</button><button type="button" data-v="ven">Para venda</button><button type="button" data-v="vend">Vendido</button></div></fieldset>
@@ -644,7 +646,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V7.9.0';
+const VERSION='V7.9.1';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -1339,11 +1341,11 @@ function fcStateTxt(){const ii=fcId&&instInfo(fcId),d=fcId?figData[fcId]||{}:{};
 function renderFigList(){
  const sec=$('#figSec'),L=form.minifigs;
  if(!Array.isArray(L)){
-  if(editId&&(+form.figs>0)){sec.classList.remove('hide');$('#figSecN').textContent='';$('#figList').innerHTML='<p class="hint" style="margin:0">A lista ainda não foi carregada. Em <b>Editar</b>, toca em <b>Procurar na NET</b>, ou usa <b>Ir buscar minifiguras</b>.</p>'}
+  if(editId&&(+form.figs>0)){sec.classList.remove('hide');$('#figSecN').textContent='';$('#figTog').classList.add('hide');$('#figList').classList.remove('hide');$('#figList').innerHTML='<p class="hint" style="margin:0">A lista ainda não foi carregada. Em <b>Editar</b>, toca em <b>Procurar na NET</b>, ou usa <b>Ir buscar minifiguras</b>.</p>'}
   else sec.classList.add('hide');
   return}
  if(!L.length){sec.classList.add('hide');return}
- sec.classList.remove('hide');
+ sec.classList.remove('hide');if($('#figTog').classList.contains('hide')){$('#figTog').classList.remove('hide');togList($('#figTog'),$('#figList'),false,FIG_T)}
  const tot=L.reduce((a,m)=>a+(+m.qty||1),0),mi=L.reduce((a,m)=>a+(+m.missing||0),0);
  $('#figSecN').textContent=`(${tot}${mi?` · ${mi} em falta`:''})`;
  // minifiguras iguais: uma linha por exemplar (completas primeiro, depois as incompletas e por fim as que faltam)
@@ -1456,7 +1458,13 @@ function setLock(on){
  if(typeof renderMissParts==='function'&&$('#ovSet').classList.contains('on')){renderMissParts();renderInfo()}
 }
 $('#btnEdit').onclick=$('#btnEdit2').onclick=()=>{setLock(false)};
+// listas de minifiguras e de peças em falta na ficha: fechadas, abrem com o botão
+function togList(btn,list,open,txt){btn.setAttribute('aria-expanded',String(open));list.classList.toggle('hide',!open);btn.textContent=open?txt[1]+' ▴':txt[0]+' ▾'}
+const FIG_T=['Ver faltas minifiguras','Esconder minifiguras'],PART_T=['Ver faltas peças','Esconder peças'];
+$('#figTog').onclick=e=>{togList(e.currentTarget,$('#figList'),e.currentTarget.getAttribute('aria-expanded')!=='true',FIG_T)};
+$('#partTog').onclick=e=>{togList(e.currentTarget,$('#partMiss'),e.currentTarget.getAttribute('aria-expanded')!=='true',PART_T)};
 function openSet(id){
+ togList($('#figTog'),$('#figList'),false,FIG_T);togList($('#partTog'),$('#partMiss'),false,PART_T);
  editId=id;const s=id?sets.find(x=>x.id===id):null;
  form=s?{...s}:{dest:null,estado:null,caixa:1,instr:1,completo:1,date:today(),valDate:today()}; // set novo: destino e estado por escolher
  for(const[k,sel]of Object.entries(F))$(sel).value=form[k]??'';
