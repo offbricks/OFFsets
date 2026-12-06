@@ -366,7 +366,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
    <fieldset style="margin:0"><legend>Destino</legend><div class="seg" data-k="dest"><button type="button" data-v="col">Coleção</button><button type="button" data-v="ven">Para venda</button><button type="button" data-v="vend">Vendido</button></div></fieldset>
    <fieldset><legend>Estado</legend><div class="seg" data-k="estado"><button type="button" data-v="expo">Exposição</button><button type="button" data-v="novo">Novo</button><button type="button" data-v="usado">Usado</button></div></fieldset>
    <p class="msg err" id="destMsg" style="margin:6px 0 0"></p>
-   <label class="f usedOnly" style="margin-top:10px"><span>Número interno<span id="intReq"> *</span></span><input id="iInt" type="number" inputmode="numeric" min="1"></label>
+   <label class="f usedOnly" style="margin-top:10px"><span>Número interno<span id="intReq"> *</span></span><input id="iInt" type="text" autocomplete="off" autocapitalize="characters" maxlength="20" placeholder=""></label>
    <div class="msg err usedOnly" id="intMsg"></div>
    <div class="row3">
     <fieldset><legend>Caixa</legend><div class="seg yn" data-k="caixa"><button type="button" data-v="1">Sim</button><button type="button" data-v="0">Não</button></div></fieldset>
@@ -637,7 +637,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V7.8.7';
+const VERSION='V7.8.8';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -657,7 +657,7 @@ const setFigIncN=s=>(s.minifigs||[]).reduce((a,m)=>a+figIncN(m),0);
 const figLooseInc=d=>(d.mp||[]).some(p=>+p.missing>0); // minifigura solta com peças em falta
 const BRICK='<svg viewBox="0 0 64 40"><rect x="10" y="2" width="16" height="9" rx="3" fill="#D01012"/><rect x="38" y="2" width="16" height="9" rx="3" fill="#D01012"/><rect x="2" y="9" width="60" height="29" rx="5" fill="#D01012"/></svg>';
 if(TEST&&!sets.length){sets=DEMO_DATA}
-sets.forEach(s=>{if(s.int!=null&&s.int!==''){const m=/(\d+)/.exec(s.int);s.int=m?String(+m[1]):''}});
+sets.forEach(s=>{if(s.int!=null&&s.int!=='')s.int=String(s.int).trim()}); // nº interno: texto livre (letras e números)
 const copiesOf=(n,id)=>sets.filter(s=>s.num===n&&s.id!==id);
 $('#ver').textContent='Versão '+VERSION;
 
@@ -740,7 +740,7 @@ function render(){
  const cmp={rec:(a,b)=>(b.created||0)-(a.created||0),num:(a,b)=>nn(a.num)-nn(b.num)||String(a.num).localeCompare(b.num),
   name:(a,b)=>(a.name||'').localeCompare(b.name||'','pt'),year:(a,b)=>(b.year||0)-(a.year||0),
   theme:(a,b)=>(a.theme||'').localeCompare(b.theme||'','pt')||nn(a.num)-nn(b.num),val:(a,b)=>(+b.val||0)-(+a.val||0),
-  int:(a,b)=>String(a.int||'~').localeCompare(String(b.int||'~'),'pt',{numeric:true})}[so];
+  int:(a,b)=>(!a.int)-(!b.int)||String(a.int).localeCompare(String(b.int),'pt',{numeric:true,sensitivity:'base'})}[so]; // ordem natural: 2, 10, A2, A10
  list.sort(cmp);
  $('#grid').innerHTML=list.map(card).join('');
  const e=$('#empty');
@@ -1021,7 +1021,7 @@ function mItems(o){const out=[];
 function mFilter(o){let L=mItems(o).filter(x=>x.img);if(o.theme)L=L.filter(x=>x.theme===o.theme);
  const nn=v=>parseInt(String(v||'').replace(/\D/g,''))||0,byNum=(a,b)=>String(a.num).localeCompare(String(b.num),'pt',{numeric:true});
  if(o.ord==='rnd'){for(let i=L.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[L[i],L[j]]=[L[j],L[i]]}}
- else if(o.ord==='int')L.sort((a,b)=>(!a.int)-(!b.int)||(a.kind>b.kind?1:a.kind<b.kind?-1:0)||nn(a.int)-nn(b.int)||byNum(a,b));
+ else if(o.ord==='int')L.sort((a,b)=>(!a.int)-(!b.int)||(a.kind>b.kind?1:a.kind<b.kind?-1:0)||String(a.int||'').localeCompare(String(b.int||''),'pt',{numeric:true,sensitivity:'base'})||byNum(a,b));
  else if(o.ord==='num')L.sort((a,b)=>(a.kind===b.kind?0:a.kind==='set'?-1:1)||(a.kind==='fig'?nn(a.num)-nn(b.num):byNum(a,b)));
  else L.sort((a,b)=>(!a.theme)-(!b.theme)||a.theme.localeCompare(b.theme,'pt')||byNum(a,b));
  return L}
@@ -1406,7 +1406,7 @@ function card(s){
 /* ---------- formulário ---------- */
 const F={num:'#iNum',name:'#iName',theme:'#iTheme',sub:'#iSub',year:'#iYear',parts:'#iParts',figs:'#iFigs',int:'#iInt',loc:'#iLoc',date:'#iDate',paid:'#iPaid',rrp:'#iRrp',val:'#iVal',valDate:'#iValDate',sale:'#iSale',notes:'#iNotes'};
 const NUMS=['year','parts','figs','paid','rrp','val','sale'];
-function nextInt(){let m=0;sets.forEach(s=>{const x=parseInt(s.int);if(x)m=Math.max(m,x)});return String(m+1)}
+function nextInt(){let m=0;sets.forEach(s=>{const v=String(s.int||'').trim();if(/^\d+$/.test(v))m=Math.max(m,+v)});return String(m+1)} // sugestão: o número seguinte aos só com algarismos
 function setSeg(k,v){if(k==='dest'&&v==='vend'&&form.dest&&form.dest!=='vend')form.prevDest=form.dest; // lembra o destino antes de vendido
  form[k]=v;$$(`.seg[data-k="${k}"] button`).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===String(v))));vis();updCPlus();if(k==='completo'&&v!==1)$('#compMsg').textContent=''}
 function updCPlus(){const e=$('#cPlus');if(e)e.classList.toggle('hide',!compPlus(form))}
@@ -1491,10 +1491,10 @@ function saveForm(){
   cm.scrollIntoView({block:'center',behavior:'smooth'});return null}
  if(o.sale!=null&&o.sale!==''&&+o.sale>0){if(o.dest!=='vend'){o.prevDest=o.dest;o.dest='vend'}}else if(o.dest==='vend'&&(o.sale==null||o.sale===''))o.dest=o.prevDest||'ven';
  if(!(o.estado==='usado'||o.dest==='ven'||o.dest==='vend'))o.int='';
- o.int=o.int?String(parseInt(o.int)||''):'';
+ o.int=String(o.int||'').trim().replace(/\s+/g,' ').slice(0,20); // letras e números, como foi escrito
  const im=$('#intMsg');im.textContent='';
  if((o.estado==='usado'||o.dest==='ven')&&!o.int){im.textContent=o.dest==='ven'?'Um set para venda tem de ter número interno.':'Um set usado tem de ter número interno.';$('#iInt').focus();return null}
- const dupI=o.int&&sets.find(s=>s.id!==editId&&String(s.int)===o.int);
+ const dupI=o.int&&sets.find(s=>s.id!==editId&&String(s.int||'').toLowerCase()===o.int.toLowerCase()); // a12 e A12 são o mesmo
  if(dupI){im.textContent=`O número ${o.int} já está atribuído ao set ${dupI.num}${dupI.name?' ('+dupI.name+')':''}.`;$('#iInt').focus();return null}
  if(!(o.estado==='usado'||o.dest==='ven'||o.dest==='vend'))o.sale=null;
  if(o.dest!=='ven'&&o.dest!=='vend')o.cons=null;
@@ -1510,7 +1510,7 @@ const nw=n=>NW[n]||String(n);
 const joinPt=a=>a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+' e '+a[a.length-1];
 function sentence(others,saved){
  if(!others.length)return '';
- const nums=l=>l.map(s=>s.int).filter(Boolean).sort((a,b)=>a-b);
+ const nums=l=>l.map(s=>s.int).filter(Boolean).sort((a,b)=>String(a).localeCompare(String(b),'pt',{numeric:true,sensitivity:'base'}));
  const grp=[
   ['usado','ven','usado','usados','para venda'],['usado','col','usado','usados','na minha coleção'],
   ['expo','col','em exposição','em exposição','na minha coleção'],['expo','ven','de exposição','de exposição','para venda'],

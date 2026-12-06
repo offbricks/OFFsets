@@ -392,3 +392,9 @@ As escolhas ficam guardadas para a vez seguinte.
 ## V7.8.7
 - Minifiguras iguais no mesmo set deixam de aparecer como "×2": cada exemplar tem a sua linha, na ficha do set (cada uma com o seu Tem / Incompleta / Falta) e no Gestor de peças (cada uma com a sua secção e as suas peças, contadas à parte).
 - Por baixo continua tudo igual (o set guarda quantas faltam e as peças em falta, somadas). As peças continuam com "×" (ex.: ×2 de uma peça).
+
+## V7.8.8
+- Número interno dos sets passa a ser livre: aceita letras e números (ex.: A12, U-7, 2024B), até 20 caracteres.
+- Não deixa repetir números (a12 e A12 contam como o mesmo).
+- A sugestão "Próximo livre" continua a ser o número seguinte aos que só têm algarismos.
+- Ordenar por número interno fica na ordem natural: 2, 10, A2, A10. Os números antigos ficam como estavam.
