@@ -647,7 +647,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V8.0.5';
+const VERSION='V8.0.6';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -2171,7 +2171,9 @@ function loadCat(){if(CAT)return Promise.resolve(CAT);if(catLoading)return catLo
  catLoading=fetch('pecas.json?v='+encodeURIComponent(VERSION),{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
   j.byId=new Map(j.p.map(x=>[String(x[0]).toLowerCase(),x]));
   // números alternativos do BrickLink (ex.: mão 983 = 3820, o número do Rebrickable): também encontram a peça
-  j.p.forEach(x=>{if(x[3])String(x[3]).split(',').forEach(a=>{a=a.trim().toLowerCase();if(a&&!j.byId.has(a))j.byId.set(a,x)})});j.low=j.p.map(x=>(x[0]+' '+x[1]).toLowerCase().replace(/\s+x\s+/g,'x'));CAT=j;
+  j.p.forEach(x=>{if(x[3])String(x[3]).split(',').forEach(a=>{a=a.trim().toLowerCase();if(a&&!j.byId.has(a))j.byId.set(a,x)})});j.low=j.p.map(x=>(x[0]+' '+x[1]).toLowerCase().replace(/\s+x\s+/g,'x'));
+  // família pelo número (ex.: 93083 -> 93083c01pb01): só quando todas as peças dessa família estão na mesma categoria
+  j.stem=new Map();j.p.forEach(x=>{const st=(String(x[0]).match(/^\d{4,}/)||[])[0];if(!st)return;const o=j.stem.get(st);if(o===undefined)j.stem.set(st,x);else if(o&&o[2]!==x[2])j.stem.set(st,null)});CAT=j;
   // sugestão inicial (só na primeira vez): uma gaveta por categoria principal, com as subcategorias juntas
   if(!stock.init){const tops=[...new Set(j.c.map(c=>c[0]))];j.c.forEach(c=>{const k=c[0]+'|'+c[1];if(stock.g[k]==null)stock.g[k]=tops.indexOf(c[0])+1});stock.init=1;saveStock()}
   // V7.8.1: nova subcategoria "Slope, Curved Inverted" (antes estava junta em "Slope, Curved"): começa na mesma gaveta
@@ -2199,7 +2201,9 @@ function loadCat(){if(CAT)return Promise.resolve(CAT);if(catLoading)return catLo
 const catKey=ci=>CAT.c[ci][0]+'|'+CAT.c[ci][1];
 const catName=ci=>CAT.c[ci][0]==='Decorated'?CAT.c[ci][1]+', Decorated':CAT.c[ci][1]?CAT.c[ci][0]+', '+CAT.c[ci][1]:CAT.c[ci][0];
 // peça base na lista (com ou sem letra de molde: 3957 -> 3957a; 3068b -> 3068)
-const catBase=b=>{const B=CAT.byId;let x=B.get(b);if(!x)x=B.get(b.replace(/c\d+$/,''));if(!x&&/\d[a-z]$/.test(b))x=B.get(b.slice(0,-1));if(!x)x=B.get(b+'a')||B.get(b+'b');return x||null};
+const catBase=b=>{const B=CAT.byId;let x=B.get(b);if(!x)x=B.get(b.replace(/c\d+$/,''));if(!x&&/\d[a-z]$/.test(b))x=B.get(b.slice(0,-1));if(!x)x=B.get(b+'a')||B.get(b+'b');
+ if(!x){const st=(b.match(/^\d{4,}/)||[])[0];if(st)x=CAT.stem.get(st)||null} // última hipótese: outra peça da mesma família (ex.: cavalo 93083pr012 -> 93083c01pb01)
+ return x||null};
 // Peças com outro número no Rebrickable (de onde vêm as peças dos sets) do que no BrickLink (de onde vem a lista do Armazém):
 // o Rebrickable diz qual é o número no BrickLink; fica guardado neste dispositivo (offsets.blmap: número Rebrickable -> números BrickLink)
 const KBL='offsets.blmap';let blMap=store.get(KBL,{})||{},blBusy=false;const blTried=new Set(); // blTried: já perguntado nesta sessão (não repetir se falhar)

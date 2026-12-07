@@ -460,3 +460,6 @@ As escolhas ficam guardadas para a vez seguinte.
 
 ## V8.0.5
 - Peças em falta: quando uma peça não encontra gaveta (porque o número no Rebrickable é diferente do número no BrickLink), a app pergunta ao Rebrickable qual é o número no BrickLink e usa-o para encontrar a gaveta. A resposta fica guardada no dispositivo (só pergunta uma vez por peça). Precisa da chave do Rebrickable e de internet.
+
+## V8.0.6
+- Peças em falta / Armazém: uma peça que não está na lista com aquele número exato encontra a categoria por outra peça da mesma família (o mesmo número base), quando a família está toda numa só categoria. Ex.: o cavalo 93083pr012 (Rebrickable) → família 93083 → "Animal, Land".
