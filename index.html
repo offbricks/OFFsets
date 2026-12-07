@@ -647,7 +647,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V7.9.7';
+const VERSION='V7.9.8';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -803,7 +803,7 @@ const donorBtn=(d,i)=>{const sn=String(d.s.num||'').replace(/-1$/,''),m=donorMis
  const inf=[d.n?'tem '+d.n:'',m?`falta${m>1?'m '+m+' peças':' 1 peça'}`:'',f?`falta${f>1?'m '+f+' minifiguras':' 1 minifigura'}`:''].filter(Boolean).join(' · ');
  return `<button type="button" class="fset don${i===0?' sug':''}" data-id="${esc(d.s.id)}">${i===0?'⭐ ':''}${esc(sn+(d.s.int?' - nº'+d.s.int:''))}${inf?` <small>(${esc(inf)})</small>`:''}</button>`};
 const donorsHTML=(g,D)=>{const L=(D.get(g.k)||[]).slice().sort((a,b)=>donorMiss(b.s)-donorMiss(a.s)||donorFig(b.s)-donorFig(a.s)||String(a.s.num).localeCompare(String(b.s.num),'pt',{numeric:true})); // inclui sets que têm parte das peças (ex.: tem 3 de 4)
- return `<div class="mdon"><div class="mdt">🧰 Tenho nestes sets para venda</div>${L.length?`${L.length>1?'<div class="meta" style="margin-top:2px">Sugestão ⭐: o mais incompleto primeiro.</div>':''}<div class="fsets">${L.map(donorBtn).join('')}</div>`:'<div class="meta" style="margin-top:4px">Nenhum</div>'}</div>`};
+ return `<div class="mdon"><div class="mdt">🧰 Tenho nestes sets para venda</div>${L.length?`<div class="fsets">${L.map(donorBtn).join('')}</div>`:'<div class="meta" style="margin-top:4px">Nenhum</div>'}</div>`};
 function renderMissAll(){
  const q=$('#qm').value.trim().toLowerCase(),{map,need}=missAll(),DON=missDonors();if(need.size)missFetch([...need]);
  if(!CAT)loadCat(); // para saber a gaveta de cada peça

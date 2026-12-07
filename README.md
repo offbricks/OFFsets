@@ -429,3 +429,6 @@ As escolhas ficam guardadas para a vez seguinte.
 
 ## V7.9.7
 - Peças em falta: quando a peça não está confirmada em nenhum set para venda, aparece só "Nenhum".
+
+## V7.9.8
+- Peças em falta: sai a frase "Sugestão ⭐: o mais incompleto primeiro." O set mais incompleto continua em primeiro lugar e com a ⭐.
