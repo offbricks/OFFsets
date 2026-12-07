@@ -423,3 +423,6 @@ As escolhas ficam guardadas para a vez seguinte.
 ## V7.9.5
 - Peças em falta → "Onde ir buscar": o set usado mais incompleto aparece primeiro, com ⭐ (é o que menos perde ao tirar-lhe a peça). Ordem: mais peças em falta, depois mais minifiguras em falta.
 - Cada set mostra também quantas peças e minifiguras lhe faltam (ex.: "faltam 5 peças · falta 1 minifigura").
+
+## V7.9.6
+- Peças em falta: o título "Onde ir buscar · usados à venda com esta peça confirmada" passa a "Tenho nestes sets para venda".
