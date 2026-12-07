@@ -473,6 +473,10 @@ As escolhas ficam guardadas para a vez seguinte.
 ## V8.0.9
 - Correção: as pernas das minifiguras (ex.: 970c00, com ou sem impressão) iam para a gaveta 98 porque eram confundidas com a peça 970 (só as ancas, que é uma Body Part). Agora as famílias de números das pernas e dos troncos (970, 973, 3815… — lista "x" no pecas.json, tirada do catálogo do BrickLink) nunca usam outra peça da família para ganhar gaveta. As peças dessas famílias que estão mesmo na lista (ex.: 970 ancas) continuam na sua gaveta.
 
+## V8.1.6
+
+- Minifiguras: o cartão já não mostra os sets onde a minifigura aparece (vê-se na ficha, em "Em que sets aparece"). No fundo do cartão aparecem os valores: Pago (se houver), Valor venda e, se vendida, Vendida por.
+
 ## V8.1.5
 
 - Minifiguras: o nome ocupa no máximo 2 linhas e depois acaba em "…". A etiqueta "em falta" ou "incompleta" passa para baixo da imagem.

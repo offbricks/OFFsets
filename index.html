@@ -192,7 +192,7 @@ label.f .mpre input{border:0;border-radius:0;flex:1;min-width:0}
 .fcard .fph img,#partsList .fph img,#figList .frow,#prevImg img{cursor:zoom-in}#figList select,#figList button{cursor:pointer}
 /* V8.1.4: "em falta"/"incompleta" das minifiguras sempre dentro do cartão */.fnm2{display:block;max-width:100%}.fnm2 h3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}/* V8.1.5: nome da minifigura em 2 linhas no máximo; estado por baixo da imagem */.fstat{flex:none;background:#fde3e6;color:var(--r);border-radius:999px;padding:3px 10px;font:700 13px system-ui,sans-serif;white-space:nowrap;margin-top:2px}.fname{min-width:0;overflow-wrap:anywhere;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;background:none;border:0;padding:0;text-align:left;font:inherit;color:inherit}
 .fname h3{font-size:16px;line-height:1.2}
-.fbox2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
+.fcard[data-fid]>div:last-child{display:flex;flex-direction:column;align-self:stretch}.fpr{margin-top:auto}.fbox2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
 .sbox{border:1px solid var(--line);background:var(--field);border-radius:10px;padding:6px 8px;font-size:12px;font-weight:700;text-align:left;color:var(--ink);text-decoration:none;display:block;min-height:44px}
 .sbox b{display:block;font-size:13px}.sbox.own{border-color:#9fd3ae;background:#eef8f1}.sbox span{color:var(--mute)}
 .fchead{display:flex;gap:12px;align-items:center}.fchead b{display:block;font:600 18px Fredoka,sans-serif}.fchead small{display:block;color:var(--mute);font-weight:700;font-size:13px}
@@ -653,7 +653,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V8.1.5';
+const VERSION='V8.1.6';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -891,6 +891,9 @@ document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&
 function setThumbs(list,max){const ownSet=new Set(sets.filter(owned).map(s=>normNum(s.num)));
  const L=[...list].sort((a,b)=>ownSet.has(normNum(b.num))-ownSet.has(normNum(a.num)));
  return '<span class="sthumbs">'+L.slice(0,max).map(x=>`<i class="${ownSet.has(normNum(x.num))?'own':''}" title="${esc(String(normNum(x.num)).replace(/-1$/,'')+' · '+(x.name||''))}">${sthImg(x.img)}</i>`).join('')+(L.length>max?`<i>+${L.length-max}</i>`:'')+'</span>'}
+/* V8.1.6: no cartão da minifigura mostra os valores de venda (como nos sets); os sets onde aparece vêem-se só na ficha */
+const figPrices=fd=>{const n=v=>v===''||v==null||isNaN(+v)?null:+v,val=n(fd.val),sold=n(fd.sold),paid=n(fd.paid);
+ return `<div class="prices fpr">${paid!=null?`<span>Pago<br><b>${eur(paid)}</b></span>`:''}<span>Valor venda<br><b>${eur(val)}</b></span>${fd.dest==='vend'||sold!=null?`<span>Vendida por<br><b>${eur(sold)}</b></span>`:''}</div>`};
 function figCardHTML(f){
  const c=figSetsCache[refOf(f.id)],all=c&&Date.now()-c.t<30*864e5?c.list:null,fd={dest:f.dest,estado:f.estado,...(figData[f.id]||{})};
  let setsHTML='';
@@ -907,7 +910,7 @@ function figCardHTML(f){
   <button type="button" class="fname fnm2" data-fc="${esc(f.id)}"><h3>${esc(f.name||f.id)}</h3></button>
   <button type="button" class="fname meta" data-fc="${esc(f.id)}">${esc(figRefTxt(f.id))}</button>
   ${st}
-  ${setsHTML}
+  ${figPrices(fd)}
  </div></div>`;
 }
 function refreshFigCard(id){[...figAgg.keys()].filter(k=>k===id||refOf(k)===id).forEach(k=>{const el=document.querySelector(`.fcard[data-fid="${CSS.escape(k)}"]`),f=figAgg.get(k);if(!el||!f)return;el.outerHTML=figCardHTML(f);
