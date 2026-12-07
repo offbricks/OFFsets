@@ -419,3 +419,7 @@ As escolhas ficam guardadas para a vez seguinte.
 - Peças em falta: ao tocar numa peça, além de "Faz falta em" (os sets onde falta), aparece "🧰 Onde ir buscar": os sets usados à venda (não vendidos) onde essa peça foi confirmada no Gestor de peças. Para uma emergência.
 - Conta como confirmada a peça marcada com ✓ ou contada até ao fim; se o set só tem parte dessas peças, mostra quantas tem (ex.: "tem 3"). Tocar no set abre a ficha.
 - Só aparecem sets que já foram validados peça a peça (os outros a app não sabe se têm a peça).
+
+## V7.9.5
+- Peças em falta → "Onde ir buscar": o set usado mais incompleto aparece primeiro, com ⭐ (é o que menos perde ao tirar-lhe a peça). Ordem: mais peças em falta, depois mais minifiguras em falta.
+- Cada set mostra também quantas peças e minifiguras lhe faltam (ex.: "faltam 5 peças · falta 1 minifigura").
