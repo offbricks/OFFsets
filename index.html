@@ -192,7 +192,7 @@ label.f .mpre input{border:0;border-radius:0;flex:1;min-width:0}
 .fcard .fph img,#partsList .fph img,#figList .frow,#prevImg img{cursor:zoom-in}#figList select,#figList button{cursor:pointer}
 /* V8.1.4: "em falta"/"incompleta" das minifiguras sempre dentro do cartão */.fnm2{display:block;max-width:100%}.fnm2 h3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}/* V8.1.5: nome da minifigura em 2 linhas no máximo; estado por baixo da imagem */.fstat{flex:none;background:#fde3e6;color:var(--r);border-radius:999px;padding:3px 10px;font:700 13px system-ui,sans-serif;white-space:nowrap;margin-top:2px}.fname{min-width:0;overflow-wrap:anywhere;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;background:none;border:0;padding:0;text-align:left;font:inherit;color:inherit}
 .fname h3{font-size:16px;line-height:1.2}
-.fcard[data-fid]>div:last-child{display:flex;flex-direction:column;align-self:stretch}.fpr{margin-top:auto}.fbox2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
+.fcard[data-fid]>div:last-child{display:flex;flex-direction:column;align-self:stretch}.fpr{margin-top:auto}.fcard[data-fid] .mimg{width:88px}.fcard[data-fid] .fstat{font-size:12px;padding:3px 8px}.thhead{grid-column:1/-1;font:700 20px Fredoka,sans-serif;margin:8px 0 -4px;padding-bottom:4px;border-bottom:2px solid var(--line)}.thhead small{font-size:15px;color:var(--mute)}.fbox2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
 .sbox{border:1px solid var(--line);background:var(--field);border-radius:10px;padding:6px 8px;font-size:12px;font-weight:700;text-align:left;color:var(--ink);text-decoration:none;display:block;min-height:44px}
 .sbox b{display:block;font-size:13px}.sbox.own{border-color:#9fd3ae;background:#eef8f1}.sbox span{color:var(--mute)}
 .fchead{display:flex;gap:12px;align-items:center}.fchead b{display:block;font:600 18px Fredoka,sans-serif}.fchead small{display:block;color:var(--mute);font-weight:700;font-size:13px}
@@ -314,7 +314,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
  <div class="tools hide" id="figTools">
   <input id="qf" type="search" autocomplete="off" placeholder="Procurar minifigura por nome ou código…" aria-label="Procurar minifigura">
   <select id="figDest" aria-label="Origem"><option value="">Todas</option><option value="col">Coleção particular</option><option value="ven">Para venda</option></select>
-  <select id="figSort" aria-label="Ordenar minifiguras"><option value="name">Nome</option><option value="qty">Quantidade</option><option value="code">Ref. Rebrickable</option></select>
+  <select id="figSort" aria-label="Ordenar minifiguras"><option value="name">Nome</option><option value="qty">Quantidade</option><option value="code">Ref. Rebrickable</option><option value="theme">Tema</option></select>
  </div>
  <div class="tools hide" id="missTools">
   <input id="qm" type="search" autocomplete="off" placeholder="Procurar por referência, nome, cor ou set…" aria-label="Procurar peça em falta">
@@ -653,7 +653,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V8.1.6';
+const VERSION='V8.1.7';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -894,6 +894,7 @@ function setThumbs(list,max){const ownSet=new Set(sets.filter(owned).map(s=>norm
 /* V8.1.6: no cartão da minifigura mostra os valores de venda (como nos sets); os sets onde aparece vêem-se só na ficha */
 const figPrices=fd=>{const n=v=>v===''||v==null||isNaN(+v)?null:+v,val=n(fd.val),sold=n(fd.sold),paid=n(fd.paid);
  return `<div class="prices fpr">${paid!=null?`<span>Pago<br><b>${eur(paid)}</b></span>`:''}<span>Valor venda<br><b>${eur(val)}</b></span>${fd.dest==='vend'||sold!=null?`<span>Vendida por<br><b>${eur(sold)}</b></span>`:''}</div>`};
+const figTh=f=>String((figData[f.id]||{}).theme||f.theme||'').trim();
 function figCardHTML(f){
  const c=figSetsCache[refOf(f.id)],all=c&&Date.now()-c.t<30*864e5?c.list:null,fd={dest:f.dest,estado:f.estado,...(figData[f.id]||{})};
  let setsHTML='';
@@ -942,14 +943,16 @@ function renderFigs(){
  if(q)list=list.filter(f=>(f.name+' '+f.ref+' '+f.no+' '+((figData[f.id]||{}).bl||'')).toLowerCase().includes(q));
  const cnt={};all.forEach(f=>{if(f.have)cnt[f.ref]=(cnt[f.ref]||0)+1});const map={size:all.length};
  const nn=v=>parseInt(String(v).replace(/\D/g,''))||0;
- list.sort({name:(a,b)=>(a.name||'').localeCompare(b.name||'','pt'),qty:(a,b)=>(cnt[b.ref]||0)-(cnt[a.ref]||0)||(a.name||'').localeCompare(b.name||'','pt')||String(a.no).localeCompare(String(b.no),'pt',{numeric:true}),code:(a,b)=>nn(refOf(a.id))-nn(refOf(b.id))||String(a.id).localeCompare(String(b.id))}[so]);
+ list.sort({name:(a,b)=>(a.name||'').localeCompare(b.name||'','pt'),qty:(a,b)=>(cnt[b.ref]||0)-(cnt[a.ref]||0)||(a.name||'').localeCompare(b.name||'','pt')||String(a.no).localeCompare(String(b.no),'pt',{numeric:true}),code:(a,b)=>nn(refOf(a.id))-nn(refOf(b.id))||String(a.id).localeCompare(String(b.id)),
+  theme:(a,b)=>!figTh(a)-!figTh(b)||figTh(a).localeCompare(figTh(b),'pt')||(a.name||'').localeCompare(b.name||'','pt')||String(a.no).localeCompare(String(b.no),'pt',{numeric:true})}[so]); // V8.1.7: por tema (sem tema no fim)
  const pend=sets.filter(s=>owned(s)&&!Array.isArray(s.minifigs)&&normNum(s.num)).length;
  const bar=$('#figBar');bar.classList.toggle('hide',!pend);
  if(pend)$('#figBarT').textContent=`${pend} set${pend>1?'s':''} ainda sem lista de minifiguras.`+(key?'':' Primeiro põe a chave do Rebrickable nas Definições.');
  figAgg=new Map(list.map(f=>[f.id,f]));
  const preIds=[...new Set(list.map(f=>refOf(f.id)))].filter(id=>/^fig-/i.test(id));
  if(TEST)figPrefetch(preIds);
- $('#grid').innerHTML=list.map(figCardHTML).join('');
+ let lastTh=null;const thN={};if(so==='theme')list.forEach(f=>{const t=figTh(f);thN[t]=(thN[t]||0)+1});
+ $('#grid').innerHTML=list.map(f=>{let h='';if(so==='theme'){const t=figTh(f);if(t!==lastTh){lastTh=t;h=`<div class="thhead">${esc(t||'Sem tema')} <small>${thN[t]}</small></div>`}}return h+figCardHTML(f)}).join('');
  if(!TEST)figPrefetch(preIds);
  const e=$('#empty');
  if(!list.length){e.classList.remove('hide');e.innerHTML='<p>'+(map.size?'Nenhuma minifigura corresponde à procura.':'Ainda não há minifiguras. Procura os sets no Rebrickable, usa <b>Ir buscar minifiguras</b> ou toca em <b>+ Adicionar minifigura</b>.')+'</p>'}
