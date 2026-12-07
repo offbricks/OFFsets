@@ -190,7 +190,7 @@ label.f .mpre input{border:0;border-radius:0;flex:1;min-width:0}
 .imgfull{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:70;display:none;align-items:center;justify-content:center;padding:12px;cursor:zoom-out}
 .imgfull.on{display:flex}.imgfull img{max-width:100%;max-height:100%;object-fit:contain;background:#fff;border-radius:12px;padding:10px}
 .fcard .fph img,#partsList .fph img,#figList .frow,#prevImg img{cursor:zoom-in}#figList select,#figList button{cursor:pointer}
-/* V8.1.4: "em falta"/"incompleta" das minifiguras sempre dentro do cartão */.fstat{flex:none;background:#fde3e6;color:var(--r);border-radius:999px;padding:3px 10px;font:700 13px system-ui,sans-serif;white-space:nowrap;margin-top:2px}.fname{min-width:0;overflow-wrap:anywhere;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;background:none;border:0;padding:0;text-align:left;font:inherit;color:inherit}
+/* V8.1.4: "em falta"/"incompleta" das minifiguras sempre dentro do cartão */.fnm2{display:block;max-width:100%}.fnm2 h3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}/* V8.1.5: nome da minifigura em 2 linhas no máximo; estado por baixo da imagem */.fstat{flex:none;background:#fde3e6;color:var(--r);border-radius:999px;padding:3px 10px;font:700 13px system-ui,sans-serif;white-space:nowrap;margin-top:2px}.fname{min-width:0;overflow-wrap:anywhere;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;background:none;border:0;padding:0;text-align:left;font:inherit;color:inherit}
 .fname h3{font-size:16px;line-height:1.2}
 .fbox2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
 .sbox{border:1px solid var(--line);background:var(--field);border-radius:10px;padding:6px 8px;font-size:12px;font-weight:700;text-align:left;color:var(--ink);text-decoration:none;display:block;min-height:44px}
@@ -653,7 +653,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V8.1.4';
+const VERSION='V8.1.5';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -903,8 +903,8 @@ function figCardHTML(f){
   setsHTML=`<div class="fsets">${fsetBtns(f)}</div><button type="button" class="btn fother" data-fig="${esc(refOf(f.id))}">Também aparece em…${all?' ('+all.length+' sets)'+setThumbs(all,6):''}</button>`;
  }
  const st=fd&&(fd.dest||fd.estado)?`<div class="fstate">${[fd.dest==='vend'?'Vendida':fd.dest==='ven'?'Para venda':fd.dest==='col'?'Coleção':'',{expo:'Exposição',novo:'Nova',usado:'Usada'}[fd.estado]||'',figNoTxt(f.id)?'nº '+figNoTxt(f.id):'',fd.loc?'Local: '+fd.loc:''].filter(Boolean).map(esc).join(' · ')}${fd.cons?` · <span class="st" title="Conservação ${fd.cons}/5">${'★'.repeat(fd.cons)}${'☆'.repeat(5-fd.cons)}</span>`:''}</div>`:'';
- return `<div class="fcard" data-fid="${esc(f.id)}"><div class="fph" data-zoom="${esc(f.img||'')}">${figImg(f.img)}</div><div style="flex:1;min-width:0">
-  <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><button type="button" class="fname" data-fc="${esc(f.id)}"><h3>${esc(f.name||f.id)}</h3></button>${f.miss?'<span class="fstat">em falta</span>':f.inc?'<span class="fstat">incompleta</span>':''}</div>
+ return `<div class="fcard" data-fid="${esc(f.id)}"><div class="mimg"><div class="fph" data-zoom="${esc(f.img||'')}">${figImg(f.img)}</div>${f.miss?'<span class="fstat">em falta</span>':f.inc?'<span class="fstat">incompleta</span>':''}</div><div style="flex:1;min-width:0">
+  <button type="button" class="fname fnm2" data-fc="${esc(f.id)}"><h3>${esc(f.name||f.id)}</h3></button>
   <button type="button" class="fname meta" data-fc="${esc(f.id)}">${esc(figRefTxt(f.id))}</button>
   ${st}
   ${setsHTML}
