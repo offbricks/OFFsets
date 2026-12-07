@@ -647,7 +647,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V8.0.0';
+const VERSION='V8.0.1';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -2178,6 +2178,10 @@ function loadCat(){if(CAT)return Promise.resolve(CAT);if(catLoading)return catLo
   j.dec=new Map();j.c.forEach((c,i)=>{if(c[0]==='Decorated')j.dec.set(c[1],i)});
   if(!stock.mig800&&j.dec.size){const g0=stock.g['Decorated|']!=null?+stock.g['Decorated|']:Math.min(100,+stock.size||100);delete stock.g['Decorated|'];
    j.dec.forEach((i,sub)=>{stock.g['Decorated|'+sub]=g0}); /* também num início novo (a sugestão inicial punha-as noutra gaveta) */stock.mig800=1;stock.mig799=1;saveStock()}
+  // categorias com a decorada ao lado (ex.: "Minifigure, Utensil" -> "Minifigure, Utensil, Decorated"): uma peça impressa vai para a decorada
+  j.decX=new Map();j.c.forEach((c,i)=>{if(c[0]!=='Decorated'&&/, Decorated$/.test(c[1]))j.decX.set(c[0]+', '+c[1].replace(/, Decorated$/,''),i)});
+  // V8.0.1: utensílios das minifiguras e das mini dolls (com os decorados) juntos na gaveta 99, chamada "Utensílios"
+  if(!stock.mig801&&j.c.some(c=>c[0]==='Minifigure')){const g=Math.min(99,+stock.size||100);['Minifigure|Utensil','Minifigure|Utensil, Decorated','Mini Doll|Utensil'].forEach(k=>{stock.g[k]=g});stock.n[g]='Utensílios';stock.mig801=1;saveStock()}
   render();return j}).catch(()=>{catErr=true;catLoading=null;render()});
  return catLoading}
 const catKey=ci=>CAT.c[ci][0]+'|'+CAT.c[ci][1];
@@ -2187,7 +2191,7 @@ const catBase=b=>{const B=CAT.byId;let x=B.get(b);if(!x)x=B.get(b.replace(/c\d+$
 const catOfPart=id=>{if(!CAT)return null;const k=String(id).toLowerCase();let x=CAT.byId.get(k);if(x)return x[2];
  // decorada (padrão impresso: 3001pr0001, 3068bpb12, 3069bpx1, 3001p01…): vai para a categoria decorada da sua categoria mãe
  // (ex.: Brick -> "Brick, Decorated"); se a mãe não tem categoria decorada no BrickLink, fica na própria categoria mãe
- const m=/^(.+?)(?:pr|pb|px|pat|p)\d+.*$/.exec(k);if(m){const bx=catBase(m[1]);if(bx){const di=CAT.dec&&CAT.dec.get(catName(bx[2]));return di!=null?di:bx[2]}}
+ const m=/^(.+?)(?:pr|pb|px|pat|p)\d+.*$/.exec(k);if(m){const bx=catBase(m[1]);if(bx){const nm=catName(bx[2]),di=(CAT.dec&&CAT.dec.get(nm))??(CAT.decX&&CAT.decX.get(nm));return di!=null?di:bx[2]}}
  x=catBase(k.replace(/c\d+$/,'')); // montagem (ex.: 973c01): usa a peça base da lista
  return x&&x[0].toLowerCase()!==k?x[2]:null};
 const isDec=i=>CAT.c[i]&&CAT.c[i][0]==='Decorated';

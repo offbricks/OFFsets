@@ -441,3 +441,8 @@ As escolhas ficam guardadas para a vez seguinte.
 ## V8.0.0
 - Armazém: a categoria única "Decorated" da V7.9.9 passa a 35 categorias decoradas separadas, como no BrickLink ("Brick, Decorated", "Tile, Decorated", "Slope, Curved, Decorated"…). Começam todas na gaveta 100; cada uma pode mudar de gaveta à parte.
 - Cada peça decorada vai para a decorada da sua categoria mãe (ex.: 3001pr0001 → "Brick, Decorated"; 3068bpr0123 → "Tile, Decorated"). Se a mãe não tem categoria decorada no BrickLink (ex.: Antenna), fica na própria categoria mãe.
+
+## V8.0.1
+- Armazém: juntam-se à lista as peças das categorias do BrickLink "Minifigure, Utensil" (339), "Minifigure, Utensil, Decorated" (603) e "Mini Doll, Utensil" (4), tiradas do catálogo de peças do BrickLink (Parts.xml).
+- As três ficam na gaveta 99, que passa a chamar-se "Utensílios". Os utensílios aparecem na pesquisa do Armazém e com "Gaveta 99" em Peças em falta.
+- Um utensílio impresso que não esteja na lista (ex.: 2343pr0001) vai para "Minifigure, Utensil, Decorated".
