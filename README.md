@@ -437,3 +437,7 @@ As escolhas ficam guardadas para a vez seguinte.
 - Armazém: nova categoria "Decorated" com todas as peças com padrão impresso (decoradas) das categorias aprovadas, seja qual for a categoria mãe (Brick, Tile, Slope…). Vai toda para a gaveta 100.
 - A app reconhece a peça decorada pelo número (ex.: 3001pr0001, 3068bpb12, 3069bpx1, 3001p01, 3039pat0001) quando a peça base é de uma categoria aprovada. As decoradas de minifiguras, DUPLO, etc. continuam de fora.
 - As peças decoradas não entram na pesquisa do Armazém (são mais de 38 000); a gaveta aparece em Peças em falta e nas fichas das peças.
+
+## V8.0.0
+- Armazém: a categoria única "Decorated" da V7.9.9 passa a 35 categorias decoradas separadas, como no BrickLink ("Brick, Decorated", "Tile, Decorated", "Slope, Curved, Decorated"…). Começam todas na gaveta 100; cada uma pode mudar de gaveta à parte.
+- Cada peça decorada vai para a decorada da sua categoria mãe (ex.: 3001pr0001 → "Brick, Decorated"; 3068bpr0123 → "Tile, Decorated"). Se a mãe não tem categoria decorada no BrickLink (ex.: Antenna), fica na própria categoria mãe.

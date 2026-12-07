@@ -647,7 +647,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V7.9.9';
+const VERSION='V8.0.0';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -2173,21 +2173,25 @@ function loadCat(){if(CAT)return Promise.resolve(CAT);if(catLoading)return catLo
   if(!stock.init){const tops=[...new Set(j.c.map(c=>c[0]))];j.c.forEach(c=>{const k=c[0]+'|'+c[1];if(stock.g[k]==null)stock.g[k]=tops.indexOf(c[0])+1});stock.init=1;saveStock()}
   // V7.8.1: nova subcategoria "Slope, Curved Inverted" (antes estava junta em "Slope, Curved"): começa na mesma gaveta
   if(!stock.mig781){const g=stock.g['Slope|Curved'];if(stock.g['Slope|Curved Inverted']==null&&g!=null)stock.g['Slope|Curved Inverted']=g;stock.mig781=1;saveStock()}
-  // V7.9.9: nova categoria "Decorated" (todas as peças com padrão impresso, de qualquer categoria): vai toda para a gaveta 100
-  j.dec=j.c.findIndex(c=>c[0]==='Decorated');
-  if(!stock.mig799&&j.dec>=0){stock.g['Decorated|']=Math.min(100,+stock.size||100);stock.mig799=1;saveStock()}
+  // V8.0.0: 35 categorias decoradas (as do BrickLink: "Brick, Decorated", "Tile, Decorated"…), cada uma ligada à sua categoria mãe.
+  // Começam todas na gaveta 100 (ou na gaveta que tinha a antiga categoria única "Decorated" da V7.9.9).
+  j.dec=new Map();j.c.forEach((c,i)=>{if(c[0]==='Decorated')j.dec.set(c[1],i)});
+  if(!stock.mig800&&j.dec.size){const g0=stock.g['Decorated|']!=null?+stock.g['Decorated|']:Math.min(100,+stock.size||100);delete stock.g['Decorated|'];
+   j.dec.forEach((i,sub)=>{stock.g['Decorated|'+sub]=g0}); /* também num início novo (a sugestão inicial punha-as noutra gaveta) */stock.mig800=1;stock.mig799=1;saveStock()}
   render();return j}).catch(()=>{catErr=true;catLoading=null;render()});
  return catLoading}
 const catKey=ci=>CAT.c[ci][0]+'|'+CAT.c[ci][1];
-const catName=ci=>CAT.c[ci][1]?CAT.c[ci][0]+', '+CAT.c[ci][1]:CAT.c[ci][0];
+const catName=ci=>CAT.c[ci][0]==='Decorated'?CAT.c[ci][1]+', Decorated':CAT.c[ci][1]?CAT.c[ci][0]+', '+CAT.c[ci][1]:CAT.c[ci][0];
 // peça base na lista (com ou sem letra de molde: 3957 -> 3957a; 3068b -> 3068)
 const catBase=b=>{const B=CAT.byId;let x=B.get(b);if(!x)x=B.get(b.replace(/c\d+$/,''));if(!x&&/\d[a-z]$/.test(b))x=B.get(b.slice(0,-1));if(!x)x=B.get(b+'a')||B.get(b+'b');return x||null};
 const catOfPart=id=>{if(!CAT)return null;const k=String(id).toLowerCase();let x=CAT.byId.get(k);if(x)return x[2];
- // decorada (padrão impresso: 3001pr0001, 3068bpb12, 3069bpx1, 3001p01…) de uma peça das categorias aprovadas -> categoria "Decorated"
- const m=/^(.+?)(?:pr|pb|px|pat|p)\d+.*$/.exec(k);if(m&&CAT.dec>=0&&catBase(m[1]))return CAT.dec;
+ // decorada (padrão impresso: 3001pr0001, 3068bpb12, 3069bpx1, 3001p01…): vai para a categoria decorada da sua categoria mãe
+ // (ex.: Brick -> "Brick, Decorated"); se a mãe não tem categoria decorada no BrickLink, fica na própria categoria mãe
+ const m=/^(.+?)(?:pr|pb|px|pat|p)\d+.*$/.exec(k);if(m){const bx=catBase(m[1]);if(bx){const di=CAT.dec&&CAT.dec.get(catName(bx[2]));return di!=null?di:bx[2]}}
  x=catBase(k.replace(/c\d+$/,'')); // montagem (ex.: 973c01): usa a peça base da lista
  return x&&x[0].toLowerCase()!==k?x[2]:null};
-const catCount=i=>i===CAT.dec?'peças com padrão impresso, de todas as categorias':CAT.p.filter(x=>x[2]===i).length+' tipos de peça';
+const isDec=i=>CAT.c[i]&&CAT.c[i][0]==='Decorated';
+const catCount=i=>isDec(i)?'peças com padrão impresso':CAT.p.filter(x=>x[2]===i).length+' tipos de peça';
 const drawerOf=id=>{const ci=catOfPart(id);if(ci==null)return null;const g=stock.g[catKey(ci)];return g?+g:null};
 const blImg=id=>`https://img.bricklink.com/ItemImage/PL/${encodeURIComponent(id)}.png`;
 const skImg=id=>`<img src="${esc(blImg(id))}" alt="" loading="lazy" data-fb="part">`;
@@ -2272,7 +2276,7 @@ $('#sgCats').addEventListener('click',e=>{const b=e.target.closest('[data-out]')
 function openCatList(onlyFree){const L=CAT.c.map((c,i)=>i).filter(i=>!onlyFree||!stock.g[catKey(i)]);
  const opts=g=>'<option value="">Sem gaveta</option>'+Array.from({length:skN()},(_,k)=>`<option value="${k+1}"${+g===k+1?' selected':''}>Gaveta ${k+1}</option>`).join('');
  $('#scTitle').textContent=onlyFree?'Categorias sem gaveta':'Distribuir categorias pelas gavetas';
- $('#scList').innerHTML=L.map(i=>`<label class="f sccat">${esc(catName(i))} <small>(${i===CAT.dec?'decoradas':CAT.p.filter(x=>x[2]===i).length})</small><select data-ci="${i}">${opts(stock.g[catKey(i)])}</select></label>`).join('')||'<p class="hint">Todas as categorias já têm gaveta.</p>';
+ $('#scList').innerHTML=L.map(i=>`<label class="f sccat">${esc(catName(i))} <small>(${isDec(i)?'decoradas':CAT.p.filter(x=>x[2]===i).length})</small><select data-ci="${i}">${opts(stock.g[catKey(i)])}</select></label>`).join('')||'<p class="hint">Todas as categorias já têm gaveta.</p>';
  show('#ovSc')}
 $('#scList').addEventListener('change',e=>{const s=e.target.closest('select[data-ci]');if(!s)return;const k=catKey(+s.dataset.ci);if(s.value)stock.g[k]=+s.value;else delete stock.g[k];saveStock();render()});
 $('#skCatsBtn').onclick=()=>{if(CAT)openCatList(false)};
