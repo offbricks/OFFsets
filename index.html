@@ -647,7 +647,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V8.0.6';
+const VERSION='V8.0.7';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -2195,6 +2195,8 @@ function loadCat(){if(CAT)return Promise.resolve(CAT);if(catLoading)return catLo
   if(!stock.mig803&&j.c.some(c=>c[0]==='Minifigure'&&c[1]==='Body Part')){stock.g['Minifigure|Body Part']=98;if(!stock.n[98])stock.n[98]='Body Parts';stock.mig803=1;saveStock()}
   // V8.0.4: acessórios Friends (categoria "Friends" do BrickLink) na gaveta 97, chamada "Friends"
   if(!stock.mig804&&j.c.some(c=>c[0]==='Friends')){stock.g['Friends|']=97;stock.n[97]='Friends';stock.mig804=1;saveStock()}
+  // V8.0.7: armas das minifiguras na gaveta 96, chamada "Armas"
+  if(!stock.mig807&&j.c.some(c=>c[0]==='Minifigure'&&c[1]==='Weapon')){stock.g['Minifigure|Weapon']=96;stock.n[96]='Armas';stock.mig807=1;saveStock()}
   if(!stock.mig801&&j.c.some(c=>c[0]==='Minifigure')){const g=Math.min(99,+stock.size||100);['Minifigure|Utensil','Minifigure|Utensil, Decorated','Mini Doll|Utensil'].forEach(k=>{stock.g[k]=g});stock.n[g]='Utensílios';stock.mig801=1;saveStock()}
   render();return j}).catch(()=>{catErr=true;catLoading=null;render()});
  return catLoading}

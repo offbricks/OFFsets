@@ -463,3 +463,6 @@ As escolhas ficam guardadas para a vez seguinte.
 
 ## V8.0.6
 - Peças em falta / Armazém: uma peça que não está na lista com aquele número exato encontra a categoria por outra peça da mesma família (o mesmo número base), quando a família está toda numa só categoria. Ex.: o cavalo 93083pr012 (Rebrickable) → família 93083 → "Animal, Land".
+
+## V8.0.7
+- Armazém: juntam-se as 316 peças da categoria do BrickLink "Minifigure, Weapon" (espadas, machados, bestas, pistolas…), com os números alternativos, na gaveta 96, chamada "Armas".
