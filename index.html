@@ -202,6 +202,10 @@ label.f .mpre input{border:0;border-radius:0;flex:1;min-width:0}
 .mpc .fph{width:74px;height:74px}#grid .mpc:not(.skc){cursor:pointer}#grid .mpc:not(.skc) .mopen{display:none}#grid .mpc.open .mopen{display:block}#grid .mpc.open{border-color:var(--b)}.snrow{display:flex;gap:10px;align-items:center;justify-content:center;margin:6px 0 12px}.snrow .btn{min-width:56px;font-size:22px}.snrow input{width:110px;text-align:center;font-size:22px;font-weight:800;min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink)}
 .mdt{font-size:12px;font-weight:800;color:var(--mute);margin-top:8px}.mdon{margin-top:4px;border-top:1px dashed var(--line);padding-top:2px}.fset.don.sug{border-width:2px;border-color:light-dark(#237841,#5fbf7c)}.fset.don{background:light-dark(#e3f4e8,#1e3a28);border-color:light-dark(#9fd3ad,#2f6b43);color:light-dark(#1d5e33,#b9e6c6)}
 .mimg{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px}.mgav{font-size:13px;font-weight:800;color:var(--b);white-space:nowrap}.mpc h3{color:var(--ink)}
+/* V8.1.1: na lista de peças em falta, os quadros fechados ficam todos do mesmo tamanho (descrição em 2 linhas com …) */
+#grid .mpc:not(.skc){align-self:start;min-height:128px}#grid .mpc:not(.skc) .mimg{min-height:96px}#grid .mpc:not(.skc) .mnm{min-height:2.7em;line-height:1.35}
+#grid .mpc:not(.skc) h3{min-width:0}#grid .mpc:not(.skc):not(.open) h3,#grid .mpc:not(.skc):not(.open) .mcl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#grid .mpc:not(.skc):not(.open) .mnm{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
 .mset{display:inline-flex;align-items:stretch;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--field)}
 .mset .fset{border:0;border-radius:0;background:transparent}
 .mset .ok{border:0;border-left:1px solid var(--line);background:#e3f4e8;color:#1d5e33;font-weight:800;min-width:40px;min-height:32px;font-size:15px}
@@ -647,7 +651,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V8.1.0';
+const VERSION='V8.1.1';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -816,7 +820,7 @@ function renderMissAll(){
  list.sort(so==='gav'?(a,b)=>gv(a)-gv(b)||ref(a,b)||cor(a,b):so==='cor'?(a,b)=>cor(a,b)||ref(a,b):so==='qtd'?(a,b)=>b.total-a.total||ref(a,b):(a,b)=>ref(a,b)||cor(a,b));
  $('#grid').innerHTML=list.map(g=>`<div class="fcard mpc${missOpen.has(g.k)?' open':''}" data-mk="${esc(g.k)}"><div class="mimg"><div class="fph">${partImg(g.img)}</div>${(gv=>gv?`<div class="mgav">Gaveta ${gv}</div>`:'')(CAT&&drawerOf(g.part))}</div><div style="flex:1;min-width:0">
   <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><h3>${esc(g.part)}</h3><span class="qtyb" style="color:var(--r)">×${g.total}</span></div>
-  <div class="meta">${esc(g.name||'')}</div><div class="meta">${colorTxt(g)}</div>
+  <div class="meta mnm">${esc(g.name||'')}</div><div class="meta mcl">${colorTxt(g)}</div>
   <div class="mopen">${stockHit(g)}<div class="mdt">Faz falta em</div><div class="fsets">${g.from.map(f=>fromBtn(g,f)).join('')}</div>${donorsHTML(g,DON)}</div>
  </div></div>`).join(''); // 3 linhas: referência e quantidade, descrição, cor; tocando na peça mostra os sets onde faz falta
  $$('#grid .fph img').forEach(i=>i.onerror=()=>{i.parentNode.innerHTML=PART});
