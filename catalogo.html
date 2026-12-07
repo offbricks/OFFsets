@@ -79,6 +79,10 @@ function render(){
  $('#cnt').textContent=`${R.length} set${R.length!==1?'s':''}${R.length!==L.length?' de '+L.length:''}`}
 (async()=>{
  if(window.CAT_DATA)D=window.CAT_DATA; // ficheiro HTML descarregado: os dados vêm dentro do ficheiro
+ else if(/^#k=/.test(location.hash)){ // link curto: o catálogo está guardado no Cloudflare de quem o enviou
+  const m=/^#k=([A-Za-z0-9]+)@([A-Za-z0-9.-]+)$/.exec(location.hash);
+  try{if(!m)throw 0;const r=await fetch('https://'+m[2]+'/?method=catGet&id='+m[1]);const j=await r.json();if(!j.d)throw 0;D=await decode(j.d)}
+  catch(e){$('#g').innerHTML='<div class="empty">Não foi possível abrir este catálogo (pode ter expirado). Pede um link novo a quem to enviou.</div>';return}}
  else{const h=location.hash.replace(/^#d=/,'');
   if(!h){$('#g').innerHTML='<div class="empty">Este link não tem catálogo. Pede um link novo a quem to enviou.</div>';return}
   try{D=await decode(h)}catch(e){$('#g').innerHTML='<div class="empty">Não foi possível abrir este catálogo. O link pode estar incompleto: pede um link novo.</div>';return}}
