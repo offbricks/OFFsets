@@ -35,6 +35,9 @@ for(let i=0;i<N;i++){
   }
  }
  if(chance(.25)){s.missParts=[];for(let j=int(1,5);j>0;j--){const p=part();s.missParts.push({...p,missing:int(1,4)})}}
+ // peças confirmadas no Gestor de peças (V7.9.4: "onde ir buscar" nos usados à venda); algumas faltas com quantidade (contadas só em parte)
+ if(chance(.3)){s.partsChecked=[];for(let j=int(1,8);j>0;j--)s.partsChecked.push(part().k);s.partsCheckedDate='2026-10-0'+int(1,9)}
+ if(s.missParts&&chance(.5))s.missParts.forEach(p=>{p.qty=(+p.missing)+int(0,3)});
  if(chance(.05))s.man={a:1};
  if(chance(.05))s.missParts=[];
  sets.push(s);

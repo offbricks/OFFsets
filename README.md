@@ -413,3 +413,9 @@ As escolhas ficam guardadas para a vez seguinte.
 - Ficha do set: o botão "Actualizar peças" (ou "Gestor de peças do set") passa para o lado de "Ver instruções (LEGO)".
 - As listas de minifiguras e de peças em falta ficam fechadas: abrem para baixo com os botões "Ver faltas minifiguras" e "Ver faltas peças" (e fecham com "Esconder"). Em cada ficha começam sempre fechadas.
 - Se a lista de minifiguras ainda não foi carregada, o aviso continua a aparecer logo.
+
+## V7.9.4
+(feita a partir da V7.9.1; as V7.9.2 e V7.9.3 do catálogo ficam guardadas no histórico, por aplicar)
+- Peças em falta: ao tocar numa peça, além de "Faz falta em" (os sets onde falta), aparece "🧰 Onde ir buscar": os sets usados à venda (não vendidos) onde essa peça foi confirmada no Gestor de peças. Para uma emergência.
+- Conta como confirmada a peça marcada com ✓ ou contada até ao fim; se o set só tem parte dessas peças, mostra quantas tem (ex.: "tem 3"). Tocar no set abre a ficha.
+- Só aparecem sets que já foram validados peça a peça (os outros a app não sabe se têm a peça).

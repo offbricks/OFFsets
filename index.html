@@ -200,6 +200,7 @@ label.f .mpre input{border:0;border-radius:0;flex:1;min-width:0}
 .fvals input,#fFig input{text-align:center}#fFig #fcLoc,#fFig #fcTheme,#fFig #fcSub{text-align:center}
 .fstate{font-size:12px;font-weight:800;margin-top:4px;color:var(--mute)}
 .mpc .fph{width:74px;height:74px}#grid .mpc:not(.skc){cursor:pointer}#grid .mpc:not(.skc) .mopen{display:none}#grid .mpc.open .mopen{display:block}#grid .mpc.open{border-color:var(--b)}.snrow{display:flex;gap:10px;align-items:center;justify-content:center;margin:6px 0 12px}.snrow .btn{min-width:56px;font-size:22px}.snrow input{width:110px;text-align:center;font-size:22px;font-weight:800;min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink)}
+.mdt{font-size:12px;font-weight:800;color:var(--mute);margin-top:8px}.mdon{margin-top:4px;border-top:1px dashed var(--line);padding-top:2px}.fset.don{background:light-dark(#e3f4e8,#1e3a28);border-color:light-dark(#9fd3ad,#2f6b43);color:light-dark(#1d5e33,#b9e6c6)}
 .mimg{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px}.mgav{font-size:13px;font-weight:800;color:var(--b);white-space:nowrap}.mpc h3{color:var(--ink)}
 .mset{display:inline-flex;align-items:stretch;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--field)}
 .mset .fset{border:0;border-radius:0;background:transparent}
@@ -646,7 +647,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V7.9.1';
+const VERSION='V7.9.4';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -789,8 +790,18 @@ const fromBtn=(g,f)=>{const sn=String(f.num||'').replace(/-1$/,'');
  const open=f.src==='loose'?`data-fc="${esc(f.id)}"`:`data-id="${esc(f.id)}"`;
  return `<span class="mset"><button type="button" class="fset${f.dest==='ven'?' v':''}${f.fig?' ffig':''}" ${open}>${esc(label)}${f.n>1?' ×'+f.n:''}${f.src==='whole'?' <small>(falta inteira)</small>':''}</button><button type="button" class="ok" data-ok="${esc(f.id)}" data-k="${esc(g.k)}" data-src="${f.src}" data-mid="${esc(f.mid||'')}" aria-label="Peça encontrada">✓</button></span>`};
 let missOpen=new Set(); // peças em falta abertas (a mostrar os sets onde fazem falta)
+// Onde ir buscar uma peça em caso de emergência: sets usados à venda (não vendidos) onde a peça foi confirmada no Gestor de peças
+// (com ✓ ou contada até ao fim = partsChecked; ou contada só em parte: as que tem = quantidade − as que faltam)
+function missDonors(){const D=new Map(),add=(k,s,n)=>{let L=D.get(k);if(!L)D.set(k,L=[]);L.push({s,n})};
+ sets.filter(s=>s.dest==='ven'&&estOf(s)==='usado').forEach(s=>{const seen=new Set();
+  (s.partsChecked||[]).forEach(k=>{if(seen.has(k))return;seen.add(k);add(k,s,null)});
+  (s.missParts||[]).forEach(p=>{const h=(+p.qty||0)-(+p.missing||0);if(h>0&&!seen.has(p.k)){seen.add(p.k);add(p.k,s,h)}})});
+ return D}
+const donorBtn=d=>{const sn=String(d.s.num||'').replace(/-1$/,'');return `<button type="button" class="fset don" data-id="${esc(d.s.id)}">${esc(sn+(d.s.int?' - nº'+d.s.int:''))}${d.n?` <small>(tem ${d.n})</small>`:''}</button>`};
+const donorsHTML=(g,D)=>{const L=D.get(g.k)||[]; // inclui sets que têm parte das peças (ex.: tem 3 de 4)
+ return `<div class="mdon"><div class="mdt">🧰 Onde ir buscar · usados à venda com esta peça confirmada</div>${L.length?`<div class="fsets">${L.map(donorBtn).join('')}</div>`:'<div class="meta" style="margin-top:4px">Nenhum set usado à venda tem esta peça confirmada.</div>'}</div>`};
 function renderMissAll(){
- const q=$('#qm').value.trim().toLowerCase(),{map,need}=missAll();if(need.size)missFetch([...need]);
+ const q=$('#qm').value.trim().toLowerCase(),{map,need}=missAll(),DON=missDonors();if(need.size)missFetch([...need]);
  if(!CAT)loadCat(); // para saber a gaveta de cada peça
  let list=[...map.values()];
  if(q)list=list.filter(g=>(g.part+' '+g.name+' '+g.color+' '+g.from.map(f=>f.num+' '+(f.name||'')+' '+(f.fig||'')).join(' ')).toLowerCase().includes(q));
@@ -800,7 +811,7 @@ function renderMissAll(){
  $('#grid').innerHTML=list.map(g=>`<div class="fcard mpc${missOpen.has(g.k)?' open':''}" data-mk="${esc(g.k)}"><div class="mimg"><div class="fph">${partImg(g.img)}</div>${(gv=>gv?`<div class="mgav">Gaveta ${gv}</div>`:'')(CAT&&drawerOf(g.part))}</div><div style="flex:1;min-width:0">
   <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><h3>${esc(g.part)}</h3><span class="qtyb" style="color:var(--r)">×${g.total}</span></div>
   <div class="meta">${esc(g.name||'')}</div><div class="meta">${colorTxt(g)}</div>
-  <div class="mopen">${stockHit(g)}<div class="fsets">${g.from.map(f=>fromBtn(g,f)).join('')}</div></div>
+  <div class="mopen">${stockHit(g)}<div class="mdt">Faz falta em</div><div class="fsets">${g.from.map(f=>fromBtn(g,f)).join('')}</div>${donorsHTML(g,DON)}</div>
  </div></div>`).join(''); // 3 linhas: referência e quantidade, descrição, cor; tocando na peça mostra os sets onde faz falta
  $$('#grid .fph img').forEach(i=>i.onerror=()=>{i.parentNode.innerHTML=PART});
  const e=$('#empty');
