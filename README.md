@@ -454,3 +454,6 @@ As escolhas ficam guardadas para a vez seguinte.
 ## V8.0.3
 - Armazém: juntam-se as 1 685 peças da categoria do BrickLink "Minifigure, Body Part" (mãos, braços, ganchos, ancas…), na gaveta 98, chamada "Body Parts" (se a gaveta ainda não tinha nome).
 - A lista de peças passa a ter também os números alternativos do BrickLink (1 677 peças). Assim, peças que no Rebrickable têm outro número encontram a gaveta certa (ex.: a mão é 983 no BrickLink e 3820 no Rebrickable). Também dá para procurar no Armazém pelo número alternativo.
+
+## V8.0.4
+- Armazém: a categoria "Friends" (acessórios Friends: escovas, secadores, laços, espelhos…) passa para a gaveta 97, que se chama "Friends".
