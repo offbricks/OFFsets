@@ -466,3 +466,6 @@ As escolhas ficam guardadas para a vez seguinte.
 
 ## V8.0.7
 - Armazém: juntam-se as 316 peças da categoria do BrickLink "Minifigure, Weapon" (espadas, machados, bestas, pistolas…), com os números alternativos, na gaveta 96, chamada "Armas".
+
+## V8.0.8
+- Peças em falta: nova ordem "Ordenar por gaveta" (gaveta 1, 2, 3…; as peças sem gaveta ficam no fim). Dentro da mesma gaveta, por referência. A escolha fica guardada.

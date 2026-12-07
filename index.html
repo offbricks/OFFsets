@@ -312,7 +312,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
  </div>
  <div class="tools hide" id="missTools">
   <input id="qm" type="search" autocomplete="off" placeholder="Procurar por referência, nome, cor ou set…" aria-label="Procurar peça em falta">
-  <select id="missSort" aria-label="Ordenar peças em falta"><option value="ref">Ordenar por referência</option><option value="cor">Ordenar por cor</option><option value="qtd">Ordenar por quantidade</option></select><select id="missStock" aria-label="Stock"><option value="">Todas as peças em falta</option><option value="have">Só as que tenho no Armazém</option></select>
+  <select id="missSort" aria-label="Ordenar peças em falta"><option value="ref">Ordenar por referência</option><option value="cor">Ordenar por cor</option><option value="qtd">Ordenar por quantidade</option><option value="gav">Ordenar por gaveta</option></select><select id="missStock" aria-label="Stock"><option value="">Todas as peças em falta</option><option value="have">Só as que tenho no Armazém</option></select>
  </div>
  <div class="tools hide" id="stockTools">
   <input id="qs" type="search" autocomplete="off" placeholder="Procurar peça pelo número ou nome (ex.: 3005, brick 1 x 1)…" aria-label="Procurar peça">
@@ -647,7 +647,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V8.0.7';
+const VERSION='V8.0.8';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -812,7 +812,8 @@ function renderMissAll(){
  if(q)list=list.filter(g=>(g.part+' '+g.name+' '+g.color+' '+g.from.map(f=>f.num+' '+(f.name||'')+' '+(f.fig||'')).join(' ')).toLowerCase().includes(q));
  if($('#missStock').value==='have')list=list.filter(g=>stock.p[g.part]);
  const ref=(a,b)=>String(a.part).localeCompare(String(b.part),'pt',{numeric:true,sensitivity:'base'}),cor=(a,b)=>String(a.color||'').localeCompare(String(b.color||''),'pt'),so=$('#missSort').value;
- list.sort(so==='cor'?(a,b)=>cor(a,b)||ref(a,b):so==='qtd'?(a,b)=>b.total-a.total||ref(a,b):(a,b)=>ref(a,b)||cor(a,b));
+ const gv=g=>(CAT&&drawerOf(g.part))||1e9; // sem gaveta no fim
+ list.sort(so==='gav'?(a,b)=>gv(a)-gv(b)||ref(a,b)||cor(a,b):so==='cor'?(a,b)=>cor(a,b)||ref(a,b):so==='qtd'?(a,b)=>b.total-a.total||ref(a,b):(a,b)=>ref(a,b)||cor(a,b));
  $('#grid').innerHTML=list.map(g=>`<div class="fcard mpc${missOpen.has(g.k)?' open':''}" data-mk="${esc(g.k)}"><div class="mimg"><div class="fph">${partImg(g.img)}</div>${(gv=>gv?`<div class="mgav">Gaveta ${gv}</div>`:'')(CAT&&drawerOf(g.part))}</div><div style="flex:1;min-width:0">
   <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><h3>${esc(g.part)}</h3><span class="qtyb" style="color:var(--r)">×${g.total}</span></div>
   <div class="meta">${esc(g.name||'')}</div><div class="meta">${colorTxt(g)}</div>
