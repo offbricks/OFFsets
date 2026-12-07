@@ -473,6 +473,10 @@ As escolhas ficam guardadas para a vez seguinte.
 ## V8.0.9
 - Correção: as pernas das minifiguras (ex.: 970c00, com ou sem impressão) iam para a gaveta 98 porque eram confundidas com a peça 970 (só as ancas, que é uma Body Part). Agora as famílias de números das pernas e dos troncos (970, 973, 3815… — lista "x" no pecas.json, tirada do catálogo do BrickLink) nunca usam outra peça da família para ganhar gaveta. As peças dessas famílias que estão mesmo na lista (ex.: 970 ancas) continuam na sua gaveta.
 
+## V8.1.3
+
+- Armazém: quando a gaveta tem nome, o cartão mostra só o nome (as categorias vêem-se ao abrir a gaveta). Os cartões ficam todos pequenos e do mesmo tamanho; textos compridos acabam em "…".
+
 ## V8.1.2
 
 - Peças em falta: em "Tenho nestes sets para venda" já não aparece o próprio set onde a peça faz falta.
