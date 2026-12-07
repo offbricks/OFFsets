@@ -426,3 +426,6 @@ As escolhas ficam guardadas para a vez seguinte.
 
 ## V7.9.6
 - Peças em falta: o título "Onde ir buscar · usados à venda com esta peça confirmada" passa a "Tenho nestes sets para venda".
+
+## V7.9.7
+- Peças em falta: quando a peça não está confirmada em nenhum set para venda, aparece só "Nenhum".
