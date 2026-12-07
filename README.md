@@ -446,3 +446,7 @@ As escolhas ficam guardadas para a vez seguinte.
 - Armazém: juntam-se à lista as peças das categorias do BrickLink "Minifigure, Utensil" (339), "Minifigure, Utensil, Decorated" (603) e "Mini Doll, Utensil" (4), tiradas do catálogo de peças do BrickLink (Parts.xml).
 - As três ficam na gaveta 99, que passa a chamar-se "Utensílios". Os utensílios aparecem na pesquisa do Armazém e com "Gaveta 99" em Peças em falta.
 - Um utensílio impresso que não esteja na lista (ex.: 2343pr0001) vai para "Minifigure, Utensil, Decorated".
+
+## V8.0.2
+- Correção: a lista de peças (pecas.json) é sempre a da versão atual (antes o telefone podia usar uma cópia antiga guardada e os utensílios não apareciam).
+- Correção: se o Armazém tinha menos de 100 gavetas, as decoradas e os utensílios iam para a última gaveta. Agora o Armazém passa a ter pelo menos 100 gavetas e eles voltam às gavetas 100 e 99.

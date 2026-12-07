@@ -647,7 +647,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V8.0.1';
+const VERSION='V8.0.2';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -2167,7 +2167,7 @@ stock.g=stock.g||{};stock.n=stock.n||{};stock.p=stock.p||{};
 const saveStock=()=>{if(!store.set(KSK,stock))saveFail();else memCheck()};
 let CAT=null,catLoading=null,catErr=false; // CAT = {c:[[top,sub]], p:[[id,nome,ci]], byId:Map}
 function loadCat(){if(CAT)return Promise.resolve(CAT);if(catLoading)return catLoading;
- catLoading=fetch('pecas.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
+ catLoading=fetch('pecas.json?v='+encodeURIComponent(VERSION),{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
   j.byId=new Map(j.p.map(x=>[String(x[0]).toLowerCase(),x]));j.low=j.p.map(x=>(x[0]+' '+x[1]).toLowerCase().replace(/\s+x\s+/g,'x'));CAT=j;
   // sugestão inicial (só na primeira vez): uma gaveta por categoria principal, com as subcategorias juntas
   if(!stock.init){const tops=[...new Set(j.c.map(c=>c[0]))];j.c.forEach(c=>{const k=c[0]+'|'+c[1];if(stock.g[k]==null)stock.g[k]=tops.indexOf(c[0])+1});stock.init=1;saveStock()}
@@ -2181,6 +2181,11 @@ function loadCat(){if(CAT)return Promise.resolve(CAT);if(catLoading)return catLo
   // categorias com a decorada ao lado (ex.: "Minifigure, Utensil" -> "Minifigure, Utensil, Decorated"): uma peça impressa vai para a decorada
   j.decX=new Map();j.c.forEach((c,i)=>{if(c[0]!=='Decorated'&&/, Decorated$/.test(c[1]))j.decX.set(c[0]+', '+c[1].replace(/, Decorated$/,''),i)});
   // V8.0.1: utensílios das minifiguras e das mini dolls (com os decorados) juntos na gaveta 99, chamada "Utensílios"
+  // V8.0.2: as gavetas 99 e 100 têm de existir (se o número de gavetas era menor, as decoradas e os utensílios iam para a última gaveta)
+  if(!stock.mig802){if((+stock.size||100)<100){stock.size=100;
+    Object.keys(stock.g).forEach(k=>{if(k.startsWith('Decorated|'))stock.g[k]=100});
+    if(stock.mig801){['Minifigure|Utensil','Minifigure|Utensil, Decorated','Mini Doll|Utensil'].forEach(k=>{stock.g[k]=99});Object.keys(stock.n).forEach(g=>{if(g!=='99'&&stock.n[g]==='Utensílios')delete stock.n[g]});stock.n[99]='Utensílios'}}
+   stock.mig802=1;saveStock()}
   if(!stock.mig801&&j.c.some(c=>c[0]==='Minifigure')){const g=Math.min(99,+stock.size||100);['Minifigure|Utensil','Minifigure|Utensil, Decorated','Mini Doll|Utensil'].forEach(k=>{stock.g[k]=g});stock.n[g]='Utensílios';stock.mig801=1;saveStock()}
   render();return j}).catch(()=>{catErr=true;catLoading=null;render()});
  return catLoading}

@@ -1,5 +1,5 @@
 // OFFsets – service worker (funciona offline e guarda as imagens dos sets)
-const CACHE='offsets-V8.0.1';
+const CACHE='offsets-V8.0.2';
 const SHELL=['./','index.html','spares.html','cores.html','catalogo.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png','logo-off.png','logo-offbricks.png','logo-offbricks-claro.png','pecas.json'];
 // cache das fotos com limite: guarda no máximo IMG_MAX fotos e apaga as mais antigas
 const IMG_MAX=1500;let trimN=0;
@@ -16,6 +16,6 @@ self.addEventListener('fetch',e=>{
     return;
   }
   if(u.origin===location.origin){ // app: rede primeiro, cache se offline
-    e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(CACHE).then(c=>c.put(e.request,cp));return r}).catch(()=>caches.match(e.request).then(r=>r||caches.match('index.html'))));
+    e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(CACHE).then(c=>c.put(e.request,cp));return r}).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||caches.match('index.html'))));
   }
 });
