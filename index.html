@@ -647,7 +647,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V8.0.4';
+const VERSION='V8.0.5';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -808,6 +808,7 @@ function renderMissAll(){
  const q=$('#qm').value.trim().toLowerCase(),{map,need}=missAll(),DON=missDonors();if(need.size)missFetch([...need]);
  if(!CAT)loadCat(); // para saber a gaveta de cada peça
  let list=[...map.values()];
+ if(CAT)blLookup(list.filter(g=>catOfPart(g.part)==null).map(g=>g.part)); // peças sem gaveta: pergunta ao Rebrickable o número no BrickLink
  if(q)list=list.filter(g=>(g.part+' '+g.name+' '+g.color+' '+g.from.map(f=>f.num+' '+(f.name||'')+' '+(f.fig||'')).join(' ')).toLowerCase().includes(q));
  if($('#missStock').value==='have')list=list.filter(g=>stock.p[g.part]);
  const ref=(a,b)=>String(a.part).localeCompare(String(b.part),'pt',{numeric:true,sensitivity:'base'}),cor=(a,b)=>String(a.color||'').localeCompare(String(b.color||''),'pt'),so=$('#missSort').value;
@@ -2199,7 +2200,18 @@ const catKey=ci=>CAT.c[ci][0]+'|'+CAT.c[ci][1];
 const catName=ci=>CAT.c[ci][0]==='Decorated'?CAT.c[ci][1]+', Decorated':CAT.c[ci][1]?CAT.c[ci][0]+', '+CAT.c[ci][1]:CAT.c[ci][0];
 // peça base na lista (com ou sem letra de molde: 3957 -> 3957a; 3068b -> 3068)
 const catBase=b=>{const B=CAT.byId;let x=B.get(b);if(!x)x=B.get(b.replace(/c\d+$/,''));if(!x&&/\d[a-z]$/.test(b))x=B.get(b.slice(0,-1));if(!x)x=B.get(b+'a')||B.get(b+'b');return x||null};
-const catOfPart=id=>{if(!CAT)return null;const k=String(id).toLowerCase();let x=CAT.byId.get(k);if(x)return x[2];
+// Peças com outro número no Rebrickable (de onde vêm as peças dos sets) do que no BrickLink (de onde vem a lista do Armazém):
+// o Rebrickable diz qual é o número no BrickLink; fica guardado neste dispositivo (offsets.blmap: número Rebrickable -> números BrickLink)
+const KBL='offsets.blmap';let blMap=store.get(KBL,{})||{},blBusy=false;const blTried=new Set(); // blTried: já perguntado nesta sessão (não repetir se falhar)
+function blLookup(ids){ids=[...new Set(ids.map(i=>String(i).toLowerCase()))].filter(i=>!(i in blMap)&&!blTried.has(i));if(!ids.length||blBusy||!key||TEST||!navigator.onLine)return;blBusy=true;
+ (async()=>{let got=0;try{for(let i=0;i<ids.length;i+=50){const B=ids.slice(i,i+50);B.forEach(x=>blTried.add(x));const r=await rb(`/parts/?part_nums=${B.map(encodeURIComponent).join(',')}&inc_part_details=1&page_size=100`),m={};
+   (r.results||[]).forEach(p=>{m[String(p.part_num).toLowerCase()]=((p.external_ids||{}).BrickLink||[]).map(String)});
+   B.forEach(id=>{blMap[id]=m[id]||[];if(blMap[id].length)got++});store.set(KBL,blMap)}}catch(e){}
+  blBusy=false;if(got)render()})()}
+const catOfPart=id=>{if(!CAT)return null;const ci=catOfPart0(id);if(ci!=null)return ci;
+ const L=blMap[String(id).toLowerCase()];if(L)for(const b of L){if(String(b).toLowerCase()===String(id).toLowerCase())continue;const c=catOfPart0(b);if(c!=null)return c}
+ return null};
+const catOfPart0=id=>{const k=String(id).toLowerCase();let x=CAT.byId.get(k);if(x)return x[2];
  // decorada (padrão impresso: 3001pr0001, 3068bpb12, 3069bpx1, 3001p01…): vai para a categoria decorada da sua categoria mãe
  // (ex.: Brick -> "Brick, Decorated"); se a mãe não tem categoria decorada no BrickLink, fica na própria categoria mãe
  const m=/^(.+?)(?:pr|pb|px|pat|p)\d+.*$/.exec(k);if(m){const bx=catBase(m[1]);if(bx){const nm=catName(bx[2]),di=(CAT.dec&&CAT.dec.get(nm))??(CAT.decX&&CAT.decX.get(nm));return di!=null?di:bx[2]}}

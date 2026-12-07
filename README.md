@@ -457,3 +457,6 @@ As escolhas ficam guardadas para a vez seguinte.
 
 ## V8.0.4
 - Armazém: a categoria "Friends" (acessórios Friends: escovas, secadores, laços, espelhos…) passa para a gaveta 97, que se chama "Friends".
+
+## V8.0.5
+- Peças em falta: quando uma peça não encontra gaveta (porque o número no Rebrickable é diferente do número no BrickLink), a app pergunta ao Rebrickable qual é o número no BrickLink e usa-o para encontrar a gaveta. A resposta fica guardada no dispositivo (só pergunta uma vez por peça). Precisa da chave do Rebrickable e de internet.
