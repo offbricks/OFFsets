@@ -647,7 +647,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V7.9.3';
+const VERSION='V7.9.2';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -990,13 +990,6 @@ async function catParts(){const L=catSets().slice().sort((a,b)=>String(a.theme||
   for(let i=0;i<out.length;i++){out[i].link=catBase()+await catEncode(catData(out[i].L,[i+1,out.length]));out[i].th=[...new Set(out[i].L.map(s=>s.theme).filter(Boolean))]}
   return out}
  return [{link:full,L,th:[]}]}
-// Link curto: o catálogo fica guardado no Cloudflare (o mesmo intermediário do Brickset, com o espaço CATALOGOS ligado)
-let catShortOff=false; // o intermediário não tem catálogos ligados: não volta a tentar nesta sessão
-async function catShort(){if(!bsurl||catShortOff)return null;
- try{const d=await catEncode(catData()),r=await fetch(bsurl.replace(/\/+$/,'')+'/?method=catPut',{method:'POST',body:d});const j=await r.json().catch(()=>({}));
-  if(r.ok&&j.id)return catBase().replace(/#d=$/,'')+'#k='+j.id+'@'+new URL(bsurl).host;
-  catShortOff=true}catch(e){} // resposta de recusa (worker antigo ou sem o espaço CATALOGOS): usa o link normal
- return null}
 const catPartName=(p,i,n)=>`Parte ${i+1} de ${n}`+(p.th.length?` · ${p.th.length>3?p.th.slice(0,3).join(', ')+'…':p.th.join(', ')}`:'')+` · ${p.L.length} set${p.L.length!==1?'s':''}`;
 async function catEncode(obj){const txt=JSON.stringify(obj);const b64=u=>{let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode(...u.subarray(i,i+0x8000));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
  try{if(typeof CompressionStream==='function'){const st=new Blob([txt]).stream().pipeThrough(new CompressionStream('deflate-raw'));return 'z'+b64(new Uint8Array(await new Response(st).arrayBuffer()))}}catch(e){}
@@ -1008,7 +1001,7 @@ let catT=0;
 async function catInfo(){catRead();const n=catSets().length;$('#catView').disabled=$('#catCopy').disabled=$('#catShare').disabled=$('#catFile').disabled=!n;$('#catPartL').innerHTML='';
  if(!n){$('#catInfo').textContent='Não há sets para venda com estas escolhas.';return}
  clearTimeout(catT);catT=setTimeout(async()=>{const P=await catParts();
-  $('#catInfo').textContent=`${n} set${n!==1?'s':''} no catálogo`+(bsurl&&!catShortOff?` · vai num só link curto, guardado no teu Cloudflare`+(P.length>1?` (se o Cloudflare não estiver preparado para catálogos, vai em ${P.length} links mais curtos).`:'.'):P.length>1?` · é grande, por isso vai em ${P.length} links mais curtos (um link muito comprido é cortado no Android e não abre). O cliente recebe as ${P.length} partes.`:' · cabe num só link.')+(catOpt.price&&catSets().some(s=>s.val==null||s.val==='')?' Os sets sem Valor venda aparecem como "Preço sob consulta".':'')},150)}
+  $('#catInfo').textContent=`${n} set${n!==1?'s':''} no catálogo`+(P.length>1?` · é grande, por isso vai em ${P.length} links mais curtos (um link muito comprido é cortado no Android e não abre). O cliente recebe as ${P.length} partes.`:' · cabe num só link.')+(catOpt.price&&catSets().some(s=>s.val==null||s.val==='')?' Os sets sem Valor venda aparecem como "Preço sob consulta".':'')},150)}
 $('#btnCat').onclick=()=>{
  const th=[...new Set(sets.filter(s=>s.dest==='ven').map(s=>s.theme).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt'));
  if(catOpt.theme&&!th.includes(catOpt.theme))catOpt.theme='';
@@ -1018,9 +1011,7 @@ $('#btnCat').onclick=()=>{
  show('#ovCat');catInfo()};
 ['#catTitle','#catTxt','#catWa','#catTheme','#catNovo','#catUsado','#catExpo','#catPrice'].forEach(s=>$(s).addEventListener('input',catInfo));
 $('#catView').onclick=async()=>{catRead();window.open(await catLink(),'_blank','noopener')};
-$('#catCopy').onclick=async()=>{catRead();const sh=await catShort();
- if(sh){try{await navigator.clipboard.writeText(sh);flash('Link curto do catálogo copiado. Cola-o no WhatsApp, Messenger…','ok')}catch(e){prompt('Copia o link:',sh)}return}
- const P=await catParts(),T=catOpt.title||'Sets Lego à venda';
+$('#catCopy').onclick=async()=>{catRead();const P=await catParts(),T=catOpt.title||'Sets Lego à venda';
  const l=P.length===1?P[0].link:P.map((p,i)=>`${T} – ${catPartName(p,i,P.length)}:\n${p.link}`).join('\n\n');
  try{await navigator.clipboard.writeText(l);flash(P.length===1?'Link do catálogo copiado. Cola-o no WhatsApp, Messenger…':`Os ${P.length} links do catálogo foram copiados. Se o WhatsApp cortar, envia cada parte em separado com "Partilhar".`,'ok')}catch(e){prompt('Copia o link:',l)}};
 // ficheiro HTML único (já com os sets desenhados): abre em qualquer navegador, mesmo sem internet para o texto; as fotos vêm do Rebrickable
@@ -1041,9 +1032,7 @@ async function catShareOne(l,title){if(navigator.share){try{await navigator.shar
  try{await navigator.clipboard.writeText(l);flash('Este navegador não partilha diretamente: o link foi copiado.','ok')}catch(e){prompt('Copia o link:',l)}return true}
 $('#catPartL').addEventListener('click',async e=>{const b=e.target.closest('[data-pi]');if(!b)return;const P=await catParts(),i=+b.dataset.pi,p=P[i];if(!p)return;
  if(await catShareOne(p.link,(catOpt.title||'Sets Lego à venda')+` (${i+1}/${P.length})`)){b.classList.remove('p');b.textContent='✓ '+catPartName(p,i,P.length);const nx=$(`#catPartL [data-pi="${i+1}"]`);if(nx)nx.classList.add('p')}});
-$('#catShare').onclick=async()=>{catRead();const btn=$('#catShare'),old=btn.textContent;btn.disabled=true;btn.textContent='A preparar…';const sh=await catShort();btn.disabled=false;btn.textContent=old;
- if(sh){$('#catPartL').innerHTML='';await catShareOne(sh,catOpt.title||'Sets Lego à venda');return}
- const P=await catParts();
+$('#catShare').onclick=async()=>{catRead();const P=await catParts();
  if(P.length>1){$('#catPartL').innerHTML=`<p class="hint" style="margin:10px 0 6px">Partilha uma parte de cada vez (o telefone só deixa partilhar um link por toque):</p>`+P.map((p,i)=>`<button type="button" class="btn${i?'':' p'}" data-pi="${i}" style="display:block;width:100%;margin:0 0 6px;text-align:left">📤 ${esc(catPartName(p,i,P.length))}</button>`).join('');$('#catPartL').scrollIntoView({block:'nearest',behavior:'smooth'});return}
  const l=P[0].link;
  if(navigator.share){try{await navigator.share({title:catOpt.title||'Sets Lego à venda',text:(catOpt.title||'Sets Lego à venda')+': vê o catálogo',url:l});return}catch(e){if(e.name==='AbortError')return}}
