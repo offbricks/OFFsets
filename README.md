@@ -432,3 +432,8 @@ As escolhas ficam guardadas para a vez seguinte.
 
 ## V7.9.8
 - Peças em falta: sai a frase "Sugestão ⭐: o mais incompleto primeiro." O set mais incompleto continua em primeiro lugar e com a ⭐.
+
+## V7.9.9
+- Armazém: nova categoria "Decorated" com todas as peças com padrão impresso (decoradas) das categorias aprovadas, seja qual for a categoria mãe (Brick, Tile, Slope…). Vai toda para a gaveta 100.
+- A app reconhece a peça decorada pelo número (ex.: 3001pr0001, 3068bpb12, 3069bpx1, 3001p01, 3039pat0001) quando a peça base é de uma categoria aprovada. As decoradas de minifiguras, DUPLO, etc. continuam de fora.
+- As peças decoradas não entram na pesquisa do Armazém (são mais de 38 000); a gaveta aparece em Peças em falta e nas fichas das peças.
