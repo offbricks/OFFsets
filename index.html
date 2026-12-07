@@ -559,6 +559,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
   <label class="mchk"><input type="checkbox" id="catPrice"> Mostrar os preços (Valor venda)</label>
   <p class="hint" id="catInfo" style="margin-top:12px"></p>
   <div class="acts" style="flex-wrap:wrap"><button type="button" class="btn" id="catView">Ver catálogo</button><button type="button" class="btn" id="catCopy">Copiar link</button><button type="button" class="btn" id="catFile">Descarregar ficheiro HTML</button><span class="sp"></span><button type="button" class="btn p" id="catShare">Partilhar</button></div>
+  <div id="catPartL"></div>
  </div>
 </div>
 <div class="ov" id="ovMont" role="dialog" aria-modal="true" aria-labelledby="mSetT">
@@ -646,7 +647,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V7.9.1';
+const VERSION='V7.9.2';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -968,22 +969,39 @@ const KCAT='offsets.cat',RBM='https://cdn.rebrickable.com/media/';
 let catOpt={title:'Sets Lego à venda',txt:'',wa:'',theme:'',novo:true,usado:true,expo:true,price:true,...store.get(KCAT,{})};
 function catSets(){return sets.filter(s=>s.dest==='ven'&&catOpt[estOf(s)]&&(!catOpt.theme||s.theme===catOpt.theme))}
 const yn01=v=>v===1?1:v===0?0:null;
-function catData(){const L=catSets(),cnt={};L.forEach(s=>{const n=normNum(s.num);cnt[n]=(cnt[n]||0)+1});
+// formato curto (v2): temas numa tabela, números sem "-1", sem os vazios no fim de cada linha — para o link ficar o mais pequeno possível
+function catData(L=catSets(),pt=null){const cnt={};catSets().forEach(s=>{const n=normNum(s.num);cnt[n]=(cnt[n]||0)+1});
+ const th=[...new Set(L.map(s=>s.theme||'').filter(Boolean))];
  const rows=L.map(s=>{const n=normNum(s.num),im=s.img||'';
   const img=!im||im===RBM+'sets/'+n+'.jpg'?null:im.startsWith(RBM)?im.slice(RBM.length):im;
-  return [n,s.name||'',s.theme||'',catOpt.price&&s.val!=null&&s.val!==''?+s.val:null,s.parts||null,yn01(s.caixa),yn01(s.instr),compPlus(s)?2:yn01(s.completo),estOf(s),s.cons||null,img,cnt[n]>1&&s.int?'nº'+s.int:null]});
- return {t:catOpt.title||'Sets Lego à venda',c:catOpt.txt||'',w:(catOpt.wa||'').replace(/\D/g,''),p:catOpt.price?1:0,d:new Date().toLocaleDateString('pt-PT'),s:rows}}
+  const r=[n.replace(/-1$/,''),s.name||'',s.theme?th.indexOf(s.theme):null,catOpt.price&&s.val!=null&&s.val!==''?+s.val:null,s.parts||null,yn01(s.caixa),yn01(s.instr),compPlus(s)?2:yn01(s.completo),estOf(s),s.cons||null,img,cnt[n]>1&&s.int?'nº'+s.int:null];
+  while(r.length&&r[r.length-1]==null)r.pop();return r});
+ const o={v:2,t:catOpt.title||'Sets Lego à venda',c:catOpt.txt||'',w:(catOpt.wa||'').replace(/\D/g,''),p:catOpt.price?1:0,d:new Date().toLocaleDateString('pt-PT'),th,s:rows};
+ if(pt)o.pt=pt;return o}
+// Links muito compridos são cortados no Android (partilha/WhatsApp): acima deste tamanho o catálogo vai em várias partes
+const CAT_MAX=3000;
+const catBase=()=>new URL('catalogo.html',location.href).href.replace(/#.*$/,'')+'#d=';
+async function catParts(){const L=catSets().slice().sort((a,b)=>String(a.theme||'~').localeCompare(String(b.theme||'~'),'pt')||String(normNum(a.num)).localeCompare(String(normNum(b.num)),'pt',{numeric:true}));
+ const full=catBase()+await catEncode(catData(L));if(full.length<=CAT_MAX||L.length<2)return [{link:full,L,th:[]}];
+ for(let k=Math.ceil(full.length/CAT_MAX);k<=L.length;k++){const per=Math.ceil(L.length/k),out=[];let ok=true;
+  for(let i=0;i<k;i++){const P=L.slice(i*per,(i+1)*per);if(!P.length)break;const link=catBase()+await catEncode(catData(P,[i+1,0]));if(link.length>CAT_MAX){ok=false;break}out.push({link,L:P})}
+  if(!ok)continue;
+  // agora que se sabe quantas partes são, volta a fazer os links com "parte i de n"
+  for(let i=0;i<out.length;i++){out[i].link=catBase()+await catEncode(catData(out[i].L,[i+1,out.length]));out[i].th=[...new Set(out[i].L.map(s=>s.theme).filter(Boolean))]}
+  return out}
+ return [{link:full,L,th:[]}]}
+const catPartName=(p,i,n)=>`Parte ${i+1} de ${n}`+(p.th.length?` · ${p.th.length>3?p.th.slice(0,3).join(', ')+'…':p.th.join(', ')}`:'')+` · ${p.L.length} set${p.L.length!==1?'s':''}`;
 async function catEncode(obj){const txt=JSON.stringify(obj);const b64=u=>{let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode(...u.subarray(i,i+0x8000));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
  try{if(typeof CompressionStream==='function'){const st=new Blob([txt]).stream().pipeThrough(new CompressionStream('deflate-raw'));return 'z'+b64(new Uint8Array(await new Response(st).arrayBuffer()))}}catch(e){}
  return 'j'+b64(new TextEncoder().encode(txt))}
-async function catLink(){return new URL('catalogo.html',location.href).href.replace(/#.*$/,'')+'#d='+await catEncode(catData())}
+async function catLink(){return catBase()+await catEncode(catData())}
 function catRead(){catOpt={title:$('#catTitle').value.trim(),txt:$('#catTxt').value.trim(),wa:$('#catWa').value.trim(),theme:$('#catTheme').value,
  novo:$('#catNovo').checked,usado:$('#catUsado').checked,expo:$('#catExpo').checked,price:$('#catPrice').checked};store.set(KCAT,catOpt)}
 let catT=0;
-async function catInfo(){catRead();const n=catSets().length;$('#catView').disabled=$('#catCopy').disabled=$('#catShare').disabled=$('#catFile').disabled=!n;
+async function catInfo(){catRead();const n=catSets().length;$('#catView').disabled=$('#catCopy').disabled=$('#catShare').disabled=$('#catFile').disabled=!n;$('#catPartL').innerHTML='';
  if(!n){$('#catInfo').textContent='Não há sets para venda com estas escolhas.';return}
- clearTimeout(catT);catT=setTimeout(async()=>{const l=(await catLink()).length;
-  $('#catInfo').textContent=`${n} set${n!==1?'s':''} no catálogo · link com ${l.toLocaleString('pt-PT')} caracteres`+(l>8000?' (é grande: alguns sites podem cortá-lo; experimenta escolher um tema).':'.')+(catOpt.price&&catSets().some(s=>s.val==null||s.val==='')?' Os sets sem Valor venda aparecem como "Preço sob consulta".':'')},150)}
+ clearTimeout(catT);catT=setTimeout(async()=>{const P=await catParts();
+  $('#catInfo').textContent=`${n} set${n!==1?'s':''} no catálogo`+(P.length>1?` · é grande, por isso vai em ${P.length} links mais curtos (um link muito comprido é cortado no Android e não abre). O cliente recebe as ${P.length} partes.`:' · cabe num só link.')+(catOpt.price&&catSets().some(s=>s.val==null||s.val==='')?' Os sets sem Valor venda aparecem como "Preço sob consulta".':'')},150)}
 $('#btnCat').onclick=()=>{
  const th=[...new Set(sets.filter(s=>s.dest==='ven').map(s=>s.theme).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt'));
  if(catOpt.theme&&!th.includes(catOpt.theme))catOpt.theme='';
@@ -993,7 +1011,9 @@ $('#btnCat').onclick=()=>{
  show('#ovCat');catInfo()};
 ['#catTitle','#catTxt','#catWa','#catTheme','#catNovo','#catUsado','#catExpo','#catPrice'].forEach(s=>$(s).addEventListener('input',catInfo));
 $('#catView').onclick=async()=>{catRead();window.open(await catLink(),'_blank','noopener')};
-$('#catCopy').onclick=async()=>{catRead();const l=await catLink();try{await navigator.clipboard.writeText(l);flash('Link do catálogo copiado. Cola-o no WhatsApp, Messenger…','ok')}catch(e){prompt('Copia o link:',l)}};
+$('#catCopy').onclick=async()=>{catRead();const P=await catParts(),T=catOpt.title||'Sets Lego à venda';
+ const l=P.length===1?P[0].link:P.map((p,i)=>`${T} – ${catPartName(p,i,P.length)}:\n${p.link}`).join('\n\n');
+ try{await navigator.clipboard.writeText(l);flash(P.length===1?'Link do catálogo copiado. Cola-o no WhatsApp, Messenger…':`Os ${P.length} links do catálogo foram copiados. Se o WhatsApp cortar, envia cada parte em separado com "Partilhar".`,'ok')}catch(e){prompt('Copia o link:',l)}};
 // ficheiro HTML único (já com os sets desenhados): abre em qualquer navegador, mesmo sem internet para o texto; as fotos vêm do Rebrickable
 $('#catFile').onclick=async()=>{catRead();const btn=$('#catFile');btn.disabled=true;const old=btn.textContent;btn.textContent='A preparar…';
  try{const data=catData(),fr=document.createElement('iframe');fr.style.cssText='position:fixed;left:-9999px;width:800px;height:600px';
@@ -1008,7 +1028,13 @@ $('#catFile').onclick=async()=>{catRead();const btn=$('#catFile');btn.disabled=t
   download(`${name}.html`,'<!DOCTYPE html>\n'+doc.outerHTML,'text/html');flash('Ficheiro do catálogo descarregado. Envia-o como documento (WhatsApp → Documento).','ok')}
  catch(e){flash('Não foi possível criar o ficheiro do catálogo.','err')}
  btn.disabled=false;btn.textContent=old};
-$('#catShare').onclick=async()=>{catRead();const l=await catLink();
+async function catShareOne(l,title){if(navigator.share){try{await navigator.share({title,text:title+': vê o catálogo',url:l});return true}catch(e){if(e.name==='AbortError')return false}}
+ try{await navigator.clipboard.writeText(l);flash('Este navegador não partilha diretamente: o link foi copiado.','ok')}catch(e){prompt('Copia o link:',l)}return true}
+$('#catPartL').addEventListener('click',async e=>{const b=e.target.closest('[data-pi]');if(!b)return;const P=await catParts(),i=+b.dataset.pi,p=P[i];if(!p)return;
+ if(await catShareOne(p.link,(catOpt.title||'Sets Lego à venda')+` (${i+1}/${P.length})`)){b.classList.remove('p');b.textContent='✓ '+catPartName(p,i,P.length);const nx=$(`#catPartL [data-pi="${i+1}"]`);if(nx)nx.classList.add('p')}});
+$('#catShare').onclick=async()=>{catRead();const P=await catParts();
+ if(P.length>1){$('#catPartL').innerHTML=`<p class="hint" style="margin:10px 0 6px">Partilha uma parte de cada vez (o telefone só deixa partilhar um link por toque):</p>`+P.map((p,i)=>`<button type="button" class="btn${i?'':' p'}" data-pi="${i}" style="display:block;width:100%;margin:0 0 6px;text-align:left">📤 ${esc(catPartName(p,i,P.length))}</button>`).join('');$('#catPartL').scrollIntoView({block:'nearest',behavior:'smooth'});return}
+ const l=P[0].link;
  if(navigator.share){try{await navigator.share({title:catOpt.title||'Sets Lego à venda',text:(catOpt.title||'Sets Lego à venda')+': vê o catálogo',url:l});return}catch(e){if(e.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(l);flash('Este navegador não partilha diretamente: o link foi copiado.','ok')}catch(e){prompt('Copia o link:',l)}};
 

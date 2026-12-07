@@ -82,7 +82,10 @@ function render(){
  else{const h=location.hash.replace(/^#d=/,'');
   if(!h){$('#g').innerHTML='<div class="empty">Este link não tem catálogo. Pede um link novo a quem to enviou.</div>';return}
   try{D=await decode(h)}catch(e){$('#g').innerHTML='<div class="empty">Não foi possível abrir este catálogo. O link pode estar incompleto: pede um link novo.</div>';return}}
- L=D.s||[];document.title=D.t||'Catálogo Lego';$('#tt').textContent=D.t||'Catálogo Lego';$('#ct').textContent=D.c||'';
+ L=(D.s||[]).map(x=>{x=x.slice();while(x.length<12)x.push(null); // formato curto (v2): temas numa tabela e números sem "-1"
+  if(D.v===2){if(typeof x[2]==='number')x[2]=(D.th||[])[x[2]]||'';x[0]=String(x[0]);if(!/-\d+$/.test(x[0]))x[0]+='-1'}return x});
+ document.title=D.t||'Catálogo Lego';$('#tt').textContent=D.t||'Catálogo Lego';$('#ct').textContent=D.c||'';
+ if(D.pt&&D.pt[1]>1){$('#ct').insertAdjacentHTML('afterend',`<div class="sub"><b>Parte ${D.pt[0]} de ${D.pt[1]}</b> do catálogo: as outras partes vêm noutros links.</div>`)}
  if(D.d&&!$('#ft').dataset.d){$('#ft').dataset.d=1;$('#ft').insertAdjacentText('afterbegin',`Atualizado em ${D.d} · `)}
  if($('#th').options.length<2)[...new Set(L.map(x=>x[2]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt')).forEach(t=>$('#th').insertAdjacentHTML('beforeend',`<option>${esc(t)}</option>`));
  if(!D.p){$('#so').querySelectorAll('[value=pa],[value=pd]').forEach(o=>o.remove())}
@@ -90,5 +93,6 @@ function render(){
 })();
 $('#g').addEventListener('click',e=>{const z=e.target.closest('[data-z]');if(z){$('#zm img').src=z.dataset.z;$('#zm').classList.add('on')}});
 $('#zm').addEventListener('click',()=>$('#zm').classList.remove('on'));
+window.addEventListener('hashchange',()=>location.reload()); // outro link do catálogo aberto na mesma página: mostra o novo
 </script>
 </body></html>

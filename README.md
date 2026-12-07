@@ -413,3 +413,9 @@ As escolhas ficam guardadas para a vez seguinte.
 - Ficha do set: o botão "Actualizar peças" (ou "Gestor de peças do set") passa para o lado de "Ver instruções (LEGO)".
 - As listas de minifiguras e de peças em falta ficam fechadas: abrem para baixo com os botões "Ver faltas minifiguras" e "Ver faltas peças" (e fecham com "Esconder"). Em cada ficha começam sempre fechadas.
 - Se a lista de minifiguras ainda não foi carregada, o aviso continua a aparecer logo.
+
+## V7.9.2
+- Catálogo para clientes: um link muito comprido (catálogo com muitos sets) era cortado no Android ao partilhar e o cliente via "pede um link novo".
+- O link ficou mais curto (os dados vão num formato mais pequeno). Quando mesmo assim é grande, a app divide o catálogo sozinha em vários links curtos, agrupados por tema ("Parte 1 de 4 · Castle, City… · 100 sets").
+- "Partilhar" mostra um botão por parte: toca em cada um para enviar (o telefone só deixa partilhar um link de cada vez). "Copiar link" copia todas as partes de uma vez.
+- No catálogo, cada parte mostra "Parte X de Y". Os links antigos continuam a abrir.
