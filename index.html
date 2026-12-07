@@ -647,7 +647,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V8.0.9';
+const VERSION='V8.1.0';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -2217,7 +2217,10 @@ function blLookup(ids){ids=[...new Set(ids.map(i=>String(i).toLowerCase()))].fil
    B.forEach(id=>{blMap[id]=m[id]||[];if(blMap[id].length)got++});store.set(KBL,blMap)}}catch(e){}
   blBusy=false;if(got)render()})()}
 const catOfPart=id=>{if(!CAT)return null;const ci=catOfPart0(id);if(ci!=null)return ci;
- const L=blMap[String(id).toLowerCase()];if(L)for(const b of L){if(String(b).toLowerCase()===String(id).toLowerCase())continue;const c=catOfPart0(b);if(c!=null)return c}
+ const L=blMap[String(id).toLowerCase()],k0=String(id).toLowerCase();
+ // se no BrickLink a peça tem o mesmo número (ex.: 15082 "Minifigure, Body Wear"), vale a categoria do BrickLink: não está na app, fica sem gaveta
+ if(L&&L.some(b=>String(b).toLowerCase()===k0))return null;
+ if(L)for(const b of L){const c=catOfPart0(b);if(c!=null)return c}
  return null};
 const catOfPart0=id=>{const k=String(id).toLowerCase();let x=CAT.byId.get(k);if(x)return x[2];
  // pernas e troncos das minifiguras (famílias 970, 973…: lista "x" do pecas.json) não têm gaveta: não usar outra peça da família (ex.: 970c00 não é a 970 das ancas)

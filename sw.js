@@ -1,5 +1,5 @@
 // OFFsets – service worker (funciona offline e guarda as imagens dos sets)
-const CACHE='offsets-V8.0.9';
+const CACHE='offsets-V8.1.0';
 const SHELL=['./','index.html','spares.html','cores.html','catalogo.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png','logo-off.png','logo-offbricks.png','logo-offbricks-claro.png','pecas.json'];
 // cache das fotos com limite: guarda no máximo IMG_MAX fotos e apaga as mais antigas
 const IMG_MAX=1500;let trimN=0;
