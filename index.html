@@ -647,7 +647,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V8.0.8';
+const VERSION='V8.0.9';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -2174,6 +2174,7 @@ function loadCat(){if(CAT)return Promise.resolve(CAT);if(catLoading)return catLo
   // números alternativos do BrickLink (ex.: mão 983 = 3820, o número do Rebrickable): também encontram a peça
   j.p.forEach(x=>{if(x[3])String(x[3]).split(',').forEach(a=>{a=a.trim().toLowerCase();if(a&&!j.byId.has(a))j.byId.set(a,x)})});j.low=j.p.map(x=>(x[0]+' '+x[1]).toLowerCase().replace(/\s+x\s+/g,'x'));
   // família pelo número (ex.: 93083 -> 93083c01pb01): só quando todas as peças dessa família estão na mesma categoria
+  j.nx=new Set(j.x||[]);
   j.stem=new Map();j.p.forEach(x=>{const st=(String(x[0]).match(/^\d{4,}/)||[])[0];if(!st)return;const o=j.stem.get(st);if(o===undefined)j.stem.set(st,x);else if(o&&o[2]!==x[2])j.stem.set(st,null)});CAT=j;
   // sugestão inicial (só na primeira vez): uma gaveta por categoria principal, com as subcategorias juntas
   if(!stock.init){const tops=[...new Set(j.c.map(c=>c[0]))];j.c.forEach(c=>{const k=c[0]+'|'+c[1];if(stock.g[k]==null)stock.g[k]=tops.indexOf(c[0])+1});stock.init=1;saveStock()}
@@ -2219,6 +2220,8 @@ const catOfPart=id=>{if(!CAT)return null;const ci=catOfPart0(id);if(ci!=null)ret
  const L=blMap[String(id).toLowerCase()];if(L)for(const b of L){if(String(b).toLowerCase()===String(id).toLowerCase())continue;const c=catOfPart0(b);if(c!=null)return c}
  return null};
 const catOfPart0=id=>{const k=String(id).toLowerCase();let x=CAT.byId.get(k);if(x)return x[2];
+ // pernas e troncos das minifiguras (famílias 970, 973…: lista "x" do pecas.json) não têm gaveta: não usar outra peça da família (ex.: 970c00 não é a 970 das ancas)
+ if(CAT.nx&&CAT.nx.has((k.match(/^\d+/)||[])[0]))return null;
  // decorada (padrão impresso: 3001pr0001, 3068bpb12, 3069bpx1, 3001p01…): vai para a categoria decorada da sua categoria mãe
  // (ex.: Brick -> "Brick, Decorated"); se a mãe não tem categoria decorada no BrickLink, fica na própria categoria mãe
  const m=/^(.+?)(?:pr|pb|px|pat|p)\d+.*$/.exec(k);if(m){const bx=catBase(m[1]);if(bx){const nm=catName(bx[2]),di=(CAT.dec&&CAT.dec.get(nm))??(CAT.decX&&CAT.decX.get(nm));return di!=null?di:bx[2]}}
