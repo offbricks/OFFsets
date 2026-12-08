@@ -1783,7 +1783,11 @@ $('#iSnd').addEventListener('change',e=>{sndN=+e.target.value||0;store.set(KSN,s
 $('#ovCfg').addEventListener('click',e=>{const b=e.target.closest('[data-snd]');if(b)beep(b.dataset.snd,+$('#iSnd').value||0)});
 /* V8.1.8: a escrever na procura, o primeiro toque na lista só fecha o teclado (o ecrã mexe-se ao fechar e o toque ia parar a outra peça) */
 let pKbSwallow=0;
-$('#partsList').addEventListener('pointerdown',e=>{if(document.activeElement===$('#qp')){$('#qp').blur();pKbSwallow=Date.now();e.preventDefault()}},true);
+const vpH=()=>(window.visualViewport||{}).height||innerHeight;let vpMax=vpH(); // altura do ecrã sem teclado
+['resize','orientationchange'].forEach(ev=>addEventListener(ev,()=>{if(document.activeElement!==$('#qp'))vpMax=vpH()}));
+$('#qp').addEventListener('focus',()=>{vpMax=Math.max(vpMax,vpH())});
+const kbOpen=()=>vpH()<vpMax-120; // teclado aberto = ecrã visível bem mais baixo que o normal
+$('#partsList').addEventListener('pointerdown',e=>{if(document.activeElement===$('#qp')&&kbOpen()){$('#qp').blur();pKbSwallow=Date.now();e.preventDefault()}},true);
 $('#qp').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#qp').blur()}}); // tecla "procurar"/"ok" fecha o teclado
 $('#partsList').addEventListener('click',e=>{
  if(pKbSwallow&&Date.now()-pKbSwallow<1500){pKbSwallow=0;e.preventDefault();e.stopPropagation();return}pKbSwallow=0;

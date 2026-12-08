@@ -475,7 +475,7 @@ As escolhas ficam guardadas para a vez seguinte.
 
 ## V8.1.8
 
-- Gestor de peças: depois de escrever na procura, o primeiro toque na lista só fecha o teclado (antes o ecrã mexia-se e o toque ia parar a outra peça). A tecla "procurar"/"ok" do teclado também o fecha. Ao tocar em +, − ou ✓ a linha da peça já não muda de altura.
+- Gestor de peças: depois de escrever na procura, com o teclado aberto, o primeiro toque na lista só fecha o teclado (antes o ecrã mexia-se e o toque ia parar a outra peça). A tecla "procurar"/"ok" do teclado também o fecha. Ao tocar em +, − ou ✓ a linha da peça já não muda de altura.
 
 ## V8.1.7
 
