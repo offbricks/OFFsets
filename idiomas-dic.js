@@ -892,4 +892,7 @@ window.OFF_DIC={"(LEGO Alemanha). Mantive o valor que já estava escrito.":["(LE
 "{n} tipos":["{n} types","{n} typer"],
 "{n} tipo":["{n} type","{n} type"],
 "· {n} tipos":["· {n} types","· {n} typer"],
-"· {n} tipo":["· {n} type","· {n} type"]};
+"· {n} tipo":["· {n} type","· {n} type"],
+"Instruções: como usar a app":["Instructions: how to use the app","Vejledning: sådan bruger du appen"],
+"Abrir as instruções":["Open the instructions","Åbn vejledningen"],
+"Voltar ao início":["Back to top","Til toppen"]};

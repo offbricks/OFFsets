@@ -473,6 +473,12 @@ As escolhas ficam guardadas para a vez seguinte.
 ## V8.0.9
 - Correção: as pernas das minifiguras (ex.: 970c00, com ou sem impressão) iam para a gaveta 98 porque eram confundidas com a peça 970 (só as ancas, que é uma Body Part). Agora as famílias de números das pernas e dos troncos (970, 973, 3815… — lista "x" no pecas.json, tirada do catálogo do BrickLink) nunca usam outra peça da família para ganhar gaveta. As peças dessas famílias que estão mesmo na lista (ex.: 970 ancas) continuam na sua gaveta.
 
+## V8.2.1
+
+- Novo botão "Instruções" no topo, entre "▶ Montra" e a roda dentada. Abre a página `instrucoes.html` com o manual da app, no idioma escolhido (português, inglês ou dinamarquês), com atalhos para cada parte e um botão ↑ para voltar ao início. Funciona sem internet.
+- No telemóvel, os quatro botões do topo ficam numa linha, a toda a largura.
+- O manual escreve-se em `instrucoes/pt.md`, `en.md` e `da.md`; depois de mudar, correr `python3 instrucoes/gerar.py` para refazer a página.
+
 ## V8.2.0
 
 - Idiomas: nas Definições há agora "Idioma", com três botões com bandeira: Português, English e Dansk. Ao escolher, a app recarrega já no idioma escolhido.

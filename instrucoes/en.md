@@ -1,0 +1,123 @@
+# OFFsets – User manual
+
+OFFsets keeps your Lego set collection on your own phone, tablet or computer: sets, minifigures, missing parts and loose parts in drawers.
+
+## Getting started
+
+1. Open the app in the browser and, on a phone, choose **Add to Home Screen**. It then opens like a normal app and works without internet.
+2. Tap the gear (**Settings**) in the top corner.
+3. Under **Language**, choose Português, English or Dansk. The app reloads straight away in that language.
+4. Under **Rebrickable API key**, paste your key and tap **Save and test**. You get the key at rebrickable.com → Profile → Settings → API. Without it, the app can't fetch names, images, parts and minifigures.
+5. If your sets are already registered on Rebrickable, use **Import collection…** in Settings to bring them in all at once.
+
+At the top of the app you always see the summary: how many sets, parts and minifigures you have, the amount invested, the current value and the value for sale. Below are the tabs: All, Private collection, For sale, Sold, Minifigures, Missing parts and Storage.
+
+## Sets
+
+Each set has a record with the set's details and the details of your copy. To add a set:
+
+1. Tap **+ Add set**.
+2. Type the **Set number** (for example 10497). The app fetches the name, theme, year, number of parts, image and minifigures from Rebrickable.
+3. Fill in **My copy** and tap **Save**.
+
+| Field | What it means |
+| --- | --- |
+| Destination | Collection, For sale or Sold |
+| Condition | Display, New or Used |
+| Internal number | Your own storage number (letters and numbers allowed). Required for used sets and sets for sale; the app suggests the next free one |
+| Box / Instructions | Whether you have the box and the manual |
+| Complete | Yes, No or Complete+ (also has all the extra parts) |
+| Conservation | From 1 to 5 stars |
+| Location | Where the set is kept |
+| Values (€) | Purchase price, launch price, current value, sale value, sold for, and the dates |
+
+The record also has **View instructions (LEGO)**, which opens the official manual, and **Update parts**, which opens the Parts manager. The minifigures and missing parts are shown collapsed; open them with **Show missing minifigures** and **Show missing parts**.
+
+If you have several copies of the same set, each one has its own record, with its own internal number, price and condition. To find things, use the search box (number, name, theme or location), the theme filter and the sort order.
+
+## Parts manager
+
+The Parts manager is for checking a set part by part so you know exactly what is missing. Open it from the set record with **Update parts**.
+
+- Each part shows the image, the reference, the colour and how many the set needs.
+- **+** counts one more part, **−** removes one, **✓** marks that you have them all. Each tap vibrates and/or plays a sound (choose in Settings).
+- Parts you don't count become missing when you tap **Done**.
+- **Show only missing** leaves only what is still missing in the list; tap again to refresh.
+- **Restart count** clears the count and sets every part to 0.
+- Use the search (part, colour or number), the filter (All, Only missing, Not counted) and the sort order (colour, reference, quantity).
+
+The set's minifigures have their own sections, one per copy, so you can count their parts too. Extra parts are at the end: they don't count towards Complete, but with all of them the set becomes **Complete+**.
+
+After typing in the search box, the first tap on the list only closes the keyboard. That way the screen doesn't jump and you don't tap the wrong part. You can come back to the Parts manager whenever you like and add with **+** the parts you find.
+
+## Minifigures
+
+The **Minifigures** tab brings together the minifigures from your sets and your loose minifigures. Each card shows the image, the name (up to 2 lines), the reference, destination, condition, internal number and values (Paid, Sale value and, if sold, Sold for). Under the image it says **missing** or **incomplete** when that is the case.
+
+- Tap the name to open the **Minifigure record**. There you see its parts (**Show minifigure parts**) and **Which sets it appears in**.
+- Sort by Name, Quantity, Rebrickable ref. or Theme. By Theme, minifigures are grouped, with the theme name and how many there are.
+- **+ Add minifigure** adds a loose minifigure (not in a set), by Rebrickable ref. (fig-…), BrickLink ref. or name. A minifigure for sale needs an internal number M.
+- If you sell a minifigure that came in a set separately, it becomes **missing** in that set and the set becomes incomplete. The app asks you to confirm the set's sale value.
+- For sets that don't have the minifigure list yet, use **Fetch minifigures**.
+
+## Missing parts
+
+The **Missing parts** tab gathers in one list all the parts missing from your sets and minifigures, with the quantity and the drawer where each one is stored.
+
+- Tap a part to see **Missing in** (the sets where it is missing). The **✓** next to each set marks the part as found.
+- **📦 You have it in Storage** appears when you have that part in a drawer.
+- **🧰 I have it in these sets for sale** shows the used sets for sale that have that part confirmed, for an emergency. The first one, with ⭐, is the most incomplete. The set where the part is missing never appears.
+- Sort by reference, colour, quantity or drawer. **Only the ones I have in Storage** shows only those you can fetch right away.
+
+## Storage
+
+**Storage** is your stock of loose parts, organised in numbered drawers.
+
+- Each part category (BrickLink classification) goes into a drawer. Use **Distribute categories into drawers** to choose. A drawer can hold several categories.
+- Give the drawer a name (for example "Plates"). With a name, the card shows only the name; the categories appear when you open the drawer.
+- To register a part, search for it by number or name, tap it and add the colours and quantities.
+- Minifigure legs, torsos and Body Wear have no drawer.
+
+| Drawer | Contents |
+| --- | --- |
+| 100 | Decorated (all parts with a printed pattern) |
+| 99 | Utensils (minifigures and mini dolls) |
+| 98 | Body Parts |
+| 97 | Friends (accessories) |
+| 96 | Weapons |
+
+## Showcase, catalogue and other apps
+
+**▶ Showcase** shows photos of your sets one by one, full screen. Choose what to show (collection only, for sale only, random, most liked) and whether your sale price appears. Swipe ← → to change, double-tap to like, and swipe down (or ✕) to leave.
+
+**📤 Catalogue for customers** creates a link with your sets for sale: number, name, theme, price, parts, condition, box, instructions and complete.
+
+1. Choose the title, an optional text and, if you want, your WhatsApp number (with country code, no + or spaces).
+2. Tap **Share** or **Copy link** and send it by WhatsApp, Messenger or another network. If the link is too long, pick a theme or use **Download HTML file**.
+3. Whoever opens the link sees only those sets, in their phone's language, and can tap **I'm interested** to message you on WhatsApp.
+
+**OFFspares** is the set detective: take a photo of leftover parts and find out which set they came from. It also recognises a built set from a photo and shows a set's extra parts.
+
+**OFFcolours** has all the LEGO colours, with the BrickLink name, the LEGO name, the Portuguese name and the code. Tap a colour to copy the code, or use **Identify colour** to find a part's colour with the camera.
+
+## Backups and Settings
+
+Your data is only on this device, so make a backup regularly. The app warns you when many days go by without one.
+
+- **Export (JSON)** saves a full backup. Keep the file off the phone (Drive, email…). Don't send it to other people: it also contains your Rebrickable key.
+- **Import JSON** replaces all current data with the data in the file. To confirm, type IMPORTAR.
+- **Export to Excel (CSV)** creates a sheet with your sets.
+
+In **Settings** you also have:
+
+| Option | What it is for |
+| --- | --- |
+| Language | Português, English or Dansk |
+| Rebrickable API key | Fetching data, images, parts and minifigures |
+| Official price (Brickset) | Filling in the launch price and LEGO's sale dates, a little at a time, up to the daily limit |
+| Vibration and sound when counting parts | Turning vibration on or off and choosing one of 6 sounds |
+| Import from Rebrickable | Bringing in the sets and lost parts from your account |
+| Fetch minifigures | Completing the minifigure list of your sets |
+| Updates | **Check for new version**; when there is one, a notice appears at the top |
+
+The version you are using is shown at the bottom of the page.

@@ -1,0 +1,123 @@
+# OFFsets – Manual de utilização
+
+A OFFsets guarda a tua coleção de sets Lego no próprio telemóvel, tablet ou computador: sets, minifiguras, peças em falta e peças soltas em gavetas.
+
+## Começar
+
+1. Abre a app no navegador e, no telemóvel, escolhe **Adicionar ao ecrã principal**. Passa a abrir como uma app normal e funciona sem internet.
+2. Toca na roda dentada (**Definições**) no canto de cima.
+3. Em **Idioma**, escolhe Português, English ou Dansk. A app recarrega logo nesse idioma.
+4. Em **Chave da API do Rebrickable**, cola a tua chave e toca em **Guardar e testar**. A chave obtém-se em rebrickable.com → Perfil → Settings → API. Sem ela, a app não consegue ir buscar nomes, imagens, peças e minifiguras.
+5. Se já tens os sets registados no Rebrickable, usa **Importar coleção…** nas Definições para os trazer de uma vez.
+
+No topo da app vês sempre o resumo: quantos sets, peças e minifiguras tens, o valor investido, o valor atual e o valor para venda. Por baixo ficam os separadores: Todos, Coleção particular, Para venda, Vendidos, Minifiguras, Peças em falta e Armazém.
+
+## Sets
+
+Cada set tem uma ficha com os dados do set e os dados do teu exemplar. Para juntar um set:
+
+1. Toca em **+ Adicionar set**.
+2. Escreve o **Número do set** (por exemplo 10497). A app vai buscar ao Rebrickable o nome, o tema, o ano, o número de peças, a imagem e as minifiguras.
+3. Preenche **O meu exemplar** e toca em **Guardar**.
+
+| Campo | O que significa |
+| --- | --- |
+| Destino | Coleção, Para venda ou Vendido |
+| Estado | Exposição, Novo ou Usado |
+| Número interno | O teu número de arrumação (pode ter letras e números). Obrigatório nos usados e nos que estão para venda; a app sugere o próximo livre |
+| Caixa / Instruções | Se tens a caixa e o manual |
+| Completo | Sim, Não ou Completo+ (tem também todas as peças extra) |
+| Estado de conservação | De 1 a 5 estrelas |
+| Localização | Onde o set está guardado |
+| Valores (€) | Preço de aquisição, preço no lançamento, valor atual, valor de venda, vendido por e as datas |
+
+Na ficha tens ainda **Ver instruções (LEGO)**, que abre o manual oficial, e **Actualizar peças**, que abre o Gestor de peças. As minifiguras e as peças em falta aparecem fechadas; abre-as com **Ver faltas minifiguras** e **Ver faltas peças**.
+
+Se tiveres vários exemplares do mesmo set, cada um tem a sua ficha, com o seu número interno, preço e estado. Para procurar, usa a caixa de procura (número, nome, tema ou localização), o filtro de temas e a ordenação.
+
+## Gestor de peças
+
+O Gestor de peças serve para validar um set peça a peça e saber exatamente o que falta. Abre-o na ficha do set, em **Actualizar peças**.
+
+- Cada peça mostra a imagem, a referência, a cor e quantas leva o set.
+- **+** conta mais uma peça, **−** tira uma, **✓** marca que tens todas. Cada toque vibra e/ou faz um som (escolhe em Definições).
+- As peças que não contares ficam em falta quando tocas em **Concluído**.
+- **Mostrar apenas as faltas** deixa na lista só o que ainda falta; toca outra vez para atualizar.
+- **Recomeçar contagem** apaga a contagem e põe todas as peças a 0.
+- Usa a procura (peça, cor ou número), o filtro (Todas, Só as em falta, Por contar) e a ordenação (cor, referência, quantidade).
+
+As minifiguras do set aparecem em secções próprias, uma por exemplar, para contar também as peças delas. As peças extra ficam no fim: não contam para o Completo, mas com todas elas o set passa a **Completo+**.
+
+Depois de escreveres na procura, o primeiro toque na lista só fecha o teclado. Assim o ecrã não foge e não tocas na peça errada. Podes voltar ao Gestor quando quiseres e somar com **+** as peças que fores encontrando.
+
+## Minifiguras
+
+O separador **Minifiguras** junta as minifiguras dos teus sets e as minifiguras soltas. Cada cartão mostra a imagem, o nome (até 2 linhas), a referência, o destino, o estado, o número interno e os valores (Pago, Valor venda e, se vendida, Vendida por). Por baixo da imagem aparece **em falta** ou **incompleta** quando é o caso.
+
+- Toca no nome para abrir a **Ficha da minifigura**. Aí vês as peças dela (**Ver peças da minifigura**) e **Em que sets aparece**.
+- Ordena por Nome, Quantidade, Ref. Rebrickable ou Tema. Por Tema, as minifiguras ficam agrupadas, com o nome do tema e quantas são.
+- **+ Adicionar minifigura** junta uma minifigura solta (fora de sets), pela ref. Rebrickable (fig-…), pela ref. BrickLink ou pelo nome. Uma minifigura para venda precisa de um número interno M.
+- Se venderes à parte uma minifigura que veio num set, no set ela passa a **em falta** e o set fica incompleto. A app pede-te para confirmar o valor de venda do set.
+- Nos sets que ainda não têm a lista de minifiguras, usa **Ir buscar minifiguras**.
+
+## Peças em falta
+
+O separador **Peças em falta** junta numa lista todas as peças que faltam nos teus sets e minifiguras, com a quantidade e a gaveta onde se arruma cada uma.
+
+- Toca numa peça para ver **Faz falta em** (os sets onde falta). O **✓** ao lado de cada set marca a peça como encontrada.
+- **📦 Tens no Armazém** aparece quando tens essa peça numa gaveta.
+- **🧰 Tenho nestes sets para venda** mostra os sets usados para venda que têm essa peça confirmada, para uma emergência. O primeiro, com ⭐, é o mais incompleto. O próprio set onde a peça falta nunca aparece.
+- Ordena por referência, cor, quantidade ou gaveta. **Só as que tenho no Armazém** mostra só as que podes ir buscar já.
+
+## Armazém
+
+O **Armazém** é o teu stock de peças soltas, arrumado em gavetas numeradas.
+
+- Cada categoria de peças (classificação do BrickLink) vai para uma gaveta. Usa **Distribuir categorias pelas gavetas** para escolher. Uma gaveta pode ter várias categorias.
+- Dá um nome à gaveta (por exemplo "Placas"). Com nome, o cartão mostra só o nome; as categorias vêem-se ao abrir a gaveta.
+- Para registar uma peça, procura-a pelo número ou pelo nome, toca nela e junta as cores e as quantidades.
+- Pernas, torsos e Body Wear de minifiguras não têm gaveta.
+
+| Gaveta | Conteúdo |
+| --- | --- |
+| 100 | Decorated (todas as peças com padrão impresso) |
+| 99 | Utensílios (minifiguras e mini dolls) |
+| 98 | Body Parts |
+| 97 | Friends (acessórios) |
+| 96 | Armas |
+
+## Montra, catálogo e outras apps
+
+**▶ Montra** mostra as fotos dos teus sets uma a uma, em ecrã inteiro. Escolhe o que mostrar (só coleção, só para venda, aleatória, os mais gostados) e se aparece o teu preço de venda. Desliza ← → para mudar, faz toque duplo para gostar e desliza para baixo (ou ✕) para sair.
+
+**📤 Catálogo para clientes** cria um link com os teus sets para venda: número, nome, tema, preço, peças, estado, caixa, instruções e completo.
+
+1. Escolhe o título, um texto opcional e, se quiseres, o teu número de WhatsApp (com indicativo do país, sem + nem espaços).
+2. Toca em **Partilhar** ou **Copiar link** e envia por WhatsApp, Messenger ou outra rede. Se o link for muito grande, escolhe um tema ou usa **Descarregar ficheiro HTML**.
+3. Quem abre o link vê só esses sets, no idioma do telefone dele, e pode tocar em **Tenho interesse** para te escrever no WhatsApp.
+
+**OFFspares** é o detetive de sets: tira uma foto às peças que sobraram e descobre de que set vieram. Também reconhece um set montado pela foto e mostra as peças extra de um set.
+
+**OFFcolours** tem todas as cores LEGO, com o nome BrickLink, o nome LEGO, o nome em português e o código. Toca numa cor para copiar o código, ou usa **Identificar cor** para saber a cor de uma peça pela câmara.
+
+## Cópias de segurança e Definições
+
+Os dados ficam só neste aparelho, por isso faz uma cópia regularmente. A app avisa quando passam muitos dias sem cópia.
+
+- **Exportar (JSON)** guarda uma cópia completa. Guarda o ficheiro fora do telemóvel (Drive, email…). Não a envies a outras pessoas: leva também a tua chave do Rebrickable.
+- **Importar JSON** troca todos os dados atuais pelos do ficheiro. Para confirmar, escreve IMPORTAR.
+- **Exportar para Excel (CSV)** cria uma folha com os teus sets.
+
+Nas **Definições** tens ainda:
+
+| Opção | Para que serve |
+| --- | --- |
+| Idioma | Português, English ou Dansk |
+| Chave da API do Rebrickable | Ir buscar dados, imagens, peças e minifiguras |
+| Preço oficial (Brickset) | Preencher o preço no lançamento e as datas de venda da LEGO, aos poucos, até ao limite diário |
+| Vibração e som ao contar peças | Ligar ou desligar a vibração e escolher um de 6 sons |
+| Importar do Rebrickable | Trazer os sets e as peças perdidas da tua conta |
+| Ir buscar minifiguras | Completar a lista de minifiguras dos sets |
+| Atualizações | **Procurar versão nova**; quando há uma, aparece um aviso no topo |
+
+A versão que estás a usar aparece no fundo da página.

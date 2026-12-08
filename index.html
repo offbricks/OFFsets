@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OFFsets – Coleção Lego</title><script src="idiomas.js?v=8.2.0"></script>
+<title>OFFsets – Coleção Lego</title><script src="idiomas.js?v=8.2.1"></script>
 <meta name="theme-color" content="#D01012">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -272,7 +272,8 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 .sgcat{grid-template-columns:0 minmax(0,1fr) auto}.sclist{display:flex;flex-direction:column;gap:10px}.sccat small{font-weight:400}
 .skcol{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;align-items:end}
 
-@media(max-width:560px){.bar .sp{display:none}.bar>div:nth-child(2){flex:1}#btnCfg{order:2}.hlinks{order:3;flex-basis:100%;padding-left:58px;gap:6px;flex-wrap:nowrap}.spbtn{padding:0 9px;font-size:14px;height:40px}.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.tab{padding:8px 10px;font-size:14px;white-space:nowrap}.row3{grid-template-columns:repeat(2,minmax(0,1fr))}.bar h1{font-size:25px}.stat b{font-size:19px}.fab{padding:12px 18px}}
+@media(max-width:385px){.hlinks .spbtn{font-size:12px;padding:0 4px}.hlinks{gap:4px}}
+@media(max-width:560px){.bar .sp{display:none}.bar>div:nth-child(2){flex:1}#btnCfg{order:2}.hlinks{order:3;flex-basis:100%;padding-left:0;gap:5px;flex-wrap:nowrap}.spbtn{flex:1 1 auto;justify-content:center;padding:0 6px;font-size:13px;height:40px;white-space:nowrap}.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.tab{padding:8px 10px;font-size:14px;white-space:nowrap}.row3{grid-template-columns:repeat(2,minmax(0,1fr))}.bar h1{font-size:25px}.stat b{font-size:19px}.fab{padding:12px 18px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -286,7 +287,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
   <img class="logo" src="logo-off.png" alt="">
   <div><h1>OFFsets</h1><p>Gerir a sua coleção de sets Lego<sup class="reg">®</sup></p></div>
   <div class="sp"></div>
-  <div class="hlinks"><a class="spbtn" id="btnSpares" href="spares.html" aria-label="Abrir o OFFspares">OFFspares</a><a class="spbtn" id="btnCores" href="cores.html" aria-label="Abrir o OFFcolours">OFFcolours</a><button type="button" class="spbtn" id="btnMont" title="Montra: ver as fotos uma a uma">▶ Montra</button></div>
+  <div class="hlinks"><a class="spbtn" id="btnSpares" href="spares.html" aria-label="Abrir o OFFspares">OFFspares</a><a class="spbtn" id="btnCores" href="cores.html" aria-label="Abrir o OFFcolours">OFFcolours</a><button type="button" class="spbtn" id="btnMont" title="Montra: ver as fotos uma a uma">▶ Montra</button><a class="spbtn" id="btnInstr" href="instrucoes.html" title="Instruções: como usar a app" aria-label="Abrir as instruções">Instruções</a></div>
   <button class="ibtn" id="btnCfg" aria-label="Definições"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
  </div>
  <div class="stats cnt" id="statsC"></div>
@@ -654,7 +655,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V8.2.0';
+const VERSION='V8.2.1';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -1779,7 +1780,7 @@ function vibe(){try{if(navigator.vibrate&&navigator.vibrate(45))return}catch(e){
  try{if(!buzzSw){buzzSw=document.createElement('label');buzzSw.setAttribute('aria-hidden','true');buzzSw.style.cssText='position:fixed;left:-99px;top:0;width:1px;height:1px;overflow:hidden;opacity:0';
   const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;buzzSw.appendChild(i);document.body.appendChild(buzzSw)}buzzSw.click()}catch(e){}}
 function buzz(kind){if(buzzOn)vibe();beep(kind)}
-/* V8.2.0: idioma da app (o idiomas.js traduz os textos) */
+/* V8.2.1: idioma da app (o idiomas.js traduz os textos) */
 $$('#langs [data-lang]').forEach(b=>{b.classList.toggle('on',b.dataset.lang===(window.OFF_LANG||'pt'));b.onclick=()=>{if(b.dataset.lang!==(window.OFF_LANG||'pt'))window.OFF_setLang(b.dataset.lang)}});
 $('#iBuzz').addEventListener('change',e=>{buzzOn=e.target.checked;store.set(KBZ,buzzOn)});
 $('#iSnd').addEventListener('change',e=>{sndN=+e.target.value||0;store.set(KSN,sndN);beep('plus')});

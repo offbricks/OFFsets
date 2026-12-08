@@ -1,6 +1,6 @@
 // OFFsets – service worker (funciona offline e guarda as imagens dos sets)
-const CACHE='offsets-V8.2.0';
-const SHELL=['./','index.html','spares.html','cores.html','catalogo.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png','logo-off.png','logo-offbricks.png','logo-offbricks-claro.png','pecas.json','idiomas.js','idiomas-dic.js'];
+const CACHE='offsets-V8.2.1';
+const SHELL=['./','index.html','spares.html','cores.html','catalogo.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png','logo-off.png','logo-offbricks.png','logo-offbricks-claro.png','pecas.json','idiomas.js','idiomas-dic.js','instrucoes.html'];
 // cache das fotos com limite: guarda no máximo IMG_MAX fotos e apaga as mais antigas
 const IMG_MAX=1500;let trimN=0;
 async function trimImg(c){if(++trimN%25)return;try{const k=await c.keys();for(let i=0;i<k.length-IMG_MAX;i++)await c.delete(k[i])}catch(e){}}

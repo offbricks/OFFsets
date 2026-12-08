@@ -1,0 +1,123 @@
+# OFFsets – Brugervejledning
+
+OFFsets gemmer din Lego-samling på din egen telefon, tablet eller computer: sæt, minifigurer, manglende klodser og løse klodser i skuffer.
+
+## Kom i gang
+
+1. Åbn appen i browseren og vælg på telefonen **Føj til hjemmeskærm**. Så åbner den som en almindelig app og virker uden internet.
+2. Tryk på tandhjulet (**Indstillinger**) i det øverste hjørne.
+3. Under **Sprog** vælger du Português, English eller Dansk. Appen genindlæses straks på det sprog.
+4. Under **Rebrickable API-nøgle** indsætter du din nøgle og trykker på **Gem og test**. Nøglen får du på rebrickable.com → Profil → Settings → API. Uden den kan appen ikke hente navne, billeder, klodser og minifigurer.
+5. Hvis dine sæt allerede er registreret på Rebrickable, kan du bruge **Importér samling…** i Indstillinger til at hente dem alle på én gang.
+
+Øverst i appen ser du altid oversigten: hvor mange sæt, klodser og minifigurer du har, det investerede beløb, den nuværende værdi og værdien til salg. Nedenunder er fanerne: Alle, Privat samling, Til salg, Solgt, Minifigurer, Manglende klodser og Lager.
+
+## Sæt
+
+Hvert sæt har et kort med sættets oplysninger og oplysningerne om dit eksemplar. Sådan tilføjer du et sæt:
+
+1. Tryk på **+ Tilføj sæt**.
+2. Skriv **Sætnummer** (for eksempel 10497). Appen henter navn, tema, år, antal klodser, billede og minifigurer fra Rebrickable.
+3. Udfyld **Mit eksemplar** og tryk på **Gem**.
+
+| Felt | Hvad det betyder |
+| --- | --- |
+| Formål | Samling, Til salg eller Solgt |
+| Tilstand | Udstilling, Ny eller Brugt |
+| Internt nummer | Dit eget opbevaringsnummer (bogstaver og tal er tilladt). Påkrævet for brugte sæt og sæt til salg; appen foreslår det næste ledige |
+| Æske / Vejledning | Om du har æsken og byggevejledningen |
+| Komplet | Ja, Nej eller Komplet+ (har også alle ekstraklodserne) |
+| Stand | Fra 1 til 5 stjerner |
+| Placering | Hvor sættet opbevares |
+| Værdier (€) | Købspris, lanceringspris, nuværende værdi, salgsværdi, solgt for og datoerne |
+
+På kortet finder du også **Se byggevejledning (LEGO)**, som åbner den officielle vejledning, og **Opdatér klodser**, som åbner Klodsstyring. Minifigurer og manglende klodser vises lukket; åbn dem med **Vis manglende minifigurer** og **Vis manglende klodser**.
+
+Har du flere eksemplarer af samme sæt, har hvert sit eget kort med eget interne nummer, pris og tilstand. Brug søgefeltet (nummer, navn, tema eller placering), temafilteret og sorteringen til at finde rundt.
+
+## Klodsstyring
+
+Klodsstyring bruges til at gennemgå et sæt klods for klods, så du ved præcis, hvad der mangler. Åbn den fra sættets kort med **Opdatér klodser**.
+
+- Hver klods viser billede, reference, farve og hvor mange sættet skal bruge.
+- **+** tæller én klods mere, **−** fjerner én, **✓** markerer, at du har dem alle. Hvert tryk vibrerer og/eller giver en lyd (vælges i Indstillinger).
+- Klodser, du ikke tæller, bliver markeret som manglende, når du trykker på **Færdig**.
+- **Vis kun manglende** lader kun det, der stadig mangler, blive på listen; tryk igen for at opdatere.
+- **Start optælling forfra** sletter optællingen og sætter alle klodser til 0.
+- Brug søgningen (klods, farve eller nummer), filteret (Alle, Kun manglende, Ikke talt) og sorteringen (farve, reference, antal).
+
+Sættets minifigurer har deres egne afsnit, ét pr. eksemplar, så du også kan tælle deres klodser. Ekstraklodserne står til sidst: de tæller ikke med i Komplet, men med dem alle bliver sættet **Komplet+**.
+
+Når du har skrevet i søgefeltet, lukker det første tryk på listen kun tastaturet. Så hopper skærmen ikke, og du trykker ikke på den forkerte klods. Du kan vende tilbage til Klodsstyring, når du vil, og lægge de klodser til med **+**, som du finder.
+
+## Minifigurer
+
+Fanen **Minifigurer** samler minifigurerne fra dine sæt og dine løse minifigurer. Hvert kort viser billede, navn (op til 2 linjer), reference, formål, tilstand, internt nummer og værdier (Betalt, Salgsværdi og, hvis solgt, Solgt for). Under billedet står der **mangler** eller **ufuldstændig**, når det er tilfældet.
+
+- Tryk på navnet for at åbne **Minifigurens kort**. Her ser du dens klodser (**Vis minifigurens klodser**) og **Hvilke sæt den er med i**.
+- Sortér efter Navn, Antal, Rebrickable-ref. eller Tema. Efter Tema grupperes minifigurerne med temaets navn og antallet.
+- **+ Tilføj minifigur** tilføjer en løs minifigur (uden for et sæt) via Rebrickable-ref. (fig-…), BrickLink-ref. eller navn. En minifigur til salg skal have et internt nummer M.
+- Sælger du en minifigur, der fulgte med et sæt, for sig, bliver den **mangler** i sættet, og sættet bliver ufuldstændigt. Appen beder dig bekræfte sættets salgsværdi.
+- For sæt, der endnu ikke har listen over minifigurer, bruger du **Hent minifigurer**.
+
+## Manglende klodser
+
+Fanen **Manglende klodser** samler alle de klodser, der mangler i dine sæt og minifigurer, på én liste med antal og den skuffe, hver klods hører til i.
+
+- Tryk på en klods for at se **Mangler i** (de sæt, hvor den mangler). **✓** ved hvert sæt markerer klodsen som fundet.
+- **📦 Du har den på Lager** vises, når du har klodsen i en skuffe.
+- **🧰 Jeg har den i disse sæt til salg** viser de brugte sæt til salg, hvor klodsen er bekræftet, til nødstilfælde. Det første, med ⭐, er det mest ufuldstændige. Selve sættet, hvor klodsen mangler, vises aldrig.
+- Sortér efter reference, farve, antal eller skuffe. **Kun dem, jeg har på Lager** viser kun dem, du kan hente med det samme.
+
+## Lager
+
+**Lager** er dit lager af løse klodser, ordnet i nummererede skuffer.
+
+- Hver klodskategori (BrickLink-inddeling) kommer i en skuffe. Brug **Fordel kategorier i skufferne** til at vælge. En skuffe kan have flere kategorier.
+- Giv skuffen et navn (for eksempel "Plader"). Med et navn viser kortet kun navnet; kategorierne ses, når du åbner skuffen.
+- For at registrere en klods søger du efter den med nummer eller navn, trykker på den og tilføjer farver og antal.
+- Ben, torsoer og Body Wear til minifigurer har ingen skuffe.
+
+| Skuffe | Indhold |
+| --- | --- |
+| 100 | Decorated (alle klodser med påtrykt mønster) |
+| 99 | Redskaber (minifigurer og mini dolls) |
+| 98 | Body Parts |
+| 97 | Friends (tilbehør) |
+| 96 | Våben |
+
+## Udstilling, katalog og andre apps
+
+**▶ Udstilling** viser billeder af dine sæt ét ad gangen i fuld skærm. Vælg, hvad der skal vises (kun samling, kun til salg, tilfældig, mest likede), og om din salgspris skal vises. Stryg ← → for at skifte, dobbelttryk for at like, og stryg ned (eller ✕) for at lukke.
+
+**📤 Katalog til kunder** laver et link med dine sæt til salg: nummer, navn, tema, pris, klodser, tilstand, æske, vejledning og komplet.
+
+1. Vælg titlen, en valgfri tekst og, hvis du vil, dit WhatsApp-nummer (med landekode, uden + og mellemrum).
+2. Tryk på **Del** eller **Kopiér link** og send det via WhatsApp, Messenger eller et andet netværk. Er linket for langt, så vælg et tema eller brug **Download HTML-fil**.
+3. Den, der åbner linket, ser kun de sæt, på telefonens sprog, og kan trykke på **Jeg er interesseret** for at skrive til dig på WhatsApp.
+
+**OFFspares** er sæt-detektiven: tag et billede af de klodser, der blev tilovers, og find ud af, hvilket sæt de kom fra. Den genkender også et samlet sæt ud fra et billede og viser et sæts ekstraklodser.
+
+**OFFcolours** har alle LEGO-farverne med BrickLink-navn, LEGO-navn, portugisisk navn og kode. Tryk på en farve for at kopiere koden, eller brug **Identificér farve** for at finde en klods' farve med kameraet.
+
+## Sikkerhedskopier og Indstillinger
+
+Dine data findes kun på denne enhed, så tag en sikkerhedskopi jævnligt. Appen advarer dig, når der går mange dage uden en.
+
+- **Eksportér (JSON)** gemmer en fuld sikkerhedskopi. Gem filen uden for telefonen (Drive, e-mail…). Send den ikke til andre: den indeholder også din Rebrickable-nøgle.
+- **Importér JSON** erstatter alle nuværende data med dataene i filen. Skriv IMPORTAR for at bekræfte.
+- **Eksportér til Excel (CSV)** laver et ark med dine sæt.
+
+I **Indstillinger** har du også:
+
+| Indstilling | Hvad den bruges til |
+| --- | --- |
+| Sprog | Português, English eller Dansk |
+| Rebrickable API-nøgle | Hente data, billeder, klodser og minifigurer |
+| Officiel pris (Brickset) | Udfylde lanceringsprisen og LEGOs salgsdatoer lidt ad gangen, op til den daglige grænse |
+| Vibration og lyd ved optælling | Slå vibration til eller fra og vælge én af 6 lyde |
+| Importér fra Rebrickable | Hente sættene og de tabte klodser fra din konto |
+| Hent minifigurer | Udfylde listen over minifigurer i dine sæt |
+| Opdateringer | **Søg efter ny version**; når der er en, vises en besked øverst |
+
+Den version, du bruger, står nederst på siden.

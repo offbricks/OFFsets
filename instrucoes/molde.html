@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Instruções · OFFsets</title><script src="idiomas.js?v=8.2.1"></script>
+<meta name="theme-color" content="#d01012">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="OFFsets">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#1b1d21;--mut:#5c636e;--red:#d01012;--yel:#ffcf00;--card:#f6f7f9;--line:#d9dde3}
+@media(prefers-color-scheme:dark){:root{--bg:#121417;--ink:#eef0f3;--mut:#9aa3af;--card:#1b1e23;--line:#2c3138}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+h1,h2{font-family:Fredoka,system-ui,sans-serif;line-height:1.15;margin:0}
+.top{background:var(--red);color:#fff;padding:calc(18px + env(safe-area-inset-top)) max(5vw,16px) 22px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px}
+.top .logo{height:50px;width:auto;flex:none}
+.top h1{font-size:clamp(28px,6vw,40px);font-weight:800}
+.back{flex:none;background:rgba(255,255,255,.18);color:#fff;text-decoration:none;font:700 15px Fredoka,sans-serif;border-radius:10px;padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.wrap{max-width:780px;margin:0 auto;padding:6px max(4vw,16px) 40px}
+.mt{font-size:24px;margin:18px 0 6px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;padding:0;list-style:none}
+.toc a{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border-radius:20px;background:var(--card);border:2px solid var(--line);color:var(--ink);text-decoration:none;font:600 14px Fredoka,sans-serif}
+.man h2{font-size:22px;margin:30px 0 8px;padding-top:6px;border-top:3px solid var(--yel);scroll-margin-top:12px}
+.man p{margin:8px 0}
+.man ul,.man ol{margin:8px 0;padding-left:24px}
+.man li{margin:5px 0}
+.man b{font-weight:800}
+.tw{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-family:Fredoka,sans-serif;background:var(--card)}
+td:first-child{font-weight:700;white-space:nowrap}
+.up{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:48px;height:48px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;text-decoration:none;font:700 22px Fredoka;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+</style>
+</head>
+<body id="cima">
+<header class="top">
+  <img class="logo" src="logo-off.png" alt="">
+  <div style="flex:1"><h1>Instruções</h1></div>
+  <a class="back" href="./" aria-label="Voltar ao OFFsets">← OFFsets</a>
+</header>
+<main class="wrap" translate="no">
+<ul class="toc" id="toc"></ul>
+<!--ARTIGOS-->
+</main>
+<a class="up" href="#cima" aria-label="Voltar ao início" translate="no">↑</a>
+<script>
+(function(){
+  var lg=window.OFF_LANG||'pt';
+  var a=document.querySelector('article[data-lg="'+lg+'"]')||document.querySelector('article[data-lg="pt"]');
+  a.hidden=false;
+  document.documentElement.lang=a.lang;
+  var toc=document.getElementById('toc');
+  a.querySelectorAll('h2').forEach(function(h,i){
+    h.id='s'+(i+1);
+    var li=document.createElement('li'),l=document.createElement('a');
+    l.href='#'+h.id;l.textContent=h.textContent;li.appendChild(l);toc.appendChild(li);
+  });
+})();
+</script>
+</body>
+</html>
