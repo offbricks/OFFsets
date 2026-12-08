@@ -473,6 +473,10 @@ As escolhas ficam guardadas para a vez seguinte.
 ## V8.0.9
 - Correção: as pernas das minifiguras (ex.: 970c00, com ou sem impressão) iam para a gaveta 98 porque eram confundidas com a peça 970 (só as ancas, que é uma Body Part). Agora as famílias de números das pernas e dos troncos (970, 973, 3815… — lista "x" no pecas.json, tirada do catálogo do BrickLink) nunca usam outra peça da família para ganhar gaveta. As peças dessas famílias que estão mesmo na lista (ex.: 970 ancas) continuam na sua gaveta.
 
+## V8.1.8
+
+- Gestor de peças: depois de escrever na procura, o primeiro toque na lista só fecha o teclado (antes o ecrã mexia-se e o toque ia parar a outra peça). A tecla "procurar"/"ok" do teclado também o fecha. Ao tocar em +, − ou ✓ a linha da peça já não muda de altura.
+
 ## V8.1.7
 
 - Minifiguras: nova ordenação "Tema". As minifiguras ficam agrupadas por tema, com o nome do tema e quantas são; as que não têm tema ficam no fim. Imagem e etiqueta "em falta"/"incompleta" sempre alinhadas em todos os cartões.

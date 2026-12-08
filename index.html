@@ -192,7 +192,7 @@ label.f .mpre input{border:0;border-radius:0;flex:1;min-width:0}
 .fcard .fph img,#partsList .fph img,#figList .frow,#prevImg img{cursor:zoom-in}#figList select,#figList button{cursor:pointer}
 /* V8.1.4: "em falta"/"incompleta" das minifiguras sempre dentro do cartão */.fnm2{display:block;max-width:100%}.fnm2 h3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}/* V8.1.5: nome da minifigura em 2 linhas no máximo; estado por baixo da imagem */.fstat{flex:none;background:#fde3e6;color:var(--r);border-radius:999px;padding:3px 10px;font:700 13px system-ui,sans-serif;white-space:nowrap;margin-top:2px}.fname{min-width:0;overflow-wrap:anywhere;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;background:none;border:0;padding:0;text-align:left;font:inherit;color:inherit}
 .fname h3{font-size:16px;line-height:1.2}
-.fcard[data-fid]>div:last-child{display:flex;flex-direction:column;align-self:stretch}.fpr{margin-top:auto}.fcard[data-fid] .mimg{width:88px}.fcard[data-fid] .fstat{font-size:12px;padding:3px 8px}.thhead{grid-column:1/-1;font:700 20px Fredoka,sans-serif;margin:8px 0 -4px;padding-bottom:4px;border-bottom:2px solid var(--line)}.thhead small{font-size:15px;color:var(--mute)}.fbox2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
+.fcard[data-fid]>div:last-child{display:flex;flex-direction:column;align-self:stretch}.fpr{margin-top:auto}.fcard[data-fid] .mimg{width:88px}.fcard[data-fid] .fstat{font-size:12px;padding:3px 8px}.thhead{grid-column:1/-1;font:700 20px Fredoka,sans-serif;margin:8px 0 -4px;padding-bottom:4px;border-bottom:2px solid var(--line)}.thhead small{font-size:15px;color:var(--mute)}.pfm{display:inline}.pfm.off{visibility:hidden}.fbox2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
 .sbox{border:1px solid var(--line);background:var(--field);border-radius:10px;padding:6px 8px;font-size:12px;font-weight:700;text-align:left;color:var(--ink);text-decoration:none;display:block;min-height:44px}
 .sbox b{display:block;font-size:13px}.sbox.own{border-color:#9fd3ae;background:#eef8f1}.sbox span{color:var(--mute)}
 .fchead{display:flex;gap:12px;align-items:center}.fchead b{display:block;font:600 18px Fredoka,sans-serif}.fchead small{display:block;color:var(--mute);font-weight:700;font-size:13px}
@@ -653,7 +653,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V8.1.7';
+const VERSION='V8.1.8';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -1721,8 +1721,10 @@ function pValTxt(){const el=$('#pVal');if(!el)return;const main=pInv.filter(p=>!
 function rowState(row,p){const f=pF.get(p.k),full=f===p.qty;
  row.classList.toggle('ok',full);row.classList.toggle('miss',f!=null&&!full);
  row.querySelector('.step span').textContent=f==null?0:f;row.querySelector('[data-chk]').setAttribute('aria-pressed',String(full))}
+/* V8.1.8: o "falta N" está sempre lá (invisível quando não falta nada), para a linha não mudar de altura ao tocar */
+const pFalTxt=(ms,q)=>`<b class="pfm${ms?'':' off'}"> · falta${(ms||q)>1?'m '+(ms||q):' 1'}</b>`;
 function partRow(p){const f=pF.get(p.k),full=f===p.qty,ms=pRowMiss(p);
- return `<div class="frow prow${pEdit?(f==null?'':full?' ok':' miss'):(ms?' miss':'')}" data-k="${esc(p.k)}"><div class="fph">${partImg(p.img)}</div><div><b>${esc(p.name)}</b><small>${esc(p.part)} · ${colorTxt(p)} · ×${p.qty}${pEdit&&ms?` · <b style="display:inline">falta${ms>1?'m '+ms:' 1'}</b>`:''}</small></div>${pEdit?`<div class="step"><button type="button" data-d="-1" aria-label="Menos">−</button><span title="Quantas tens">${f==null?0:f}</span><button type="button" data-d="1" aria-label="Mais">+</button><button type="button" class="pchk" data-chk aria-pressed="${full}" aria-label="Tenho todas" title="Tenho todas (validada)">✓</button></div>`:(ms?`<span class="pmiss">falta${ms>1?'m '+ms:' 1'}</span>`:'')}</div>`}
+ return `<div class="frow prow${pEdit?(f==null?'':full?' ok':' miss'):(ms?' miss':'')}" data-k="${esc(p.k)}"><div class="fph">${partImg(p.img)}</div><div><b>${esc(p.name)}</b><small>${esc(p.part)} · ${colorTxt(p)} · ×${p.qty}${pEdit?pFalTxt(ms,p.qty):''}</small></div>${pEdit?`<div class="step"><button type="button" data-d="-1" aria-label="Menos">−</button><span title="Quantas tens">${f==null?0:f}</span><button type="button" data-d="1" aria-label="Mais">+</button><button type="button" class="pchk" data-chk aria-pressed="${full}" aria-label="Tenho todas" title="Tenho todas (validada)">✓</button></div>`:(ms?`<span class="pmiss">falta${ms>1?'m '+ms:' 1'}</span>`:'')}</div>`}
 // estado de cada exemplar de uma minifigura no Gestor de peças: completa, incompleta (faltam peças) ou em falta inteira
 function copyState(f,k){const R=pInv.filter(p=>p.fig===f.id&&p.cp===k);return {sm:R.reduce((a,p)=>a+pRowMiss(p),0),tot:R.reduce((a,p)=>a+p.pq,0)}}
 function copyHead(f,st){let t,cls;
@@ -1779,7 +1781,12 @@ function buzz(kind){if(buzzOn)vibe();beep(kind)}
 $('#iBuzz').addEventListener('change',e=>{buzzOn=e.target.checked;store.set(KBZ,buzzOn)});
 $('#iSnd').addEventListener('change',e=>{sndN=+e.target.value||0;store.set(KSN,sndN);beep('plus')});
 $('#ovCfg').addEventListener('click',e=>{const b=e.target.closest('[data-snd]');if(b)beep(b.dataset.snd,+$('#iSnd').value||0)});
+/* V8.1.8: a escrever na procura, o primeiro toque na lista só fecha o teclado (o ecrã mexe-se ao fechar e o toque ia parar a outra peça) */
+let pKbSwallow=0;
+$('#partsList').addEventListener('pointerdown',e=>{if(document.activeElement===$('#qp')){$('#qp').blur();pKbSwallow=Date.now();e.preventDefault()}},true);
+$('#qp').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#qp').blur()}}); // tecla "procurar"/"ok" fecha o teclado
 $('#partsList').addEventListener('click',e=>{
+ if(pKbSwallow&&Date.now()-pKbSwallow<1500){pKbSwallow=0;e.preventDefault();e.stopPropagation();return}pKbSwallow=0;
  const zf=e.target.closest('.fph'),zi=zf&&zf.querySelector('img');if(zi){zoomImg(zi.getAttribute('src'));return} // toque em qualquer sítio da miniatura
  if(!pEdit)return;
  const btn=e.target.closest('button[data-chk],button[data-d]');if(!btn)return;buzz(btn.dataset.chk!==undefined?'ok':+btn.dataset.d>0?'plus':'minus');
@@ -1788,7 +1795,7 @@ $('#partsList').addEventListener('click',e=>{
  else if(+btn.dataset.d>0){if(f==null){pValMode=true;pF.set(k,1)}else pF.set(k,Math.min(p.qty,f+1))} // + : contar as que tens
  else{if(f==null)return;pF.set(k,Math.max(0,f-1))} // − : tira uma (por contar já está a 0)
  if(p.fig){pValTxt();renderParts();return} // peça de minifigura: o estado da minifigura também muda
- rowState(row,p);const sm=row.querySelector('small');sm.innerHTML=`${esc(p.part)} · ${colorTxt(p)} · ×${p.qty}${pMiss(p)?` · <b style="display:inline">falta${pMiss(p)>1?'m '+pMiss(p):' 1'}</b>`:''}`;
+ rowState(row,p);const sm=row.querySelector('small');sm.innerHTML=`${esc(p.part)} · ${colorTxt(p)} · ×${p.qty}${pFalTxt(pMiss(p),p.qty)}`;
  pValTxt();const ps=$('#pSep');if(ps)ps.innerHTML=xTxt();if($('#pFilter').value==='todo'&&pF.has(k))row.remove();
 });
 $('#partsMsg').addEventListener('click',async e=>{
