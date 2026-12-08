@@ -98,7 +98,7 @@ Fanen **Manglende klodser** samler alle de klodser, der mangler i dine sæt og m
 
 **OFFspares** er sæt-detektiven: tag et billede af de klodser, der blev tilovers, og find ud af, hvilket sæt de kom fra. Den genkender også et samlet sæt ud fra et billede og viser et sæts ekstraklodser.
 
-**OFFcolours** har alle LEGO-farverne med BrickLink-navn, LEGO-navn, portugisisk navn og kode. Tryk på en farve for at kopiere koden, eller brug **Identificér farve** for at finde en klods' farve med kameraet.
+**OFFcolours** har alle LEGO-farverne med BrickLink-navn, LEGO-navn, dansk navn og kode. Tryk på en farve for at kopiere koden, eller brug **Identificér farve** for at finde en klods' farve med kameraet.
 
 ## Sikkerhedskopier og Indstillinger
 

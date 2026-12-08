@@ -98,7 +98,7 @@ The **Missing parts** tab gathers in one list all the parts missing from your se
 
 **OFFspares** is the set detective: take a photo of leftover parts and find out which set they came from. It also recognises a built set from a photo and shows a set's extra parts.
 
-**OFFcolours** has all the LEGO colours, with the BrickLink name, the LEGO name, the Portuguese name and the code. Tap a colour to copy the code, or use **Identify colour** to find a part's colour with the camera.
+**OFFcolours** has all the LEGO colours, with the BrickLink name, the LEGO name, the everyday English name and the code. Tap a colour to copy the code, or use **Identify colour** to find a part's colour with the camera.
 
 ## Backups and Settings
 

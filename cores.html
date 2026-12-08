@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OFFcolours · OFFsets</title><script src="idiomas.js?v=8.2.1"></script>
+<title>OFFcolours · OFFsets</title><script src="idiomas.js?v=8.2.2"></script>
 <meta name="theme-color" content="#D01012">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -148,7 +148,7 @@ footer .pw{margin-left:auto!important;margin-right:0!important}
 </div>
 
 <footer>
- <span class="ver" id="ver">Versão V8.2.1</span>
+ <span class="ver" id="ver">Versão V8.2.2</span>
  <span class="pw">Powered by: <picture><source srcset="logo-offbricks-claro.png" media="(prefers-color-scheme: dark)"><img src="logo-offbricks.png" alt="OFFbricks"></picture></span>
 </footer>
 
@@ -224,6 +224,73 @@ function ptName(en){
  return out.charAt(0).toUpperCase()+out.slice(1);
 }
 
+/* ---------- nome no idioma escolhido (inglês / dinamarquês) ---------- */
+const NAT={
+ en:{label:'English',
+  whole:{'[unknown]':'Unknown','unknown':'Unknown','[no color/any color]':'No colour / any colour','no color':'No colour',
+   'tan':'Beige','dark tan':'Dark beige','light tan':'Light beige','nougat':'Nougat (skin tone)','flesh':'Skin tone','light flesh':'Light skin tone','dark flesh':'Dark skin tone','medium dark flesh':'Medium dark skin tone',
+   'trans-clear':'Clear transparent','trans-black':'Smoky transparent','trans-brown':'Smoky transparent (brown)','opal trans-clear':'Opal clear transparent','glitter trans-clear':'Clear transparent with glitter',
+   'satin trans-clear':'Satin clear transparent','satin trans-black':'Satin smoky transparent','trans-black ir lens':'Black transparent (infrared lens)',
+   'glow in dark white':'Glow-in-the-dark white','glow in dark opaque':'Glow-in-the-dark opaque','glow in dark trans':'Glow-in-the-dark transparent',
+   'flat silver':'Matte silver','flat dark gold':'Matte dark gold','umber':'Umber brown','lime':'Lime green','medium lime':'Medium lime green','lemon':'Lemon yellow','rust':'Rust brown','ochre':'Ochre yellow'},
+  base:{tan:'beige',flesh:'skin tone',clear:'clear',lime:'lime green'},
+  mod:{'very lt':'very light','lt':'light'},
+  fin:{'glow in dark':'glow-in-the-dark','trans-neon':'transparent neon','trans-':'transparent','trans ':'transparent','pearlescent':'pearl','speckle':'speckled','flat':'matte'},
+  speck:(a,b)=>a+' speckled with '+b},
+ da:{label:'Dansk',
+  whole:{'[unknown]':'Ukendt','unknown':'Ukendt','[no color/any color]':'Ingen farve / alle farver','no color':'Ingen farve',
+   'tan':'Beige','dark tan':'Mørkebeige','light tan':'Lysebeige','nougat':'Nougat (hudfarve)','medium nougat':'Mellem nougat','light nougat':'Lys nougat','dark nougat':'Mørk nougat',
+   'flesh':'Hudfarvet','light flesh':'Lys hudfarve','dark flesh':'Mørk hudfarve','medium dark flesh':'Mellemmørk hudfarve',
+   'pink':'Pink','bright pink':'Klar pink','dark pink':'Mørk pink','light pink':'Lyserød','light salmon':'Lys laksefarvet',
+   'trans-clear':'Transparent (farveløs)','trans-black':'Røget transparent','trans-brown':'Røget transparent (brun)','opal trans-clear':'Opal transparent (farveløs)',
+   'glitter trans-clear':'Transparent med glimmer (farveløs)','satin trans-clear':'Satin transparent (farveløs)','satin trans-black':'Røget satin transparent','trans-black ir lens':'Sort transparent (infrarød linse)',
+   'milky white':'Mælkehvid','glow in dark white':'Selvlysende hvid','glow in dark opaque':'Selvlysende uigennemsigtig','glow in dark trans':'Selvlysende transparent',
+   'flat silver':'Mat sølv','flat dark gold':'Mat mørk guld','pearl gold':'Perlemor guld','warm gold':'Varm guld','reddish gold':'Rødlig guld','chrome antique brass':'Krom antik messing',
+   'fabuland brown':'Fabuland-brun','fabuland orange':'Fabuland-orange','clikits lavender':'Clikits-lavendel','electric blue':'Elektrisk blå','metal blue':'Metalblå','maersk blue':'Maersk-blå',
+   'lime':'Limegrøn','medium lime':'Mellem limegrøn','spring yellowish green':'Forårsgrøn','cool yellow':'Kølig gul','lemon':'Citrongul','vibrant coral':'Livlig koral',
+   'rust':'Rustbrun','ochre':'Okker','ochre yellow':'Okkergul','umber':'Umbra','light aqua':'Lys akva','sand yellow':'Sandgul'},
+  base:{'bluish gray':'blågrå','bluish grey':'blågrå','reddish brown':'rødbrun','reddish orange':'rødorange','reddish lilac':'rødlig syren','yellowish green':'gulgrøn','greenish yellow':'grøngul',
+   'yellowish orange':'gulorange','sand green':'sandgrøn','sand blue':'sandblå','sand red':'sandrød','sand purple':'sandlilla','olive green':'olivengrøn','royal blue':'kongeblå','sky blue':'himmelblå',
+   'maersk blue':'Maersk-blå','lime':'limegrøn','azure':'azurblå','turquoise':'turkis','aqua':'akva','teal':'petrol','lavender':'lavendel','lilac':'syren','violet':'violet','purple':'lilla',
+   'magenta':'magenta','pink':'pink','salmon':'laksefarvet','coral':'koral','nougat':'nougat','flesh':'hudfarvet','tan':'beige','orange':'orange','red':'rød','blue':'blå','green':'grøn','yellow':'gul',
+   'black':'sort','white':'hvid','gray':'grå','grey':'grå','brown':'brun','gold':'guld','silver':'sølv','copper':'kobber','bronze':'bronze','brass':'messing','blue-violet':'blåviolet','sienna':'siena',
+   'terracotta':'terrakotta','buff':'læderfarvet','charcoal':'koksgrå','ivory':'elfenben','cream':'creme','lemon':'citrongul','titanium':'titanium','olive':'oliven','mint':'mint','peach':'fersken',
+   'ochre':'okker','rust':'rust','cyan':'cyan','clear':'farveløs','chartreuse':'gulgrøn','umber':'umbra','steel':'stål','ink':'blæk'},
+  glue:['blå','rød','grøn','gul','grå','brun','blågrå','rødbrun','lilla','orange','turkis','violet','beige','gulgrøn','azurblå','sandgrøn','sandblå'],
+  mod:{'very light':['meget lyse','meget lys'],'very lt':['meget lyse','meget lys'],'lt':['lyse','lys'],'charcoal':['koks','koks'],'foil':['folie','folie'],'medium dark':['mellemmørke','mellemmørk'],
+   'light':['lyse','lys'],'dark':['mørke','mørk'],'medium':['mellem','mellem'],'bright':['klar','klar'],'vibrant':['livlig','livlig'],'pastel':['pastel','pastel'],'earth':['jord','jord'],
+   'warm':['varm','varm'],'cool':['kølig','kølig'],'deep':['dyb','dyb'],'pale':['bleg','bleg']},
+  fin:{'glow in dark':'selvlysende','trans-neon':'transparent neon','trans-':'transparent','trans ':'transparent','chrome':'krom','pearlescent':'perlemor','pearl':'perlemor','metallic':'metallisk',
+   'metal':'metal','glitter':'glimmer','opal':'opal','satin':'satin','speckle':'prikket','flat':'mat','neon':'neon','fluorescent':'fluorescerende','milky':'mælket','two-tone':'tofarvet'},
+  gmod:['very light','very lt','lt','light','dark','medium','medium dark','earth'],
+  speck:(a,b)=>a+' prikket med '+b}
+};
+const LANG=['en','da'].includes(window.OFF_LANG)?window.OFF_LANG:'pt';
+function natName(en){
+ if(LANG==='pt')return ptName(en);
+ const N=NAT[LANG],raw=String(en||'').trim(),low=raw.toLowerCase();
+ const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
+ if(N.whole[low])return N.whole[low];
+ const sp=/^speckle (.+)-([a-z ]+)$/.exec(low);
+ if(sp)return cap(N.speck(natName(sp[1]).toLowerCase(),natName(sp[2]).toLowerCase()));
+ let s=' '+low.replace(/[_]/g,' ')+' ';const pre=[],suf=[],mods=[];let base='';
+ for(const [k,v] of FIN){if(s.includes(k)){const at=low.indexOf(k.trim());if(v.startsWith('('))suf.push(v);else{const t=N.fin[k]||k.replace(/[- ]+$/,'');if(!pre.some(x=>x[1]===t))pre.push([at,t])}s=s.replace(k,' ')}}
+ pre.sort((a,b)=>a[0]-b[0]);
+ s=' '+s.replace(/\s+/g,' ').trim()+' ';
+ for(const [k] of BASE){if(s.includes(' '+k+' ')){base=N.base[k]||k;s=s.replace(' '+k+' ',' ');break}}
+ s=' '+s.replace(/\s+/g,' ').trim()+' ';
+ for(const [k] of MOD){while(s.includes(' '+k+' ')){mods.push([(' '+low+' ').indexOf(' '+k+' '),k]);s=s.replace(' '+k+' ',' ')}}
+ mods.sort((a,b)=>a[0]-b[0]);mods.forEach((x,i)=>mods[i]=x[1]);
+ const rest=s.replace(/\s+/g,' ').trim();
+ if(!base)return raw;
+ let m;
+ if(LANG==='da'){const gl=N.glue.includes(base)&&mods.length&&N.gmod.includes(mods[mods.length-1]);m=mods.map((k,i)=>{const v=N.mod[k]||[k,k];return i===mods.length-1&&gl?v[0]:v[1]});
+  base=(gl?m.pop():'')+base;}
+ else m=mods.map(k=>N.mod[k]||k);
+ const out=[...pre.map(x=>x[1]),...m,rest,base,...suf].filter(Boolean).join(' ').replace('neon transparent transparent','neon transparent');
+ return cap(out);
+}
+
 /* ---------- dados ---------- */
 const DEMO=[[0,'Black','05131D',false,26,'Black'],[15,'White','FFFFFF',false,1,'White'],[4,'Red','C91A09',false,21,'Bright red'],[1,'Blue','0055BF',false,23,'Bright blue'],
  [14,'Yellow','F2CD37',false,24,'Bright yellow'],[2,'Green','237841',false,28,'Dark green'],[71,'Light Bluish Gray','A0A5A9',false,194,'Medium stone grey'],[72,'Dark Bluish Gray','6C6E68',false,199,'Dark stone grey'],
@@ -260,16 +327,16 @@ const hue=hex=>{const n=parseInt(hex,16),r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n
  let h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;const deg=((h*60)+360)%360;return deg>345?deg-360:deg};
 function render(){
  const q=$('#q').value.trim().toLowerCase(),k=$('#kind').value,so=$('#sort').value;
- let L=colors.map(c=>{const pt=ptName(c.name),bl=c.bl||c.name;return {...c,pt,src:'bl',title:bl}}); // o nome BrickLink é sempre o principal (sem nome BrickLink, usa o do Rebrickable, que segue o BrickLink)
+ let L=colors.map(c=>{const pt=natName(c.name),bl=c.bl||c.name;return {...c,pt,src:'bl',title:bl}}); // o nome BrickLink é sempre o principal (sem nome BrickLink, usa o do Rebrickable, que segue o BrickLink)
  if(k==='trans')L=L.filter(c=>c.trans);else if(k==='spec')L=L.filter(c=>!c.trans&&isSpec(c));else if(k==='solid')L=L.filter(c=>!c.trans&&!isSpec(c));
  if(q){const qq=q.replace(/^#/,'');L=L.filter(c=>[c.title,c.pt,c.name,c.legoName,c.rgb,c.lego,c.id].join(' ').toLowerCase().includes(qq))}
- const cmp={bl:(a,b)=>a.title.localeCompare(b.title,'en'),pt:(a,b)=>a.pt.localeCompare(b.pt,'pt'),lg:(a,b)=>(a.legoName||a.name).localeCompare(b.legoName||b.name,'en'),hue:(a,b)=>hue(a.rgb)-hue(b.rgb),num:(a,b)=>(a.lego??1e9)-(b.lego??1e9)}[so];
+ const cmp={bl:(a,b)=>a.title.localeCompare(b.title,'en'),pt:(a,b)=>a.pt.localeCompare(b.pt,LANG),lg:(a,b)=>(a.legoName||a.name).localeCompare(b.legoName||b.name,'en'),hue:(a,b)=>hue(a.rgb)-hue(b.rgb),num:(a,b)=>(a.lego??1e9)-(b.lego??1e9)}[so];
  L.sort(cmp);
  if(colors.length&&!TEST){$('#msg').className='msg';$('#msg').textContent=`${L.length} de ${colors.length} cores.`}
  $('#list').innerHTML=L.map(c=>`<button type="button" class="row" data-hex="#${esc(c.rgb)}"><span class="sw"><i style="background:#${esc(c.rgb)}${c.trans?';opacity:.65':''}"></i></span>
   <span><span class="pt" translate="no">${esc(c.title)}${c.trans&&!/trans/i.test(c.title)?'<span class="chip">transparente</span>':''}</span>
   ${c.legoName?`<span class="lg">LEGO: ${esc(c.legoName)}${c.lego!=null?' · nº '+esc(c.lego):''}</span>`:c.lego!=null?`<span class="lg">LEGO nº ${esc(c.lego)}</span>`:''}
-  <span class="alt">Português: ${esc(c.pt)}</span></span>
+  <span class="alt" translate="no">${LANG==='pt'?'Português':NAT[LANG].label}: ${esc(c.pt)}</span></span>
   <span class="hex">#${esc(String(c.rgb).toUpperCase())}</span></button>`).join('')||'<p class="msg">Nenhuma cor corresponde à procura.</p>';
 }
 ['#q','#kind','#sort'].forEach(s=>$(s).addEventListener('input',render));
@@ -298,7 +365,7 @@ let cand=[];
 function buildCand(){
  const T=$('#optTrans').checked,S=$('#optSpec').checked;
  cand=colors.filter(c=>/^[0-9a-f]{6}$/i.test(c.rgb||'')&&(T||!c.trans)&&(S||!EXOTIC.test(c.name))).map(c=>{const n=parseInt(c.rgb,16);
-  const bl=c.bl||c.name;return {...c,title:bl,pt:ptName(c.name),lab:lab(n>>16&255,n>>8&255,n&255)}});
+  const bl=c.bl||c.name;return {...c,title:bl,pt:natName(c.name),lab:lab(n>>16&255,n>>8&255,n&255)}});
 }
 ['#optTrans','#optSpec'].forEach(s=>$(s).addEventListener('change',()=>{buildCand();if(lastRGB)showLive(lastRGB);renderPicks()}));
 let gain=(()=>{const g=ls.get('cores.wb',null);return Array.isArray(g)&&g.length===3?g:[1,1,1]})();
