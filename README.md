@@ -473,6 +473,13 @@ As escolhas ficam guardadas para a vez seguinte.
 ## V8.0.9
 - Correção: as pernas das minifiguras (ex.: 970c00, com ou sem impressão) iam para a gaveta 98 porque eram confundidas com a peça 970 (só as ancas, que é uma Body Part). Agora as famílias de números das pernas e dos troncos (970, 973, 3815… — lista "x" no pecas.json, tirada do catálogo do BrickLink) nunca usam outra peça da família para ganhar gaveta. As peças dessas famílias que estão mesmo na lista (ex.: 970 ancas) continuam na sua gaveta.
 
+## V8.2.0
+
+- Idiomas: nas Definições há agora "Idioma", com três botões com bandeira: Português, English e Dansk. Ao escolher, a app recarrega já no idioma escolhido.
+- Toda a app é traduzida (OFFsets, OFFspares, OFFcolours, catálogo e lista de peças). Os nomes vindos do Rebrickable/BrickLink (sets, peças, cores, categorias) e os nomes portugueses das cores no OFFcolours ficam como estão.
+- O catálogo para clientes abre no idioma do telefone de quem o recebe (português, dinamarquês ou, nos outros casos, inglês). A mensagem "Tenho interesse" do WhatsApp também vai nesse idioma.
+- Como funciona: `idiomas.js` troca os textos que aparecem no ecrã pelos do dicionário `idiomas-dic.js` (chave = texto em português, números como `{n}`). Para textos novos, juntar a frase ao dicionário. `LG=en node testes/idiomas-recolha.js` e `node testes/idiomas-falta.js en fin` listam o que ficou em português.
+
 ## V8.1.8
 
 - Gestor de peças: depois de escrever na procura, com o teclado aberto, o primeiro toque na lista só fecha o teclado (antes o ecrã mexia-se e o toque ia parar a outra peça). A tecla "procurar"/"ok" do teclado também o fecha. Ao tocar em +, − ou ✓ a linha da peça já não muda de altura.

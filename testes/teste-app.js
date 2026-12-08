@@ -2,6 +2,7 @@
 // Abre a app com esses dados, passa por todos os separadores, abre fichas de sets e de minifiguras,
 // o Gestor de peças, a pesquisa, o stock e as definições, e mostra qualquer erro.
 // Uso: (na pasta do projecto) python3 -m http.server 8765 --bind 127.0.0.1  e depois  node testes/teste-app.js [pasta-para-fotos]
+// Noutro idioma: APP_LANG=en node testes/teste-app.js  (ou APP_LANG=da)
 const {chromium,devices}=require('playwright');const fs=require('fs'),path=require('path');
 const URL=process.env.APP_URL||'http://127.0.0.1:8765/index.html',FOTOS=process.argv[2];
 const dados=JSON.parse(fs.readFileSync(path.join(__dirname,'dados-exemplo.json')));
@@ -21,7 +22,7 @@ const INV_FIG=[row('3626c','Minifig Head',14,'Yellow',1),row('973c01','Torso',4,
  await p.route(/bricklink|brickset|workers\.dev|cdn\.rebrickable/,r=>r.fulfill({status:404,body:''}));
  await p.goto(URL);
  await p.evaluate(d=>{localStorage.clear();localStorage.setItem('offsets.sets',JSON.stringify(d.sets));localStorage.setItem('offsets.figs',JSON.stringify(d.figs));
-  localStorage.setItem('offsets.stock',JSON.stringify(d.stock));localStorage.setItem('offsets.key',JSON.stringify(d.cfg.rbKey))},dados);
+  localStorage.setItem('offsets.stock',JSON.stringify(d.stock));localStorage.setItem('offsets.key',JSON.stringify(d.cfg.rbKey));if(d.lg)localStorage.setItem('offsets.lang',JSON.stringify(d.lg))},{...dados,lg:process.env.APP_LANG||''}); // APP_LANG=en ou da para testar noutro idioma
  const t0=Date.now();await p.reload();await p.waitForTimeout(1000);
  const fechar=()=>p.evaluate(()=>document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on')));
  const txt=async s=>(await p.$eval(s,e=>e.innerText.replace(/\s+/g,' ')).catch(()=>'(não aparece)'));

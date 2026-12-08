@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-PT"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Catálogo Lego</title>
+<title>Catálogo Lego</title><script src="idiomas.js?v=8.2.0"></script>
 <meta name="description" content="Sets Lego à venda">
 <link rel="icon" href="icon-192.png">
 <style>
@@ -64,7 +64,7 @@ function card(x){
  // x: [num, nome, tema, preço, peças, caixa, instruções, completo, estado, conservação, imagem, ref]
  const num=String(x[0]).replace(/-1$/,''),est=x[8],yn=(v,t)=>v==null?'':`<span class="chip${v?'':' no'}">${t}</span>`;
  const stT={novo:['Novo',''],usado:['Usado','u'],expo:['Exposição','e']}[est]||['',''];
- const wa=D.w?`<a class="wa" target="_blank" rel="noopener" href="https://wa.me/${D.w}?text=${encodeURIComponent(`Olá! Tenho interesse no set ${num} ${x[1]}${x[11]?' (ref. '+x[11]+')':''}${x[3]!=null?' – '+eur(x[3]):''}.`)}">💬 Tenho interesse</a>`:'';
+ const wa=D.w?`<a class="wa" target="_blank" rel="noopener" href="https://wa.me/${D.w}?text=${encodeURIComponent(`${(window.T||(x=>x))('Olá! Tenho interesse no set')} ${num} ${x[1]}${x[11]?' (ref. '+x[11]+')':''}${x[3]!=null?' – '+eur(x[3]):''}.`)}">💬 Tenho interesse</a>`:'';
  return `<div class="card"><div class="ph" data-z="${esc(imgOf(x))}"><img src="${esc(imgOf(x))}" alt="${esc(num)}" loading="lazy" onerror="this.style.display='none'"><span class="no">${esc(num)}</span>${stT[0]?`<span class="st ${stT[1]}">${stT[0]}</span>`:''}</div>
  <div class="bd"><div class="nm">${esc(x[1])}</div><div class="th">${esc(x[2]||'')}${x[11]?` · <span class="ref">Ref. ${esc(x[11])}</span>`:''}</div>
  <div class="ln"><span class="pr">${D.p&&x[3]!=null?eur(x[3]):(D.p?'Preço sob consulta':'')}</span><span class="pc">${x[4]?(+x[4]).toLocaleString('pt-PT')+' peças':''}</span></div>

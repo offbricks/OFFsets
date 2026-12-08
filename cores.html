@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OFFcolours · OFFsets</title>
+<title>OFFcolours · OFFsets</title><script src="idiomas.js?v=8.2.0"></script>
 <meta name="theme-color" content="#D01012">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -148,7 +148,7 @@ footer .pw{margin-left:auto!important;margin-right:0!important}
 </div>
 
 <footer>
- <span class="ver" id="ver">Versão V8.1.8</span>
+ <span class="ver" id="ver">Versão V8.2.0</span>
  <span class="pw">Powered by: <picture><source srcset="logo-offbricks-claro.png" media="(prefers-color-scheme: dark)"><img src="logo-offbricks.png" alt="OFFbricks"></picture></span>
 </footer>
 
@@ -267,7 +267,7 @@ function render(){
  L.sort(cmp);
  if(colors.length&&!TEST){$('#msg').className='msg';$('#msg').textContent=`${L.length} de ${colors.length} cores.`}
  $('#list').innerHTML=L.map(c=>`<button type="button" class="row" data-hex="#${esc(c.rgb)}"><span class="sw"><i style="background:#${esc(c.rgb)}${c.trans?';opacity:.65':''}"></i></span>
-  <span><span class="pt">${esc(c.title)}${c.trans&&!/trans/i.test(c.title)?'<span class="chip">transparente</span>':''}</span>
+  <span><span class="pt" translate="no">${esc(c.title)}${c.trans&&!/trans/i.test(c.title)?'<span class="chip">transparente</span>':''}</span>
   ${c.legoName?`<span class="lg">LEGO: ${esc(c.legoName)}${c.lego!=null?' · nº '+esc(c.lego):''}</span>`:c.lego!=null?`<span class="lg">LEGO nº ${esc(c.lego)}</span>`:''}
   <span class="alt">Português: ${esc(c.pt)}</span></span>
   <span class="hex">#${esc(String(c.rgb).toUpperCase())}</span></button>`).join('')||'<p class="msg">Nenhuma cor corresponde à procura.</p>';
