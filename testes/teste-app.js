@@ -70,7 +70,11 @@ const INV_FIG=[row('3626c','Minifig Head',14,'Yellow',1),row('973c01','Torso',4,
  else erros.push('['+passo+'] a peça 3710 não aparece na procura');
  await p.fill('#qs','');passo='stock: set desmontado';
  if(await p.$('#skLotBtn')){await p.click('#skLotBtn');await p.waitForTimeout(300);
-  const v=await p.$$eval('#lotSet option',a=>a.map(o=>o.value).filter(Boolean)[0]);if(v){await p.selectOption('#lotSet',v);await p.waitForTimeout(1500)}
+  // escreve o número de um set que tenha várias cópias (tem de mostrar a lista para escolher)
+  const num=await p.evaluate(()=>{const S=JSON.parse(localStorage.getItem('offsets.sets')).filter(s=>s.dest!=='vend'),c={};S.forEach(s=>{const n=String(s.num).replace(/-\d+$/,'');c[n]=(c[n]||0)+1});return Object.keys(c).find(n=>c[n]>1)||String(S[0].num)});
+  await p.fill('#lotNum',num);await p.waitForTimeout(300);const opts=await p.$$('#lotPick button[data-id]');
+  console.log('Set desmontado: número',num,'→',opts.length,'set(s) para escolher');if(!opts.length)erros.push('['+passo+'] o número '+num+' não mostrou nenhum set');
+  if(opts.length){await opts[opts.length-1].click();await p.waitForTimeout(1500)}
   console.log('Set desmontado:',await txt('#lotMsg'));await fechar()}else erros.push('['+passo+'] falta o botão');
  // definições
  passo='definições';const cfg=await p.$('#btnCfg,#btnSettings,[aria-label*="Defini"]');if(cfg){await cfg.click().catch(()=>{});await p.waitForTimeout(300);await fechar()}

@@ -958,6 +958,7 @@ window.OFF_DIC={"(LEGO Alemanha). Mantive o valor que já estava escrito.":["(LE
 "📦 Set desmontado":["📦 Dismantled set","📦 Adskilt sæt"],
 "Juntar as peças de um set desmontado":["Add the parts of a dismantled set","Tilføj klodserne fra et adskilt sæt"],
 "Escolhe um set teu. As peças dele entram no Armazém, já com cor e quantidade, sem as que lhe faltam. As minifiguras não entram. O set continua na tua lista.":["Choose one of your sets. Its parts go into Storage with colour and quantity, without the ones it's missing. Minifigures are not included. The set stays in your list.","Vælg et af dine sæt. Dets klodser kommer på Lager med farve og antal, uden dem der mangler. Minifigurer kommer ikke med. Sættet bliver på din liste."],
+"Escreve o número do set. Se tiveres mais do que um, escolhe qual. As peças dele entram no Armazém, já com cor e quantidade, sem as que lhe faltam. As minifiguras não entram. O set continua na tua lista.":["Type the set number. If you have more than one, choose which. Its parts go into Storage with colour and quantity, without the ones it's missing. Minifigures are not included. The set stays in your list.","Skriv sætnummeret. Har du mere end ét, vælger du hvilket. Dets klodser kommer på Lager med farve og antal, uden dem der mangler. Minifigurer kommer ikke med. Sættet bliver på din liste."],
 "Escolhe o set…":["Choose the set…","Vælg sættet…"],
 "Estado das peças":["Condition of the parts","Klodsernes stand"],
 "Incluir as peças extra":["Include the extra parts","Medtag ekstraklodserne"],
@@ -985,4 +986,8 @@ window.OFF_DIC={"(LEGO Alemanha). Mantive o valor que já estava escrito.":["(LE
 "Queres ficar com as minifiguras como soltas, ou apagar tudo?":["Do you want to keep the minifigures as loose ones, or delete everything?","Vil du beholde minifigurerne som løse, eller slette det hele?"],
 "e as fichas de {n} minifigura":["and the record of {n} minifigure","og kortet for {n} minifigur"],
 "e as fichas de {n} minifiguras":["and the records of {n} minifigures","og kortene for {n} minifigurer"],
-"(preços, estrelas, localização…) vão ser apagadas. Só dá para anular logo a seguir. Para confirmar, escreve APAGAR.":["(prices, stars, location…) will be deleted. You can only undo it right afterwards. To confirm, type APAGAR.","(priser, stjerner, placering…) bliver slettet. Det kan kun fortrydes lige bagefter. Skriv APAGAR for at bekræfte."]};
+"(preços, estrelas, localização…) vão ser apagadas. Só dá para anular logo a seguir. Para confirmar, escreve APAGAR.":["(prices, stars, location…) will be deleted. You can only undo it right afterwards. To confirm, type APAGAR.","(priser, stjerner, placering…) bliver slettet. Det kan kun fortrydes lige bagefter. Skriv APAGAR for at bekræfte."],
+"ex.: {n}":["e.g. {n}","fx {n}"],
+"{n} sets com este número. Escolhe qual:":["{n} sets with this number. Choose which:","{n} sæt med dette nummer. Vælg hvilket:"],
+"Não tens nenhum set com este número (os vendidos não contam).":["You have no set with this number (sold ones don't count).","Du har intet sæt med dette nummer (solgte tæller ikke)."],
+"tem peças em falta":["has missing parts","mangler klodser"]};

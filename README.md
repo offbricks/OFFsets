@@ -565,3 +565,6 @@ As escolhas ficam guardadas para a vez seguinte.
 ## V8.4.3
 - OFFspares, "De que set são?": as peças pretas eram postas de parte na procura, porque o preto tem o código de cor 0 no Rebrickable. Agora contam como as outras. (Na coleção, nos totais, nas peças em falta e no Armazém o preto já contava bem.)
 - O botão depois de eliminar um set passa a dizer «↩ Anular o "Eliminar"».
+
+## V8.4.4
+- Armazém, "📦 Set desmontado": deixa de haver a lista pendente com todos os sets. Escreve-se o número do set (ex.: 10497, ou 10497-2 para uma versão). Se houver mais do que um exemplar teu (não vendido), aparecem todos, com o número interno, o destino e o estado, e escolhe-se qual. Se só houver um, fica logo escolhido. Se não houver nenhum, a app avisa.
