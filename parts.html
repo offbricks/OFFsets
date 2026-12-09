@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>OFFparts · OFFsets</title><script src="idiomas.js?v=8.4.6"></script>
+<title>OFFparts · OFFsets</title><script src="idiomas.js?v=8.4.7"></script>
 <meta name="theme-color" content="#d01012">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -191,7 +191,7 @@ footer .pw{margin-left:auto!important;margin-right:0!important}
 </main>
 
 <footer>
-  <span class="ver" id="ver">Versão V8.4.6</span>
+  <span class="ver" id="ver">Versão V8.4.7</span>
   <span class="pw">Powered by: <picture><source srcset="logo-offbricks-claro.png" media="(prefers-color-scheme: dark)"><img src="logo-offbricks.png" alt="OFFbricks"></picture></span>
 </footer>
 
@@ -200,22 +200,22 @@ footer .pw{margin-left:auto!important;margin-right:0!important}
   <p class="note" style="margin-top:4px">Tudo opcional. Se já tens esta peça na mesma cor e estado, a quantidade soma-se.</p>
   <label for="hvCor">Cor</label><select id="hvCor" translate="no"></select>
   <div class="hvrow"><div><label for="hvE">Estado</label><select id="hvE"><option value="">—</option><option value="novo">Novo</option><option value="usado">Usado</option><option value="mau">Mau estado</option></select></div>
-  <div><label for="hvQ">Quantidade</label><div class="hvq"><button class="ghost" id="hvMinus" type="button" aria-label="Menos uma">−</button><input id="hvQ" type="number" inputmode="numeric" min="0"><button class="ghost" id="hvPlus" type="button" aria-label="Mais uma">+</button></div></div></div>
-  <div class="hvrow"><div><label for="hvPc">Compra (€ por peça)</label><input id="hvPc" inputmode="decimal" placeholder="—"></div><div><label for="hvPv">Venda (€ por peça)</label><input id="hvPv" inputmode="decimal" placeholder="—"></div></div>
-  <label for="hvNota">Nota</label><input id="hvNota" placeholder="opcional">
+  <div><label for="hvQ">Quantidade</label><div class="hvq"><button class="ghost" id="hvMinus" type="button" aria-label="Menos uma">−</button><input id="hvQ" type="number" inputmode="numeric" min="0" autocomplete="off"><button class="ghost" id="hvPlus" type="button" aria-label="Mais uma">+</button></div></div></div>
+  <div class="hvrow"><div><label for="hvPc">Compra (€ por peça)</label><input id="hvPc" inputmode="decimal" placeholder="—" autocomplete="off"></div><div><label for="hvPv">Venda (€ por peça)</label><input id="hvPv" inputmode="decimal" placeholder="—" autocomplete="off"></div></div>
+  <label for="hvNota">Nota</label><input id="hvNota" placeholder="opcional" autocomplete="off">
   <div class="dact"><button class="ghost" id="hvCancel" type="button">Cancelar</button><button class="go" style="width:auto;min-height:44px;font-size:16px" id="hvOk" type="button">Guardar</button></div>
 </dialog>
 
 <dialog id="dlgNum">
   <h2 style="font-size:22px">Procurar peça pelo número</h2>
   <label for="numIn">Número da peça (BrickLink)</label>
-  <input id="numIn" inputmode="text" placeholder="ex.: 3023 ou 98138">
+  <input id="numIn" inputmode="text" placeholder="ex.: 3023 ou 98138" autocomplete="off">
   <div class="dact"><button class="ghost" id="numCancel">Cancelar</button><button class="go" style="width:auto;min-height:44px;font-size:16px" id="numOk">Procurar</button></div>
 </dialog>
 
 <script>
 {
-const VER='V8.4.6';
+const VER='V8.4.7';
 const TEST=!!window.OFF_TEST; // versão de teste: reconhecimento simulado
 const BG='https://api.brickognize.com/predict/parts/';
 const $=id=>document.getElementById(id);
@@ -456,7 +456,7 @@ $('pieces').addEventListener('click',e=>{
 });
 $('clear').addEventListener('click',()=>{pieces.forEach(p=>p.url&&URL.revokeObjectURL(p.url));pieces=[];tagN=0;$('shot').hidden=true;status('');draw()});
 
-/* ---------- Set montado: identificar o set por uma foto (veio do OFFspares na V8.4.6) ---------- */
+/* ---------- Set montado: identificar o set por uma foto (veio do OFFspares na V8.4.7) ---------- */
 const mySets=(()=>{try{return (ls.get('offsets.sets',[])||[]).filter(s=>s&&s.dest!=='vend')}catch(e){return []}})();
 const normN=v=>{v=String(v||'').trim();return v&&!/-\d+$/.test(v)?v+'-1':v};
 const mineBadge=num=>{const n=mySets.filter(s=>normN(s.num)===normN(num)).length;return n?`<span class="mine">${n>1?'Tens '+n+' exemplares!':'Tens este set!'}</span>`:''};

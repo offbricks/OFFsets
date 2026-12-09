@@ -575,3 +575,6 @@ As escolhas ficam guardadas para a vez seguinte.
 
 ## V8.4.6
 - Armazém: o botão "📦 Set desmontado" passa a chamar-se "📦 Desmontar set" e deixa de ter o destaque amarelo.
+
+## V8.4.7
+- Android deixava de sugerir palavras-passe nas caixas de texto (procura, fichas…): a página tinha campos de palavra-passe escondidos e o telemóvel achava que era um login. A chave da API passa a ser um campo de texto normal com os caracteres escondidos; a palavra-passe do Rebrickable só é campo de palavra-passe enquanto a janela "Importar coleção" está aberta. Todas as caixas de texto têm `autocomplete="off"`.

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>OFFspares · OFFsets</title><script src="idiomas.js?v=8.4.6"></script>
+<title>OFFspares · OFFsets</title><script src="idiomas.js?v=8.4.7"></script>
 <meta name="theme-color" content="#d01012">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -153,7 +153,7 @@ footer .pw{margin-left:auto!important;margin-right:0!important}
 
   <div id="modeB" hidden>
     <div class="step"><span class="num">1</span><h2>Número do set</h2></div>
-    <div class="srow"><input id="setIn" inputmode="text" placeholder="ex.: 42141 ou 10297-1" aria-label="Número do set"><button class="go" id="setGo" style="width:auto;min-height:48px;font-size:17px">Ver peças extra</button></div>
+    <div class="srow"><input id="setIn" inputmode="text" placeholder="ex.: 42141 ou 10297-1" aria-label="Número do set" autocomplete="off"><button class="go" id="setGo" style="width:auto;min-height:48px;font-size:17px">Ver peças extra</button></div>
     <div class="status" id="setStatus" role="status" aria-live="polite"></div>
     <section id="setRes" hidden>
       <div class="sethead" id="setHead"></div>
@@ -165,7 +165,7 @@ footer .pw{margin-left:auto!important;margin-right:0!important}
 </main>
 
 <footer>
-  <span class="ver" id="ver">Versão V8.4.6</span>
+  <span class="ver" id="ver">Versão V8.4.7</span>
   <span class="pw">Powered by: <picture><source srcset="logo-offbricks-claro.png" media="(prefers-color-scheme: dark)"><img src="logo-offbricks.png" alt="OFFbricks"></picture></span>
 </footer>
 
@@ -173,7 +173,7 @@ footer .pw{margin-left:auto!important;margin-right:0!important}
 <dialog id="dlgNum">
   <h2 style="font-size:22px">Adicionar peça pelo número</h2>
   <label for="numIn">Número da peça (BrickLink ou Rebrickable)</label>
-  <input id="numIn" inputmode="text" placeholder="ex.: 3023 ou 98138">
+  <input id="numIn" inputmode="text" placeholder="ex.: 3023 ou 98138" autocomplete="off">
   <div class="dact"><button class="ghost" id="numCancel">Cancelar</button><button class="go" style="width:auto;min-height:44px;font-size:16px" id="numOk">Adicionar</button></div>
 </dialog>
 

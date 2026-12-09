@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OFFsets – Coleção Lego</title><script src="idiomas.js?v=8.4.6"></script>
+<title>OFFsets – Coleção Lego</title><script src="idiomas.js?v=8.4.7"></script>
 <meta name="theme-color" content="#D01012">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -208,7 +208,7 @@ label.f .mpre input{border:0;border-radius:0;flex:1;min-width:0}
 #grid .mpc:not(.skc):not(.open) .mnm{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
 .mset{display:inline-flex;align-items:stretch;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--field)}
 .mset .fset{border:0;border-radius:0;background:transparent}
-/* V8.4.6: na lista "Faz falta em", a etiqueta vem preenchida: verde suave = set para venda, vermelho suave = coleção */
+/* V8.4.7: na lista "Faz falta em", a etiqueta vem preenchida: verde suave = set para venda, vermelho suave = coleção */
 .mset.col{background:rgba(208,16,18,.22);border-color:rgba(208,16,18,.55)}.mset.ven{background:rgba(35,140,70,.28);border-color:rgba(35,140,70,.65)}
 .mset .ok{background:var(--field)!important;border-left-color:inherit!important}
 .mleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mute);margin-top:6px}.mleg i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}.mleg .lv{background:rgba(35,140,70,.5)}.mleg .lc{background:rgba(208,16,18,.42)}
@@ -216,6 +216,7 @@ label.f .mpre input{border:0;border-radius:0;flex:1;min-width:0}
 #lookMsg,#bsMsg{display:none!important}
 .toasts{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;gap:8px;width:min(440px,calc(100% - 28px));pointer-events:none}
 .toast{background:#1f232b;color:#fff;border-radius:14px;padding:11px 14px;font-weight:700;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.3);border-left:6px solid #888;opacity:1;transition:opacity .3s,transform .3s}
+.masked{-webkit-text-security:disc}
 .toast.ok{border-left-color:#3fbf68}.toast.undo{pointer-events:auto;display:flex;align-items:center;gap:10px}.toast.undo>span{flex:1}.toast.undo .btn{min-height:40px;padding:6px 12px;white-space:nowrap}.toast.err{border-left-color:#ff5a5c}.toast.out{opacity:0;transform:translateY(8px)}
 .chk{display:flex;gap:10px;align-items:center;font-weight:700;margin-top:10px;min-height:44px}
 .chk input{width:22px;height:22px;accent-color:var(--b)}
@@ -359,7 +360,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
   <h2><span id="setTitle">Novo set</span><span style="flex:1"></span><button type="button" class="btn p hide" id="btnEdit2">Editar</button><button type="button" class="ibtn" data-close aria-label="Fechar" style="margin-left:8px">✕</button></h2>
   <div class="acts" id="setTopActs" style="margin:0 0 12px"><span class="sp"></span><button type="button" class="btn" data-close>Cancelar</button><button type="submit" class="btn p">Guardar</button></div>
   <div class="look">
-   <label class="f">Número do set *<input id="iNum" required placeholder="ex.: 75313 ou 10305-1" inputmode="text"></label>
+   <label class="f">Número do set *<input id="iNum" required placeholder="ex.: 75313 ou 10305-1" inputmode="text" autocomplete="off"></label>
    <button type="button" class="btn y" id="btnLook">Procurar na NET</button>
   </div>
   <div class="msg hide" id="lookMsg"></div><div class="msg hide" id="bsMsg"></div>
@@ -367,15 +368,15 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
   <div class="sec hide" id="copies"><h4 id="copiesT"></h4><p class="copiesS" id="copiesS"></p><div id="copiesL" class="clist"></div></div>
   <div class="sec"><h4>Dados do set</h4>
-   <label class="f">Nome<input id="iName"></label>
+   <label class="f">Nome<input id="iName" autocomplete="off"></label>
    <div class="row" style="margin-top:10px">
-    <label class="f">Tema<input id="iTheme" list="dlThemes"></label>
-    <label class="f">Subtema<input id="iSub" list="dlSubs"></label>
+    <label class="f">Tema<input id="iTheme" list="dlThemes" autocomplete="off"></label>
+    <label class="f">Subtema<input id="iSub" list="dlSubs" autocomplete="off"></label>
    </div>
    <div class="row3" style="margin-top:10px">
-    <label class="f">Ano<input id="iYear" type="number" inputmode="numeric"></label>
-    <label class="f">Nº de peças<input id="iParts" type="number" inputmode="numeric"></label>
-    <label class="f">Minifiguras<input id="iFigs" type="number" inputmode="numeric"></label>
+    <label class="f">Ano<input id="iYear" type="number" inputmode="numeric" autocomplete="off"></label>
+    <label class="f">Nº de peças<input id="iParts" type="number" inputmode="numeric" autocomplete="off"></label>
+    <label class="f">Minifiguras<input id="iFigs" type="number" inputmode="numeric" autocomplete="off"></label>
    </div>
   </div>
 
@@ -398,21 +399,21 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
     <fieldset><legend>Completo <span class="chip cplus hide" id="cPlus" title="Todas as peças, minifiguras e peças extra">Completo+</span></legend><div class="seg yn" data-k="completo"><button type="button" data-v="1">Sim</button><button type="button" data-v="0">Não</button></div><div class="msg err" id="compMsg" role="alert"></div></fieldset>
    </div>
    <fieldset class="venOnly"><legend>Estado de conservação</legend><div class="stars" id="stars"><button type="button" data-n="1" aria-label="1 estrela">★</button><button type="button" data-n="2" aria-label="2 estrelas">★</button><button type="button" data-n="3" aria-label="3 estrelas">★</button><button type="button" data-n="4" aria-label="4 estrelas">★</button><button type="button" data-n="5" aria-label="5 estrelas">★</button><span id="starsT"></span></div></fieldset>
-   <label class="f" style="margin-top:10px">Localização<input id="iLoc" list="dlLocs" placeholder="ex.: Arrumos, caixa 3"></label>
+   <label class="f" style="margin-top:10px">Localização<input id="iLoc" list="dlLocs" placeholder="ex.: Arrumos, caixa 3" autocomplete="off"></label>
   </div>
 
   <div class="sec vals"><h4>Valores (€)</h4>
    <div class="row">
-    <label class="f">Data de aquisição<input id="iDate" type="date"></label>
-    <label class="f">Preço de aquisição<input id="iPaid" type="number" step="0.01" inputmode="decimal"></label>
+    <label class="f">Data de aquisição<input id="iDate" type="date" autocomplete="off"></label>
+    <label class="f">Preço de aquisição<input id="iPaid" type="number" step="0.01" inputmode="decimal" autocomplete="off"></label>
    </div>
    <div class="row" style="margin-top:10px">
-    <label class="f">Preço no lançamento<input id="iRrp" type="number" step="0.01" inputmode="decimal"></label>
-    <label class="f">Valor atual<input id="iVal" type="number" step="0.01" inputmode="decimal"><span class="hint hide" id="valChkMsg" style="color:var(--r);font-weight:800">Vendeste uma minifigura deste set: confirma este valor.</span></label>
+    <label class="f">Preço no lançamento<input id="iRrp" type="number" step="0.01" inputmode="decimal" autocomplete="off"></label>
+    <label class="f">Valor atual<input id="iVal" type="number" step="0.01" inputmode="decimal" autocomplete="off"><span class="hint hide" id="valChkMsg" style="color:var(--r);font-weight:800">Vendeste uma minifigura deste set: confirma este valor.</span></label>
    </div>
    <div class="row" style="margin-top:10px">
-    <label class="f">Data do valor atual<input id="iValDate" type="date"></label>
-    <label class="f saleOnly">Vendido por<input id="iSale" type="number" step="0.01" inputmode="decimal"></label>
+    <label class="f">Data do valor atual<input id="iValDate" type="date" autocomplete="off"></label>
+    <label class="f saleOnly">Vendido por<input id="iSale" type="number" step="0.01" inputmode="decimal" autocomplete="off"></label>
    </div>
    <label class="f" style="margin-top:10px">Notas<textarea id="iNotes" rows="2"></textarea></label>
   </div>
@@ -432,12 +433,12 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
  <div class="dlg">
   <h2><span id="cfgTitle">Definições</span><button type="button" class="ibtn x" data-close aria-label="Fechar">✕</button></h2>
   <div class="f">Idioma<div class="langs" id="langs"><button type="button" data-lang="pt" translate="no"><svg viewBox="0 0 30 20" width="30" height="20" aria-hidden="true"><rect width="12" height="20" fill="#046a38"/><rect x="12" width="18" height="20" fill="#da291c"/><circle cx="12" cy="10" r="4.2" fill="#ffe900" stroke="#fff" stroke-width=".8"/></svg><span>Português</span></button><button type="button" data-lang="en" translate="no"><svg viewBox="0 0 60 40" width="30" height="20" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#c8102e" stroke-width="3"/><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="12"/><path d="M30 0V40M0 20H60" stroke="#c8102e" stroke-width="7"/></svg><span>English</span></button><button type="button" data-lang="da" translate="no"><svg viewBox="0 0 37 28" width="30" height="20" aria-hidden="true"><rect width="37" height="28" fill="#c8102e"/><rect x="12" width="4" height="28" fill="#fff"/><rect y="12" width="37" height="4" fill="#fff"/></svg><span>Dansk</span></button></div></div>
-  <label class="f">Chave da API do Rebrickable<input id="iKey" type="password" placeholder="cola aqui a tua chave"></label>
+  <label class="f">Chave da API do Rebrickable<input id="iKey" type="text" class="masked" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="cola aqui a tua chave"></label>
   <p class="hint">Obtém-se em rebrickable.com → Perfil → Settings → API. Fica guardada só neste dispositivo.</p>
   <div class="acts" style="margin-top:8px"><button class="btn p" id="btnKey">Guardar e testar</button></div>
   <div class="msg" id="keyMsg"></div>
   <div class="sec"><h4>Preço oficial (Brickset)</h4>
-   <label class="f">Endereço do intermediário (Cloudflare)<input id="iBsKey" type="url" inputmode="url" placeholder="https://offsets-brickset.….workers.dev"></label>
+   <label class="f">Endereço do intermediário (Cloudflare)<input id="iBsKey" type="url" inputmode="url" placeholder="https://offsets-brickset.….workers.dev" autocomplete="off"></label>
    <p class="hint">Serve para preencher o preço no lançamento da LEGO (preço alemão, em euros). A chave do Brickset fica guardada na Cloudflare, não aqui. Ver o README para criar o intermediário.</p>
    <div class="acts" style="margin-top:8px"><button class="btn p" id="btnBsKey">Guardar e testar</button></div>
    <div class="msg" id="bsKeyMsg"></div>
@@ -445,7 +446,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
   <div class="sec"><h4>Atualização gradual do Brickset</h4>
    <p class="hint" style="margin-top:0">Percorre a coleção aos poucos e atualiza os preços no lançamento que faltem, as datas de venda e os sets que passaram a descontinuados. Corre sozinha quando abres a app, até ao limite diário. Cada set é revisto de 30 em 30 dias.</p>
    <label class="chk"><input type="checkbox" id="iAutoBs"> Ativa</label>
-   <div class="row" style="margin-top:6px"><label class="f">Pesquisas por dia<input id="iBsDay" type="number" min="1" max="1000" inputmode="numeric"></label><span></span></div>
+   <div class="row" style="margin-top:6px"><label class="f">Pesquisas por dia<input id="iBsDay" type="number" min="1" max="1000" inputmode="numeric" autocomplete="off"></label><span></span></div>
    <p class="hint">As procuras feitas à mão também gastam deste limite (o Brickset dá 100 por dia).</p>
    <div class="acts" style="margin-top:8px"><button class="btn" id="btnBsRun">Atualizar agora</button></div>
    <div class="msg" id="bsRunMsg"></div>
@@ -498,22 +499,22 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
   <div class="acts" style="margin-top:10px"><button type="button" class="btn" id="fcParts">Ver peças da minifigura</button><button type="button" class="btn" id="fcSets">Em que sets aparece</button></div>
   <button type="button" id="fcSetsBox" class="hide"></button>
   <div class="sec"><h4>Dados</h4>
-   <label class="f" id="fcNameL">Nome<input id="fcNameIn"></label>
-   <div class="row" style="margin-top:10px"><label class="f">Ref. Rebrickable<input id="fcRbRef" readonly></label><label class="f">Ref. BrickLink<input id="fcBl" placeholder="ex.: cas065"></label></div>
-   <div class="row" style="margin-top:10px"><label class="f">Tema<input id="fcTheme" list="dlThemes"></label><label class="f">Subtema<input id="fcSub"></label></div>
-   <div class="row" style="margin-top:10px"><label class="f">Ano<input id="fcYear" type="number" inputmode="numeric"></label><span></span></div>
+   <label class="f" id="fcNameL">Nome<input id="fcNameIn" autocomplete="off"></label>
+   <div class="row" style="margin-top:10px"><label class="f">Ref. Rebrickable<input id="fcRbRef" readonly autocomplete="off"></label><label class="f">Ref. BrickLink<input id="fcBl" placeholder="ex.: cas065" autocomplete="off"></label></div>
+   <div class="row" style="margin-top:10px"><label class="f">Tema<input id="fcTheme" list="dlThemes" autocomplete="off"></label><label class="f">Subtema<input id="fcSub" autocomplete="off"></label></div>
+   <div class="row" style="margin-top:10px"><label class="f">Ano<input id="fcYear" type="number" inputmode="numeric" autocomplete="off"></label><span></span></div>
   </div>
   <div class="sec"><h4>A minha minifigura</h4>
    <fieldset style="margin:0"><legend>Destino</legend><div class="seg" data-fk="dest"><button type="button" data-v="col">Coleção</button><button type="button" data-v="ven">Para venda</button><button type="button" data-v="vend">Vendida</button></div></fieldset>
    <fieldset><legend>Estado</legend><div class="seg" data-fk="estado"><button type="button" data-v="expo">Exposição</button><button type="button" data-v="novo">Nova</button><button type="button" data-v="usado">Usada</button></div></fieldset>
    <fieldset id="fcConsBox"><legend>Estado de conservação</legend><div class="stars" id="fcStars"><button type="button" data-n="1" aria-label="1 estrela">★</button><button type="button" data-n="2" aria-label="2 estrelas">★</button><button type="button" data-n="3" aria-label="3 estrelas">★</button><button type="button" data-n="4" aria-label="4 estrelas">★</button><button type="button" data-n="5" aria-label="5 estrelas">★</button><span id="fcStarsT"></span></div></fieldset>
-   <div class="row" style="margin-top:10px"><label class="f" id="fcIntL"><span id="fcIntLbl">Nº interno</span><span class="mpre"><b>M</b><input id="fcInt" type="number" inputmode="numeric" min="1"></span></label><label class="f hide" id="fcIntSetL">Nº interno (do set)<input id="fcIntSet" readonly tabindex="-1"></label><label class="f">Localização<input id="fcLoc" list="dlLocs"></label></div>
+   <div class="row" style="margin-top:10px"><label class="f" id="fcIntL"><span id="fcIntLbl">Nº interno</span><span class="mpre"><b>M</b><input id="fcInt" type="number" inputmode="numeric" min="1" autocomplete="off"></span></label><label class="f hide" id="fcIntSetL">Nº interno (do set)<input id="fcIntSet" readonly tabindex="-1" autocomplete="off"></label><label class="f">Localização<input id="fcLoc" list="dlLocs" autocomplete="off"></label></div>
    <div class="msg err" id="fcIntMsg"></div>
   </div>
   <div class="sec fvals"><h4>Valores (€) e datas</h4>
-   <div class="row"><label class="f">Data de aquisição<input id="fcDateIn" type="date"></label><label class="f">Preço de compra<input id="fcPaid" type="number" step="0.01" inputmode="decimal"></label></div>
-   <div class="row" style="margin-top:10px"><label class="f">Valor atual<input id="fcVal" type="number" step="0.01" inputmode="decimal"></label><span></span></div>
-   <div class="row" style="margin-top:10px"><label class="f">Vendida por<input id="fcSold" type="number" step="0.01" inputmode="decimal"></label><label class="f">Data de venda<input id="fcDateSold" type="date"></label></div>
+   <div class="row"><label class="f">Data de aquisição<input id="fcDateIn" type="date" autocomplete="off"></label><label class="f">Preço de compra<input id="fcPaid" type="number" step="0.01" inputmode="decimal" autocomplete="off"></label></div>
+   <div class="row" style="margin-top:10px"><label class="f">Valor atual<input id="fcVal" type="number" step="0.01" inputmode="decimal" autocomplete="off"></label><span></span></div>
+   <div class="row" style="margin-top:10px"><label class="f">Vendida por<input id="fcSold" type="number" step="0.01" inputmode="decimal" autocomplete="off"></label><label class="f">Data de venda<input id="fcDateSold" type="date" autocomplete="off"></label></div>
    <p class="hint">Sem data de aquisição, fica a data de hoje ao guardar. A data de venda fica a de hoje quando preenches "Vendida por" ou escolhes "Vendida".</p>
   </div>
   <div class="acts"><button type="button" class="btn r hide" id="fcDel">Eliminar</button><span class="sp"></span><button type="button" class="btn" data-close id="fcCancel">Cancelar</button><button type="button" class="btn p hide" id="fcEdit2">Editar</button><button type="submit" class="btn p" id="fcSave">Guardar</button></div>
@@ -547,9 +548,9 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 <div class="ov" id="ovImp" role="dialog" aria-modal="true" aria-labelledby="impTitle">
  <div class="dlg">
   <h2><span id="impTitle">Importar do Rebrickable</span><span style="flex:1"></span><button type="button" class="ibtn" data-close aria-label="Fechar">✕</button></h2>
-  <form id="impLogin" autocomplete="on">
-   <label class="f">Utilizador ou email<input id="iRbUser" autocomplete="username" autocapitalize="off"></label>
-   <label class="f" style="margin-top:10px">Palavra-passe<input id="iRbPass" type="password" autocomplete="current-password"></label>
+  <form id="impLogin">
+   <label class="f">Utilizador ou email<input id="iRbUser" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+   <label class="f" style="margin-top:10px">Palavra-passe<input id="iRbPass" type="text" class="masked" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
    <div class="acts"><span class="sp"></span><button type="submit" class="btn p" id="btnRbLogin">Entrar</button></div>
   </form>
   <div id="impStep2" class="hide">
@@ -574,9 +575,9 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
  <div class="dlg">
   <h2><span id="catT">📤 Catálogo para clientes</span><span style="flex:1"></span><button type="button" class="ibtn" data-close aria-label="Fechar">✕</button></h2>
   <p class="hint" style="margin-top:0">Cria um link com os teus sets para venda: número, nome, tema, preço, peças, estado, caixa, instruções e completo. Os dados vão dentro do próprio link; quem o abre não vê mais nada da tua coleção.</p>
-  <label class="f">Título<input id="catTitle" maxlength="60" placeholder="Sets Lego à venda"></label>
+  <label class="f">Título<input id="catTitle" maxlength="60" placeholder="Sets Lego à venda" autocomplete="off"></label>
   <label class="f">Texto por baixo do título (opcional)<textarea id="catTxt" rows="2" maxlength="200" placeholder="Ex.: Entrega em mão em Lisboa ou envio por CTT"></textarea></label>
-  <label class="f">WhatsApp para contacto (opcional)<input id="catWa" inputmode="tel" placeholder="Ex.: 351912345678"><span class="hint">Com indicativo do país, sem + nem espaços. Cada set fica com um botão "Tenho interesse".</span></label>
+  <label class="f">WhatsApp para contacto (opcional)<input id="catWa" inputmode="tel" placeholder="Ex.: 351912345678" autocomplete="off"><span class="hint">Com indicativo do país, sem + nem espaços. Cada set fica com um botão "Tenho interesse".</span></label>
   <label class="f">Tema<select id="catTheme" class="msel"></select></label>
   <fieldset><legend>Incluir</legend><label class="mchk" style="margin-top:4px"><input type="checkbox" id="catNovo"> Novos</label><label class="mchk" style="margin-top:6px"><input type="checkbox" id="catUsado"> Usados</label><label class="mchk" style="margin-top:6px"><input type="checkbox" id="catExpo"> Exposição</label></fieldset>
   <label class="mchk"><input type="checkbox" id="catPrice"> Mostrar os preços (Valor venda)</label>
@@ -644,7 +645,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
  <div class="dlg">
   <h2><span id="snTitle">Número de gavetas</span><span style="flex:1"></span><button type="button" class="ibtn" data-close aria-label="Fechar">✕</button></h2>
   <p class="hint" style="margin-top:0">As gavetas novas aparecem no fim, vazias. Ao reduzir, saem as últimas gavetas.</p>
-  <div class="snrow"><button type="button" class="btn" id="snMinus" aria-label="Menos uma gaveta">−</button><input id="snIn" type="number" inputmode="numeric" min="1" max="500" aria-label="Número de gavetas"><button type="button" class="btn" id="snPlus" aria-label="Mais uma gaveta">+</button></div>
+  <div class="snrow"><button type="button" class="btn" id="snMinus" aria-label="Menos uma gaveta">−</button><input id="snIn" type="number" inputmode="numeric" min="1" max="500" aria-label="Número de gavetas" autocomplete="off"><button type="button" class="btn" id="snPlus" aria-label="Mais uma gaveta">+</button></div>
   <div class="msg" id="snMsg"></div>
   <div id="snMove" class="hide"><label class="f">Passar essas categorias para<select id="snTo"></select></label></div>
   <div class="acts"><span class="sp"></span><button type="button" class="btn" data-close>Cancelar</button><button type="button" class="btn p" id="snOk">Guardar</button></div>
@@ -693,7 +694,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V8.4.6';
+const VERSION='V8.4.7';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -1835,7 +1836,7 @@ function vibe(){try{if(navigator.vibrate&&navigator.vibrate(45))return}catch(e){
  try{if(!buzzSw){buzzSw=document.createElement('label');buzzSw.setAttribute('aria-hidden','true');buzzSw.style.cssText='position:fixed;left:-99px;top:0;width:1px;height:1px;overflow:hidden;opacity:0';
   const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;buzzSw.appendChild(i);document.body.appendChild(buzzSw)}buzzSw.click()}catch(e){}}
 function buzz(kind){if(buzzOn)vibe();beep(kind)}
-/* V8.4.6: idioma da app (o idiomas.js traduz os textos) */
+/* V8.4.7: idioma da app (o idiomas.js traduz os textos) */
 $$('#langs [data-lang]').forEach(b=>{b.classList.toggle('on',b.dataset.lang===(window.OFF_LANG||'pt'));b.onclick=()=>{if(b.dataset.lang!==(window.OFF_LANG||'pt'))window.OFF_setLang(b.dataset.lang)}});
 $('#iBuzz').addEventListener('change',e=>{buzzOn=e.target.checked;store.set(KBZ,buzzOn)});
 $('#iSnd').addEventListener('change',e=>{sndN=+e.target.value||0;store.set(KSN,sndN);beep('plus')});
@@ -1972,8 +1973,8 @@ function manHtml(){
   return `<dt>Venda na LEGO</dt><dd>${parts.length?parts.join(' · '):'<span class="hint">Sem datas. Em <b>Editar</b> podes preenchê-las à mão.</span>'}</dd>`;
  }
  return `<p class="hint" style="margin:0;grid-column:1/-1">O Brickset não tem datas de venda para este set. Podes preenchê-las à mão:</p>
-  <div class="row" style="grid-column:1/-1"><label class="f">Lançado em<input type="date" id="iManFirst" value="${esc(m.first||'')}"></label>
-  <label class="f ${m.ret?'':'hide'}" id="manLastL">Descontinuado em<input type="date" id="iManLast" value="${esc(m.last||'')}"></label></div>
+  <div class="row" style="grid-column:1/-1"><label class="f">Lançado em<input type="date" id="iManFirst" value="${esc(m.first||'')}" autocomplete="off"></label>
+  <label class="f ${m.ret?'':'hide'}" id="manLastL">Descontinuado em<input type="date" id="iManLast" value="${esc(m.last||'')}" autocomplete="off"></label></div>
   <label class="chk" style="grid-column:1/-1;margin-top:0"><input type="checkbox" id="iManRet" ${m.ret?'checked':''}> Descontinuado</label>`;
 }
 function renderInfo(){
@@ -2367,7 +2368,7 @@ let skId=null;
 function openPart(id){skId=id;const x=CAT.byId.get(String(id).toLowerCase())||[id,'',null],g=drawerOf(id);
  $('#spTitle').textContent=id;$('#spHead').innerHTML=`<div class="fph big">${skImg(id)}</div><div style="min-width:0"><b>${esc(id)}</b><small>${esc(x[1]||'')}</small>${x[2]!=null?`<small>${esc(catName(x[2]))}</small>`:''}<div style="margin-top:6px">${gBadge(g)}</div></div>`;
  spRender();show('#ovSp')}
-/* V8.4.6: escolher a cor numa lista própria (as cores do OFFcolours, se já foi aberto; senão as mais comuns), com procura */
+/* V8.4.7: escolher a cor numa lista própria (as cores do OFFcolours, se já foi aberto; senão as mais comuns), com procura */
 const SK_COLS0=[['Black','05131D'],['White','FFFFFF'],['Light Bluish Gray','A0A5A9'],['Dark Bluish Gray','6C6E68'],['Light Gray','9BA19D'],['Dark Gray','6D6E5C'],['Red','C91A09'],['Dark Red','720E0F'],
  ['Blue','0055BF'],['Dark Blue','0A3463'],['Medium Blue','5A93DB'],['Bright Light Blue','9FC3E9'],['Medium Azure','36AEBF'],['Dark Azure','078BC9'],['Yellow','F2CD37'],['Bright Light Yellow','FFF03A'],
  ['Orange','FE8A18'],['Bright Light Orange','F8BB3D'],['Dark Orange','A95500'],['Green','237841'],['Bright Green','4B9F4A'],['Dark Green','184632'],['Lime','BBE90B'],['Olive Green','9B9A5A'],['Sand Green','A0BCAC'],
@@ -2392,7 +2393,7 @@ function colRender(cur){const q=$('#colQ').value.trim().toLowerCase(),ws=q.split
 $('#colQ').addEventListener('input',()=>colRender(null));
 $('#colQ').addEventListener('keydown',e=>{if(e.key==='Enter'){const f=$('#colList .colrow');if(f)f.click()}});
 $('#colList').addEventListener('click',e=>{const b=e.target.closest('[data-col]');if(!b)return;const v=b.dataset.col;hide('#ovCol');if(colCb)colCb(v);colCb=null});
-// V8.4.6: cada linha = uma cor e um estado: {cor, q, e:'novo'|'usado'|'mau'|'', pc: compra €/peça, pv: venda €/peça, nota} (tudo opcional)
+// V8.4.7: cada linha = uma cor e um estado: {cor, q, e:'novo'|'usado'|'mau'|'', pc: compra €/peça, pv: venda €/peça, nota} (tudo opcional)
 const SK_EST={novo:'Novo',usado:'Usado',mau:'Mau estado'};
 const skNum=v=>{v=String(v??'').trim().replace(',','.');if(v==='')return '';const n=parseFloat(v);return isNaN(n)||n<0?'':Math.round(n*1000)/1000};
 const skPriceTxt=v=>v===''||v==null?'':String(v).replace('.',',');
@@ -2414,10 +2415,10 @@ function spRender(){const h=stock.p[skId];
   return `<div class="skcol" data-i="${i}">
    <div class="row"><label class="f">Cor<button type="button" class="skcor" data-pick><i${rgb?` style="background:${rgb}"`:' class="none"'}></i><span translate="no">${c.cor?esc(c.cor):'<em>Escolher cor…</em>'}</span><b>▾</b></button></label>
     <label class="f">Estado<select data-k="e"><option value="">—</option>${Object.entries(SK_EST).map(([k,v])=>`<option value="${k}"${c.e===k?' selected':''}>${v}</option>`).join('')}</select></label></div>
-   <label class="f">Quantidade<span class="skq"><button type="button" class="btn" data-q="-1" aria-label="Menos uma">−</button><input type="number" inputmode="numeric" min="0" value="${c.q??''}" data-k="q" placeholder="—"><button type="button" class="btn" data-q="1" aria-label="Mais uma">+</button></span></label>
-   <div class="row"><label class="f">Compra (€ por peça)<input inputmode="decimal" value="${esc(skPriceTxt(c.pc))}" data-k="pc" placeholder="—"></label>
-    <label class="f">Venda (€ por peça)<input inputmode="decimal" value="${esc(skPriceTxt(c.pv))}" data-k="pv" placeholder="—"></label></div>
-   <label class="f">Nota<input value="${esc(c.nota||'')}" data-k="nota" placeholder="opcional"></label>
+   <label class="f">Quantidade<span class="skq"><button type="button" class="btn" data-q="-1" aria-label="Menos uma">−</button><input type="number" inputmode="numeric" min="0" value="${c.q??''}" data-k="q" placeholder="—" autocomplete="off"><button type="button" class="btn" data-q="1" aria-label="Mais uma">+</button></span></label>
+   <div class="row"><label class="f">Compra (€ por peça)<input inputmode="decimal" value="${esc(skPriceTxt(c.pc))}" data-k="pc" placeholder="—" autocomplete="off"></label>
+    <label class="f">Venda (€ por peça)<input inputmode="decimal" value="${esc(skPriceTxt(c.pv))}" data-k="pv" placeholder="—" autocomplete="off"></label></div>
+   <label class="f">Nota<input value="${esc(c.nota||'')}" data-k="nota" placeholder="opcional" autocomplete="off"></label>
    <div class="sktl"><span class="meta">${esc(skTotTxt(skTotals([c])))}</span><button type="button" class="btn" data-del aria-label="Tirar esta linha">🗑 Tirar</button></div>
   </div>`}).join('');
  $('#spTot').innerHTML=L.length>1?`<b>Total:</b> ${esc(skTotTxt(skTotals(L)))}`:'';$('#spTot').classList.toggle('hide',L.length<2)}
@@ -2443,7 +2444,7 @@ $('#spCols').addEventListener('click',e=>{const r=e.target.closest('.skcol'),h=s
 // lista de cores para escolher (a do OFFcolours, se já foi aberta); também se pode escrever à mão
 (()=>{const c=store.get('cores.list2',null),L=c&&Array.isArray(c.v)?c.v:[];$('#dlSkCores').innerHTML=[...new Set(L.map(x=>x.bl||x.name).filter(Boolean))].sort().map(n=>`<option value="${esc(n)}">`).join('')})();
 
-/* V8.4.6: juntar ao Armazém as peças de um set desmontado (inventário do Rebrickable, sem as peças em falta do set) */
+/* V8.4.7: juntar ao Armazém as peças de um set desmontado (inventário do Rebrickable, sem as peças em falta do set) */
 let lotList=null,lotUndo=null,lotSeq=0;
 // número da peça no Armazém (lista do BrickLink): o mesmo, um número alternativo conhecido, ou o que o Rebrickable diz ser o do BrickLink
 const skKeyFor=rb=>{const k=String(rb).toLowerCase();let x=CAT&&CAT.byId.get(k);if(x)return String(x[0]);
@@ -2545,8 +2546,11 @@ function stockHit(p){if(!CAT)return '';const h=stock.p[p.part];if(!h)return '';c
  return `<button type="button" class="ghit" data-part="${esc(p.part)}">📦 Tens no Armazém${g?' · Gaveta '+g:''}${cor}</button>`}
 
 /* ---------- diálogos ---------- */
-function show(s){$(s).classList.add('on');document.body.style.overflow='hidden'}
-function hide(s){$(s).classList.remove('on');if(!$$('.ov.on').length)document.body.style.overflow=''}
+// O telemóvel trata a página como um login quando há um campo de palavra-passe, e passa a sugerir palavras-passe
+// em todas as caixas de texto. Por isso o campo da palavra-passe do Rebrickable só existe como tal com a janela aberta.
+function pwField(on){const i=$('#iRbPass'),u=$('#iRbUser');if(!i)return;i.type=on?'password':'text';i.autocomplete=on?'current-password':'off';if(u)u.autocomplete=on?'username':'off'}
+function show(s){if(s==='#ovImp')pwField(true);$(s).classList.add('on');document.body.style.overflow='hidden'}
+function hide(s){if(s==='#ovImp')pwField(false);$(s).classList.remove('on');if(!$$('.ov.on').length)document.body.style.overflow=''}
 $$('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-close]'))hide('#'+o.id)}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const o=$$('.ov.on').pop();if(o)hide('#'+o.id)}});
 function ask(t,p,yes,alt,word,no){return new Promise(res=>{$('#askT').textContent=t;$('#askP').textContent=p;$('#askYes').textContent=yes||'Confirmar';$('#askNo').textContent=no||'Cancelar';
