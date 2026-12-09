@@ -572,3 +572,6 @@ As escolhas ficam guardadas para a vez seguinte.
 ## V8.4.5
 - Armazém, "📦 Set desmontado": ao juntar as peças, o set deixa de existir — sai da lista (os totais do topo acertam-se) e as minifiguras que tinha passam a soltas, com preço, estrelas e localização (as que faltavam ao set não aparecem). Vale para todos os sets não vendidos (coleção e para venda). "↩ Desfazer" põe tudo como estava: o set volta ao mesmo sítio, com as minifiguras dentro, e as peças saem do Armazém.
 - A parte que tira um set da lista passou a ser a mesma no "Eliminar" e no "Set desmontado" (função `removeSet`).
+
+## V8.4.6
+- Armazém: o botão "📦 Set desmontado" passa a chamar-se "📦 Desmontar set" e deixa de ter o destaque amarelo.
