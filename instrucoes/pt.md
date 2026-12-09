@@ -33,7 +33,7 @@ Cada set tem uma ficha com os dados do set e os dados do teu exemplar. Para junt
 
 Na ficha tens ainda **Ver instruções (LEGO)**, que abre o manual oficial, e **Actualizar peças**, que abre o Gestor de peças. As minifiguras e as peças em falta aparecem fechadas; abre-as com **Ver faltas minifiguras** e **Ver faltas peças**.
 
-Para **apagar um set**, abre a ficha, toca em **Editar** e depois em **Eliminar** (em baixo, à esquerda). Se o set tem minifiguras com ficha própria, escolhes se ficam como soltas ou se se apaga tudo. Os totais do topo acertam-se logo. Se te enganares, toca em **↩ Anular o apagar** no aviso que aparece em baixo durante 10 segundos.
+Para **apagar um set**, abre a ficha, toca em **Editar** e depois em **Eliminar** (em baixo, à esquerda). Se o set tem minifiguras com ficha própria, escolhes se ficam como soltas ou se se apaga tudo. Os totais do topo acertam-se logo. Se te enganares, toca em **↩ Anular o "Eliminar"** no aviso que aparece em baixo durante 10 segundos.
 
 Se tiveres vários exemplares do mesmo set, cada um tem a sua ficha, com o seu número interno, preço e estado. Para procurar, usa a caixa de procura (número, nome, tema ou localização), o filtro de temas e a ordenação.
 

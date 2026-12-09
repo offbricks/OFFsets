@@ -805,9 +805,9 @@ function render(){
 }
 
 /* ---------- balão simples ---------- */
-// aviso com botão "Anular o apagar" (fica 10 segundos)
+// aviso com botão «Anular o "Eliminar"» (fica 10 segundos)
 function undoToast(fn){$$('#toasts .undo').forEach(e=>e.remove());
- const el=document.createElement('div');el.className='toast ok undo';el.innerHTML='<span>Set apagado.</span><button type="button" class="btn">↩ <span>Anular o apagar</span></button>';
+ const el=document.createElement('div');el.className='toast ok undo';el.innerHTML='<span>Set apagado.</span><button type="button" class="btn">↩ <span>Anular o "Eliminar"</span></button>';
  $('#toasts').appendChild(el);let t=setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),350)},10000);
  el.querySelector('button').onclick=()=>{clearTimeout(t);el.remove();fn()}}
 function flash(t,kind){const el=document.createElement('div');el.className='toast'+(kind?' '+kind:'');el.textContent=t;$('#toasts').appendChild(el);
@@ -1652,7 +1652,7 @@ $('#btnDel').onclick=async()=>{
  keys.forEach(k=>delete figData[k]); // nada fica esquecido na memória (os registos de vendas antigas ficam)
  const pos=sets.indexOf(s);
  saveFigs();sets=sets.filter(x=>x.id!==sid);save();hide('#ovSet');render();
- undoToast(()=>{ // "Anular o apagar": o set volta ao mesmo sítio, com as fichas das minifiguras
+ undoToast(()=>{ // «Anular o "Eliminar"»: o set volta ao mesmo sítio, com as fichas das minifiguras
   if(sets.some(x=>x.id===sid))return;
   newFigs.forEach(k=>delete figData[k]);Object.assign(figData,oldFigs);
   sets.splice(Math.min(pos,sets.length),0,s);saveFigs();save();render();flash('O set voltou.','ok')});

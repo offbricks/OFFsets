@@ -978,7 +978,7 @@ window.OFF_DIC={"(LEGO Alemanha). Mantive o valor que já estava escrito.":["(LE
 "Nenhuma cor.":["No colours.","Ingen farver."],
 "Reconhecidas na foto":["Recognised in the photo","Genkendt på billedet"],
 "Todas as cores":["All colours","Alle farver"],
-"Anular o apagar":["Undo delete","Fortryd sletning"],
+"Anular o \"Eliminar\"":["Undo \"Delete\"","Fortryd \"Slet\""],
 "O set voltou.":["The set is back.","Sættet er tilbage."],
 "Tem {n} minifigura com ficha própria (preço, estrelas, localização…).":["It has {n} minifigure with its own record (price, stars, location…).","Det har {n} minifigur med eget kort (pris, stjerner, placering…)."],
 "Tem {n} minifiguras com ficha própria (preço, estrelas, localização…).":["It has {n} minifigures with their own record (price, stars, location…).","Det har {n} minifigurer med eget kort (pris, stjerner, placering…)."],

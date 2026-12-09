@@ -559,8 +559,9 @@ As escolhas ficam guardadas para a vez seguinte.
 - OFFparts, "Guardar no Armazém": a cor passa a ser uma lista normal (cores reconhecidas na foto primeiro, depois todas).
 
 ## V8.4.2
-- Ao eliminar um set aparece, durante 10 segundos, o aviso "Set apagado." com o botão "↩ Anular o apagar": o set volta ao mesmo sítio, com as fichas das minifiguras (e as minifiguras que tinham passado a soltas desaparecem outra vez). Os totais do topo acertam-se.
+- Ao eliminar um set aparece, durante 10 segundos, o aviso "Set apagado." com o botão «↩ Anular o "Eliminar"»: o set volta ao mesmo sítio, com as fichas das minifiguras (e as minifiguras que tinham passado a soltas desaparecem outra vez). Os totais do topo acertam-se.
 - As perguntas ao eliminar um set passam a aparecer todas traduzidas em inglês e dinamarquês.
 
 ## V8.4.3
 - OFFspares, "De que set são?": as peças pretas eram postas de parte na procura, porque o preto tem o código de cor 0 no Rebrickable. Agora contam como as outras. (Na coleção, nos totais, nas peças em falta e no Armazém o preto já contava bem.)
+- O botão depois de eliminar um set passa a dizer «↩ Anular o "Eliminar"».

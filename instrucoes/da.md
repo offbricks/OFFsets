@@ -33,7 +33,7 @@ Hvert sæt har et kort med sættets oplysninger og oplysningerne om dit eksempla
 
 På kortet finder du også **Se byggevejledning (LEGO)**, som åbner den officielle vejledning, og **Opdatér klodser**, som åbner Klodsstyring. Minifigurer og manglende klodser vises lukket; åbn dem med **Vis manglende minifigurer** og **Vis manglende klodser**.
 
-For at **slette et sæt** åbner du kortet, trykker på **Rediger** og derefter på **Slet** (nederst til venstre). Har sættet minifigurer med eget kort, vælger du, om de bliver som løse, eller om alt slettes. Tallene øverst opdateres med det samme. Var det en fejl, trykker du på **↩ Fortryd sletning** i beskeden, der vises nederst i 10 sekunder.
+For at **slette et sæt** åbner du kortet, trykker på **Rediger** og derefter på **Slet** (nederst til venstre). Har sættet minifigurer med eget kort, vælger du, om de bliver som løse, eller om alt slettes. Tallene øverst opdateres med det samme. Var det en fejl, trykker du på **↩ Fortryd "Slet"** i beskeden, der vises nederst i 10 sekunder.
 
 Har du flere eksemplarer af samme sæt, har hvert sit eget kort med eget interne nummer, pris og tilstand. Brug søgefeltet (nummer, navn, tema eller placering), temafilteret og sorteringen til at finde rundt.
 
