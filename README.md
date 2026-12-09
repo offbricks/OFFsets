@@ -477,6 +477,7 @@ As escolhas ficam guardadas para a vez seguinte.
 
 - Novo **OFFparts** (botão no topo, ao lado do OFFspares; página `parts.html`): identifica peças pela foto com o Brickognize, como no OFFspares, mas só a peça. Mostra a referência BrickLink, o nome, a cor (até 3 hipóteses, com a certeza) e a gaveta do Armazém, com as mesmas regras do Armazém (`offsets.stock` + `pecas.json`, decoradas, sem gaveta para pernas/torsos).
 - Se já tens a peça: "Está nesta gaveta" e as cores registadas. Se não: em que gaveta se guardaria.
+- "Faz falta em": procura a peça na mesma lista do separador Peças em falta (sets, minifiguras dos sets, minifiguras soltas e minifiguras em falta inteiras) e mostra o set com o número interno e quantas faltam. Primeiro os da cor escolhida; os das outras cores ficam numa parte que se abre. Números diferentes no Rebrickable e no BrickLink usam o `offsets.blmap`.
 - "＋ Guardar no Armazém" regista a peça no stock na cor escolhida (soma 1 se a cor já lá está).
 - Também dá para escrever o número da peça, e há a opção "Várias peças na mesma foto" (separa as peças como o OFFspares).
 - No telemóvel, os 5 botões do topo ficam em duas filas (3 + 2).

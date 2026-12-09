@@ -920,4 +920,10 @@ window.OFF_DIC={"(LEGO Alemanha). Mantive o valor que já estava escrito.":["(LE
 "Não foi possível guardar: a memória do navegador está cheia.":["Couldn't save: the browser's storage is full.","Kunne ikke gemme: browserens hukommelse er fuld."],
 "Abrir o OFFparts":["Open OFFparts","Åbn OFFparts"],
 "OFFparts: identificar uma peça pela foto":["OFFparts: identify a part from a photo","OFFparts: genkend en klods ud fra et billede"],
-"Versão de teste. O reconhecimento das peças é simulado.":["Test version. Part recognition is simulated.","Testversion. Genkendelsen af klodser er simuleret."]};
+"Versão de teste. O reconhecimento das peças é simulado.":["Test version. Part recognition is simulated.","Testversion. Genkendelsen af klodser er simuleret."],
+"Esta peça não faz falta em nenhum set nem minifigura.":["This part isn't missing from any set or minifigure.","Denne klods mangler ikke i noget sæt eller nogen minifigur."],
+"Nesta cor":["In this colour","I denne farve"],
+"Nesta cor não faz falta em nenhum set.":["In this colour it isn't missing from any set.","I denne farve mangler den ikke i noget sæt."],
+"Noutras cores":["In other colours","I andre farver"],
+"Em que cor:":["In which colour:","I hvilken farve:"],
+"contorno verde: para venda":["green outline: for sale","grøn kant: til salg"]};

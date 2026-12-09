@@ -98,7 +98,7 @@ The **Missing parts** tab gathers in one list all the parts missing from your se
 
 **OFFspares** is the set detective: take a photo of leftover parts and find out which set they came from. It also recognises a built set from a photo and shows a set's extra parts.
 
-**OFFparts** identifies a part from a photo, like Brickognize. Take a photo of a part (or several, with **Several parts in the same photo**) or type the number. The app shows the BrickLink reference, the name, the colour and the Storage drawer: if you already have the part, it says it is in that drawer and the colours you recorded; if not, it says which drawer it would go in. With **＋ Save to Storage** you record the part straight away, in the chosen colour.
+**OFFparts** identifies a part from a photo, like Brickognize. Take a photo of a part (or several, with **Several parts in the same photo**) or type the number. The app shows the BrickLink reference, the name, the colour and the Storage drawer: if you already have the part, it says it is in that drawer and the colours you recorded; if not, it says which drawer it would go in. If the part is missing from your sets or minifigures, it shows **Missing in** straight away, with the set number and internal number: first those in the chosen colour and, collapsed, those in other colours. With **＋ Save to Storage** you record the part straight away, in the chosen colour.
 
 **OFFcolours** has all the LEGO colours, with the BrickLink name, the LEGO name, the everyday English name and the code. Tap a colour to copy the code, or use **Identify colour** to find a part's colour with the camera.
 
