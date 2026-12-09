@@ -33,6 +33,8 @@ Each set has a record with the set's details and the details of your copy. To ad
 
 The record also has **View instructions (LEGO)**, which opens the official manual, and **Update parts**, which opens the Parts manager. The minifigures and missing parts are shown collapsed; open them with **Show missing minifigures** and **Show missing parts**.
 
+To **delete a set**, open its record, tap **Edit** and then **Delete** (bottom left). If the set has minifigures with their own record, you choose whether they stay as loose ones or everything is deleted. The totals at the top update straight away. If it was a mistake, tap **↩ Undo delete** in the notice that appears at the bottom for 10 seconds.
+
 If you have several copies of the same set, each one has its own record, with its own internal number, price and condition. To find things, use the search box (number, name, theme or location), the theme filter and the sort order.
 
 ## Parts manager

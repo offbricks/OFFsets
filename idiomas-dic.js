@@ -977,4 +977,12 @@ window.OFF_DIC={"(LEGO Alemanha). Mantive o valor que já estava escrito.":["(LE
 "Usar":["Use","Brug"],
 "Nenhuma cor.":["No colours.","Ingen farver."],
 "Reconhecidas na foto":["Recognised in the photo","Genkendt på billedet"],
-"Todas as cores":["All colours","Alle farver"]};
+"Todas as cores":["All colours","Alle farver"],
+"Anular o apagar":["Undo delete","Fortryd sletning"],
+"O set voltou.":["The set is back.","Sættet er tilbage."],
+"Tem {n} minifigura com ficha própria (preço, estrelas, localização…).":["It has {n} minifigure with its own record (price, stars, location…).","Det har {n} minifigur med eget kort (pris, stjerner, placering…)."],
+"Tem {n} minifiguras com ficha própria (preço, estrelas, localização…).":["It has {n} minifigures with their own record (price, stars, location…).","Det har {n} minifigurer med eget kort (pris, stjerner, placering…)."],
+"Queres ficar com as minifiguras como soltas, ou apagar tudo?":["Do you want to keep the minifigures as loose ones, or delete everything?","Vil du beholde minifigurerne som løse, eller slette det hele?"],
+"e as fichas de {n} minifigura":["and the record of {n} minifigure","og kortet for {n} minifigur"],
+"e as fichas de {n} minifiguras":["and the records of {n} minifigures","og kortene for {n} minifigurer"],
+"(preços, estrelas, localização…) vão ser apagadas. Só dá para anular logo a seguir. Para confirmar, escreve APAGAR.":["(prices, stars, location…) will be deleted. You can only undo it right afterwards. To confirm, type APAGAR.","(priser, stjerner, placering…) bliver slettet. Det kan kun fortrydes lige bagefter. Skriv APAGAR for at bekræfte."]};
