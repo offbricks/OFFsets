@@ -75,7 +75,8 @@ O **Armazém** é o teu stock de peças soltas, arrumado em gavetas numeradas.
 
 - Cada categoria de peças (classificação do BrickLink) vai para uma gaveta. Usa **Distribuir categorias pelas gavetas** para escolher. Uma gaveta pode ter várias categorias.
 - Dá um nome à gaveta (por exemplo "Placas"). Com nome, o cartão mostra só o nome; as categorias vêem-se ao abrir a gaveta.
-- Para registar uma peça, procura-a pelo número ou pelo nome, toca nela e junta as cores e as quantidades.
+- Para registar uma peça, procura-a pelo número ou pelo nome e toca nela. Na ficha da peça, cada linha é uma cor e um estado (Novo, Usado ou Mau estado), com a quantidade (botões **−** e **+**), o preço de compra e de venda **por peça** e uma nota. Tudo é opcional. Por baixo aparece o total de peças e o valor de compra e de venda.
+- **📦 Set desmontado** junta ao Armazém, de uma vez, as peças de um set teu, já com cor e quantidade e sem as que lhe faltam. Escolhes o estado das peças e se entram as peças extra. Se te enganares, toca em **↩ Desfazer**.
 - Pernas, torsos e Body Wear de minifiguras não têm gaveta.
 
 | Gaveta | Conteúdo |
@@ -98,7 +99,7 @@ O **Armazém** é o teu stock de peças soltas, arrumado em gavetas numeradas.
 
 **OFFspares** é o detetive de sets: tira uma foto às peças que sobraram e descobre de que set vieram. Também mostra as peças extra de um set.
 
-**OFFparts** identifica uma peça pela foto, como o Brickognize. Fotografa uma peça (ou várias, com **Várias peças na mesma foto**) ou escreve o número. A app diz a referência BrickLink, o nome, a cor e a gaveta do Armazém: se já tens a peça, diz que está nessa gaveta e as cores que registaste; se não tens, diz em que gaveta se guardaria. Se a peça faz falta em sets ou minifiguras teus, mostra logo **Faz falta em**, com o número do set e o número interno: primeiro os da cor escolhida e, fechados, os das outras cores. Com **＋ Guardar no Armazém** registas logo a peça, na cor escolhida. No separador **Set montado**, fotografa um set montado (pode ter algumas peças em falta) e a app sugere até 5 sets parecidos, com a certeza e se já o tens.
+**OFFparts** identifica uma peça pela foto, como o Brickognize. Fotografa uma peça (ou várias, com **Várias peças na mesma foto**) ou escreve o número. A app diz a referência BrickLink, o nome, a cor e a gaveta do Armazém: se já tens a peça, diz que está nessa gaveta e as cores que registaste; se não tens, diz em que gaveta se guardaria. Se a peça faz falta em sets ou minifiguras teus, mostra logo **Faz falta em**, com o número do set e o número interno: primeiro os da cor escolhida e, fechados, os das outras cores. Com **＋ Guardar no Armazém** abre-se uma pequena janela, já com a cor reconhecida e quantidade 1, onde podes acertar a quantidade, o estado, os preços por peça e uma nota. No separador **Set montado**, fotografa um set montado (pode ter algumas peças em falta) e a app sugere até 5 sets parecidos, com a certeza e se já o tens.
 
 **OFFcolours** tem todas as cores LEGO, com o nome BrickLink, o nome LEGO, o nome em português e o código. Toca numa cor para copiar o código, ou usa **Identificar cor** para saber a cor de uma peça pela câmara.
 

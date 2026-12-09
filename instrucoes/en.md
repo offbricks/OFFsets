@@ -75,7 +75,8 @@ The **Missing parts** tab gathers in one list all the parts missing from your se
 
 - Each part category (BrickLink classification) goes into a drawer. Use **Distribute categories into drawers** to choose. A drawer can hold several categories.
 - Give the drawer a name (for example "Plates"). With a name, the card shows only the name; the categories appear when you open the drawer.
-- To register a part, search for it by number or name, tap it and add the colours and quantities.
+- To register a part, search for it by number or name and tap it. In the part's record, each line is a colour and a condition (New, Used or Poor condition), with the quantity (**−** and **+** buttons), the purchase and sale price **per part** and a note. Everything is optional. Below you see the total number of parts and the purchase and sale value.
+- **📦 Dismantled set** adds all the parts of one of your sets to Storage at once, with colour and quantity and without the ones it's missing. You choose the condition of the parts and whether the extra parts are included. If you make a mistake, tap **↩ Undo**.
 - Minifigure legs, torsos and Body Wear have no drawer.
 
 | Drawer | Contents |
@@ -98,7 +99,7 @@ The **Missing parts** tab gathers in one list all the parts missing from your se
 
 **OFFspares** is the set detective: take a photo of leftover parts and find out which set they came from. It also shows a set's extra parts.
 
-**OFFparts** identifies a part from a photo, like Brickognize. Take a photo of a part (or several, with **Several parts in the same photo**) or type the number. The app shows the BrickLink reference, the name, the colour and the Storage drawer: if you already have the part, it says it is in that drawer and the colours you recorded; if not, it says which drawer it would go in. If the part is missing from your sets or minifigures, it shows **Missing in** straight away, with the set number and internal number: first those in the chosen colour and, collapsed, those in other colours. With **＋ Save to Storage** you record the part straight away, in the chosen colour. In the **Built set** tab, take a photo of a built set (it can have a few parts missing) and the app suggests up to 5 similar sets, with how certain it is and whether you already have it.
+**OFFparts** identifies a part from a photo, like Brickognize. Take a photo of a part (or several, with **Several parts in the same photo**) or type the number. The app shows the BrickLink reference, the name, the colour and the Storage drawer: if you already have the part, it says it is in that drawer and the colours you recorded; if not, it says which drawer it would go in. If the part is missing from your sets or minifigures, it shows **Missing in** straight away, with the set number and internal number: first those in the chosen colour and, collapsed, those in other colours. **＋ Save to Storage** opens a small window, already with the recognised colour and quantity 1, where you can set the quantity, condition, prices per part and a note. In the **Built set** tab, take a photo of a built set (it can have a few parts missing) and the app suggests up to 5 similar sets, with how certain it is and whether you already have it.
 
 **OFFcolours** has all the LEGO colours, with the BrickLink name, the LEGO name, the everyday English name and the code. Tap a colour to copy the code, or use **Identify colour** to find a part's colour with the camera.
 

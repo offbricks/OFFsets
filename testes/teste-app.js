@@ -62,6 +62,16 @@ const INV_FIG=[row('3626c','Minifig Head',14,'Yellow',1),row('973c01','Torso',4,
  // stock: pesquisa
  passo='stock';await p.click('.tab[data-t="stock"]');await p.waitForTimeout(800);
  const q=await p.$('#qs');if(q){await q.fill('brick 1 x 2');await p.waitForTimeout(500)}
+ // V8.4.0: ficha de uma peça com estado e preços (+ e −) e "Set desmontado"
+ passo='stock: ficha da peça';await p.fill('#qs','3710');await p.waitForTimeout(500);
+ const pc=await p.$('#grid [data-part="3710"] .gt');if(pc){await pc.click();await p.waitForTimeout(300);
+  const plus=await p.$('#spCols [data-q="1"]');if(plus){await plus.click();await p.waitForTimeout(150)}
+  console.log('Ficha da peça 3710:',await txt('#spCols .sktl .meta').catch(()=>''),'| total:',await txt('#spTot').catch(()=>''));await fechar()}
+ else erros.push('['+passo+'] a peça 3710 não aparece na procura');
+ await p.fill('#qs','');passo='stock: set desmontado';
+ if(await p.$('#skLotBtn')){await p.click('#skLotBtn');await p.waitForTimeout(300);
+  const v=await p.$$eval('#lotSet option',a=>a.map(o=>o.value).filter(Boolean)[0]);if(v){await p.selectOption('#lotSet',v);await p.waitForTimeout(1500)}
+  console.log('Set desmontado:',await txt('#lotMsg'));await fechar()}else erros.push('['+passo+'] falta o botão');
  // definições
  passo='definições';const cfg=await p.$('#btnCfg,#btnSettings,[aria-label*="Defini"]');if(cfg){await cfg.click().catch(()=>{});await p.waitForTimeout(300);await fechar()}
  // voltar a abrir a app (os dados gravados continuam a abrir?)

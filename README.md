@@ -473,6 +473,13 @@ As escolhas ficam guardadas para a vez seguinte.
 ## V8.0.9
 - Correção: as pernas das minifiguras (ex.: 970c00, com ou sem impressão) iam para a gaveta 98 porque eram confundidas com a peça 970 (só as ancas, que é uma Body Part). Agora as famílias de números das pernas e dos troncos (970, 973, 3815… — lista "x" no pecas.json, tirada do catálogo do BrickLink) nunca usam outra peça da família para ganhar gaveta. As peças dessas famílias que estão mesmo na lista (ex.: 970 ancas) continuam na sua gaveta.
 
+## V8.4.0
+
+- Armazém, ficha da peça: cada linha é uma cor e um estado, com quantidade (botões − e +), estado (Novo, Usado, Mau estado), preço de compra e de venda por peça e nota. Tudo opcional. Mostra o total de cada linha e da peça (peças, valor de compra e de venda; 999 = "muitas", fora das contas). Formato: `stock.p[id].c = [{cor, q, e:'novo'|'usado'|'mau', pc, pv, nota}]` (os campos novos só aparecem quando preenchidos; os dados antigos continuam a funcionar).
+- OFFparts: "＋ Guardar no Armazém" abre uma janela com a cor reconhecida, quantidade 1, estado (lembra o último), preços e nota. Se já existe a mesma cor e estado, a quantidade soma-se.
+- Armazém: novo botão "📦 Set desmontado". Escolhe-se um set (não vendido), o estado das peças e se entram as peças extra; as peças do inventário do Rebrickable entram no Armazém sem as que faltam ao set (as minifiguras não entram). Os números do Rebrickable passam para os do BrickLink (lista do Armazém e números alternativos). Tem "Desfazer".
+- Gerador de dados de exemplo e teste geral com linhas de stock com estado, preços e nota, e com o "Set desmontado".
+
 ## V8.3.3
 
 - OFFspares: o separador "Que set é?" passa a chamar-se "De que set são?".

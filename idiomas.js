@@ -1,4 +1,4 @@
-/* OFFsets – idiomas (V8.3.3)
+/* OFFsets – idiomas (V8.4.0)
    A app está escrita em português. Em inglês ou dinamarquês, este ficheiro troca os textos que aparecem no ecrã
    pelos do dicionário (idiomas-dic.js), à medida que vão aparecendo. Os números ficam como estão ({n} no dicionário).
    Textos que não estão no dicionário (nomes de sets, peças, cores…) ficam iguais. */
@@ -14,7 +14,7 @@
  document.documentElement.lang=lang==='pt'?'pt-PT':lang;
  if(lang==='pt')return;
  // dicionário: carregado já, antes do resto da página
- document.write('<script src="idiomas-dic.js?v=8.3.3"><\/script>');
+ document.write('<script src="idiomas-dic.js?v=8.4.0"><\/script>');
  const IX=lang==='en'?0:1,NUM=/\d+(?:[.,]\d+)*/g,SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,NOSCRIPT:1,svg:1};
  const done=new WeakMap(); // texto já traduzido em cada nó (para não voltar a mexer)
  function tr(s){if(!s||!window.OFF_DIC)return s;const m=/^(\s*)([\s\S]*?)(\s*)$/.exec(s),core=m[2];if(!core||!/[A-Za-zÀ-ÿ]/.test(core))return s;

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>OFFparts · OFFsets</title><script src="idiomas.js?v=8.3.3"></script>
+<title>OFFparts · OFFsets</title><script src="idiomas.js?v=8.4.0"></script>
 <meta name="theme-color" content="#d01012">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -132,6 +132,7 @@ footer .pw{margin-left:auto!important;margin-right:0!important}
 .mleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;margin-top:8px;opacity:.85}.mleg i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}.mleg .lv{background:rgba(35,140,70,.5)}.mleg .lc{background:rgba(208,16,18,.42)}
 .leg{margin-top:8px!important;opacity:.8}.leg .fset{padding:0;width:22px;height:12px;vertical-align:-1px}.ocol{margin-top:6px}.oth{margin-top:8px}.oth summary{cursor:pointer;font:600 14px Fredoka,sans-serif;min-height:32px;display:flex;align-items:center}.ocol .sub{color:inherit;opacity:.85}
 @media(prefers-color-scheme:dark){.mset.col,.fset.c{background:rgba(230,60,60,.36);border-color:rgba(230,80,80,.7)}.mset.ven,.fset.v{background:rgba(60,180,100,.4);border-color:rgba(80,190,110,.75)}.mleg .lv{background:rgba(60,180,100,.7)}.mleg .lc{background:rgba(230,60,60,.65)}}
+.hvrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hvq{display:flex;gap:6px}.hvq input{flex:1;text-align:center;min-width:0}.hvq button{flex:none;min-width:44px;padding:0;font-size:20px}
 </style>
 </head>
 <body>
@@ -190,9 +191,20 @@ footer .pw{margin-left:auto!important;margin-right:0!important}
 </main>
 
 <footer>
-  <span class="ver" id="ver">Versão V8.3.3</span>
+  <span class="ver" id="ver">Versão V8.4.0</span>
   <span class="pw">Powered by: <picture><source srcset="logo-offbricks-claro.png" media="(prefers-color-scheme: dark)"><img src="logo-offbricks.png" alt="OFFbricks"></picture></span>
 </footer>
+
+<dialog id="dlgHave">
+  <h2 style="font-size:22px">Guardar no Armazém · <span id="hvTitle" translate="no"></span></h2>
+  <p class="note" style="margin-top:4px">Tudo opcional. Se já tens esta peça na mesma cor e estado, a quantidade soma-se.</p>
+  <label for="hvCor">Cor</label><input id="hvCor" list="dlCores" autocomplete="off" placeholder="ex.: Red"><datalist id="dlCores"></datalist>
+  <div class="hvrow"><div><label for="hvE">Estado</label><select id="hvE"><option value="">—</option><option value="novo">Novo</option><option value="usado">Usado</option><option value="mau">Mau estado</option></select></div>
+  <div><label for="hvQ">Quantidade</label><div class="hvq"><button class="ghost" id="hvMinus" type="button" aria-label="Menos uma">−</button><input id="hvQ" type="number" inputmode="numeric" min="0"><button class="ghost" id="hvPlus" type="button" aria-label="Mais uma">+</button></div></div></div>
+  <div class="hvrow"><div><label for="hvPc">Compra (€ por peça)</label><input id="hvPc" inputmode="decimal" placeholder="—"></div><div><label for="hvPv">Venda (€ por peça)</label><input id="hvPv" inputmode="decimal" placeholder="—"></div></div>
+  <label for="hvNota">Nota</label><input id="hvNota" placeholder="opcional">
+  <div class="dact"><button class="ghost" id="hvCancel" type="button">Cancelar</button><button class="go" style="width:auto;min-height:44px;font-size:16px" id="hvOk" type="button">Guardar</button></div>
+</dialog>
 
 <dialog id="dlgNum">
   <h2 style="font-size:22px">Procurar peça pelo número</h2>
@@ -203,7 +215,7 @@ footer .pw{margin-left:auto!important;margin-right:0!important}
 
 <script>
 {
-const VER='V8.3.3';
+const VER='V8.4.0';
 const TEST=!!window.OFF_TEST; // versão de teste: reconhecimento simulado
 const BG='https://api.brickognize.com/predict/parts/';
 const $=id=>document.getElementById(id);
@@ -243,13 +255,34 @@ const drawerOf=id=>{const ci=catOfPart(id);if(ci==null)return null;const g=stock
 // guardar no Armazém: mesma forma que o OFFsets ({t:data, c:[{cor,q}]})
 const today=()=>new Date().toISOString().slice(0,10);
 function haveTxt(h){const c=h.c||[];if(!c.length)return T('Tens esta peça (sem cores registadas).');
-  return T('Tens:')+' '+c.map(x=>[x.cor,x.q!==''&&x.q!=null?(+x.q>=999?T('muitas'):x.q):''].filter(Boolean).join(' ')||T('sem cor')).join(' · ')}
-function saveHave(id,cor){
+  const E={novo:T('novo'),usado:T('usado'),mau:T('mau estado')};
+  return T('Tens:')+' '+c.map(x=>[x.cor,x.q!==''&&x.q!=null?(+x.q>=999?T('muitas'):x.q):'',E[x.e]?'('+E[x.e]+')':''].filter(Boolean).join(' ')||T('sem cor')).join(' · ')}
+// junta à linha com a mesma cor e o mesmo estado (soma a quantidade); senão cria uma linha nova. Tudo opcional.
+function saveHave(id,o){
   const fresh=ls.get('offsets.stock',null);if(fresh&&typeof fresh==='object'){stock=fresh;stock.g=stock.g||{};stock.n=stock.n||{};stock.p=stock.p||{}}
   const h=stock.p[id]||(stock.p[id]={t:today(),c:[]});h.c=h.c||[];
-  if(cor){const c=h.c.find(x=>String(x.cor).toLowerCase()===cor.toLowerCase());if(c){if(c.q!==''&&c.q!=null&&+c.q<999)c.q=+c.q+1}else h.c.push({cor,q:1})}
+  const cor=(o.cor||'').trim(),e=o.e||'',q=o.q===''||o.q==null?'':Math.max(0,Math.min(999,+o.q||0));
+  if(cor||q!==''||e||o.pc!==''||o.pv!==''||o.nota){
+    const c=h.c.find(x=>String(x.cor||'').toLowerCase()===cor.toLowerCase()&&(x.e||'')===e);
+    if(c){if(q!==''){const a=c.q===''||c.q==null?0:+c.q;c.q=a>=999?999:Math.min(999,a+q)}
+      if(o.pc!=='')c.pc=o.pc;if(o.pv!=='')c.pv=o.pv;if(o.nota)c.nota=c.nota&&c.nota!==o.nota?c.nota+' · '+o.nota:o.nota}
+    else{const n={cor,q};if(e)n.e=e;if(o.pc!=='')n.pc=o.pc;if(o.pv!=='')n.pv=o.pv;if(o.nota)n.nota=o.nota;h.c.push(n)}}
   return ls.set('offsets.stock',stock);
 }
+const num=v=>{v=String(v??'').trim().replace(',','.');if(v==='')return '';const n=parseFloat(v);return isNaN(n)||n<0?'':Math.round(n*1000)/1000};
+let haveP=null;
+function openHave(p){haveP=p;const c=p.cands[p.pick];
+  $('hvTitle').textContent=c.id;$('hvCor').value=p.col||'';$('hvQ').value=1;$('hvE').value=ls.get('parts.estado','usado');$('hvPc').value='';$('hvPv').value='';$('hvNota').value='';
+  $('dlCores').innerHTML=[...new Set([...p.cols.map(x=>x.name),...[...COLS.values()].map(x=>x.name)])].map(n=>`<option value="${esc(n)}">`).join('');
+  $('dlgHave').showModal()}
+$('hvMinus').addEventListener('click',()=>{$('hvQ').value=Math.max(0,(+$('hvQ').value||0)-1)});
+$('hvPlus').addEventListener('click',()=>{$('hvQ').value=Math.min(999,(+$('hvQ').value||0)+1)});
+$('hvCancel').addEventListener('click',()=>$('dlgHave').close());
+$('hvOk').addEventListener('click',()=>{const p=haveP;if(!p)return;const id=p.cands[p.pick].id;ls.set('parts.estado',$('hvE').value);
+  const ok=saveHave(id,{cor:$('hvCor').value,q:$('hvQ').value,e:$('hvE').value,pc:num($('hvPc').value),pv:num($('hvPv').value),nota:$('hvNota').value.trim()});
+  $('dlgHave').close();
+  if(ok){const g=drawerOf(id);status('✓ '+esc(id)+' '+esc(T('guardada no Armazém'))+(g?' ('+esc(T('gaveta'))+' '+g+')':'')+'.');draw()}
+  else status(esc(T('Não foi possível guardar: a memória do navegador está cheia.')),true)});
 
 /* ---------- cores conhecidas (do OFFcolours ou do OFFspares, se já foram abertos) ---------- */
 const COLS=(()=>{const m=new Map();
@@ -410,13 +443,11 @@ $('pieces').addEventListener('click',e=>{
   if(a==='del'){pieces=pieces.filter(x=>x!==p);if(p.url)URL.revokeObjectURL(p.url);draw();return}
   if(a==='cand'){p.pick=+b.dataset.i;draw();return}
   if(a==='col'){p.col=b.dataset.c;draw();return}
-  if(a==='have'){const id=p.cands[p.pick].id;
-    if(saveHave(id,p.col)){const g=drawerOf(id);status('✓ '+esc(id)+' '+esc(T('guardada no Armazém'))+(g?' ('+esc(T('gaveta'))+' '+g+')':'')+'.');draw()}
-    else status(esc(T('Não foi possível guardar: a memória do navegador está cheia.')),true)}
+  if(a==='have'){openHave(p)}
 });
 $('clear').addEventListener('click',()=>{pieces.forEach(p=>p.url&&URL.revokeObjectURL(p.url));pieces=[];tagN=0;$('shot').hidden=true;status('');draw()});
 
-/* ---------- Set montado: identificar o set por uma foto (veio do OFFspares na V8.3.3) ---------- */
+/* ---------- Set montado: identificar o set por uma foto (veio do OFFspares na V8.4.0) ---------- */
 const mySets=(()=>{try{return (ls.get('offsets.sets',[])||[]).filter(s=>s&&s.dest!=='vend')}catch(e){return []}})();
 const normN=v=>{v=String(v||'').trim();return v&&!/-\d+$/.test(v)?v+'-1':v};
 const mineBadge=num=>{const n=mySets.filter(s=>normN(s.num)===normN(num)).length;return n?`<span class="mine">${n>1?'Tens '+n+' exemplares!':'Tens este set!'}</span>`:''};
