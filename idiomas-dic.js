@@ -929,4 +929,5 @@ window.OFF_DIC={"(LEGO Alemanha). Mantive o valor que já estava escrito.":["(LE
 "contorno verde: para venda":["green outline: for sale","grøn kant: til salg"],
 "verde = para venda":["green = for sale","grøn = til salg"],
 "vermelho = coleção":["red = collection","rød = samling"],
-"Fotografa uma peça e descobre a referência, a cor e a gaveta onde se guarda. Também identifica sets montados.":["Take a photo of a part and find out its reference, colour and the drawer it belongs in. It also identifies built sets.","Tag et billede af en klods og find dens reference, farve og den skuffe, den hører til i. Den genkender også samlede sæt."]};
+"Fotografa uma peça e descobre a referência, a cor e a gaveta onde se guarda. Também identifica sets montados.":["Take a photo of a part and find out its reference, colour and the drawer it belongs in. It also identifies built sets.","Tag et billede af en klods og find dens reference, farve og den skuffe, den hører til i. Den genkender også samlede sæt."],
+"De que set são?":["Which set are they from?","Hvilket sæt er de fra?"]};
