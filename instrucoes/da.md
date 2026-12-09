@@ -98,6 +98,8 @@ Fanen **Manglende klodser** samler alle de klodser, der mangler i dine sæt og m
 
 **OFFspares** er sæt-detektiven: tag et billede af de klodser, der blev tilovers, og find ud af, hvilket sæt de kom fra. Den genkender også et samlet sæt ud fra et billede og viser et sæts ekstraklodser.
 
+**OFFparts** genkender en klods ud fra et billede, ligesom Brickognize. Tag et billede af en klods (eller flere, med **Flere klodser på samme billede**) eller skriv nummeret. Appen viser BrickLink-referencen, navnet, farven og skuffen på Lager: har du allerede klodsen, står der, at den ligger i den skuffe, og hvilke farver du har registreret; har du den ikke, står der, hvilken skuffe den skulle ligge i. Med **＋ Gem på Lager** registrerer du klodsen med det samme i den valgte farve.
+
 **OFFcolours** har alle LEGO-farverne med BrickLink-navn, LEGO-navn, dansk navn og kode. Tryk på en farve for at kopiere koden, eller brug **Identificér farve** for at finde en klods' farve med kameraet.
 
 ## Sikkerhedskopier og Indstillinger

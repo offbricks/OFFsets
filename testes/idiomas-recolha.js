@@ -61,7 +61,7 @@ const REC=()=>{window.__TX=new Set();const add=s=>{if(s&&/[A-Za-zÀ-ÿ]/.test(s)
  for(const id of btns){if(['btnSave','btnDel'].includes(id))continue;if(await tap('#'+id)){await dump();await fechar()}}
  await dump();
  // outras páginas
- for(const pg of ['spares.html','cores.html','catalogo.html','lista-pecas-app.html']){await p.goto('http://127.0.0.1:8765/'+pg,{timeout:8000}).catch(()=>{});await p.waitForTimeout(1200);
+ for(const pg of ['spares.html','parts.html','cores.html','catalogo.html','lista-pecas-app.html']){await p.goto('http://127.0.0.1:8765/'+pg,{timeout:8000}).catch(()=>{});await p.waitForTimeout(1200);
   const bs=await p.$$('button');for(const x of bs.slice(0,15)){await x.click({timeout:300}).catch(()=>{});await p.waitForTimeout(80)}await dump()}
  await c.close()}
  fs.writeFileSync('/tmp/offsets-textos-'+(process.env.LG||'')+'.json',JSON.stringify([...all]));console.log('textos recolhidos:',all.size);await b.close()})();

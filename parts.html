@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OFFparts · OFFsets</title><script src="idiomas.js?v=8.3.0"></script>
+<meta name="theme-color" content="#d01012">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="OFFsets">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#1b1d21;--mut:#5c636e;--red:#d01012;--yel:#ffcf00;--box:#dfeaf3;--card:#f6f7f9;--line:#d9dde3}
+@media(prefers-color-scheme:dark){:root{--bg:#121417;--ink:#eef0f3;--mut:#9aa3af;--box:#1f2a35;--card:#1b1e23;--line:#2c3138}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;line-height:1.1;margin:0}
+.top{background:var(--red);color:#fff;padding:calc(18px + env(safe-area-inset-top)) max(5vw,16px) 22px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.top h1{font-size:clamp(28px,6vw,40px);font-weight:800}
+.top p{margin:6px 0 0;opacity:.95;max-width:56ch}
+.back{flex:none;align-self:flex-start;background:rgba(255,255,255,.18);color:#fff;text-decoration:none;font:700 15px Fredoka,sans-serif;border-radius:10px;padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.top{flex-wrap:wrap}
+.mine{display:inline-block;font:700 12px Fredoka;padding:3px 9px;border-radius:20px;background:#237841;color:#fff;margin-left:6px}
+.cfg{flex:none;background:rgba(255,255,255,.18);color:#fff;width:44px;height:44px;padding:0;font-size:22px}
+.wrap{max-width:780px;margin:0 auto;padding:0 max(4vw,16px) 30px}
+.step{display:flex;gap:12px;align-items:center;margin:26px 0 12px}
+.num{flex:none;width:38px;height:38px;border-radius:8px;background:var(--yel);color:#1b1d21;font:800 20px Fredoka,sans-serif;display:grid;place-items:center}
+.step h2{font-size:21px}
+button{font:700 16px Fredoka,sans-serif;min-height:44px;padding:10px 16px;border-radius:10px;border:0;cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.go{width:100%;background:var(--red);color:#fff;font-size:19px;min-height:56px;box-shadow:0 4px 0 #8f0a0b}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 #8f0a0b}
+.go:disabled{opacity:.45;cursor:not-allowed}
+.ghost{background:var(--card);border:2px solid var(--line)}
+.add{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.add button{min-height:64px}
+input,select{width:100%;font:16px Nunito,sans-serif;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+.note{font-size:14px;color:var(--mut);margin:8px 0 0}
+.pieces{display:grid;gap:12px}
+.pc{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;border:2px solid var(--line);border-radius:14px;padding:10px;background:var(--card)}
+.pc>img,.pc .ph{width:96px;height:96px;border-radius:10px;object-fit:cover;background:#fff}
+.pc .ph{display:grid;place-items:center;font:800 26px Fredoka;color:var(--mut)}
+.pc h3{font-size:16px;font-weight:700}
+.pc .sub{font-size:13px;color:var(--mut)}
+.pc .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.pc .row>*{flex:1 1 150px}
+.seg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:4px;margin-top:18px}
+.seg button{background:none;min-height:44px;font-size:15px}
+.seg button[aria-selected=true]{background:var(--red);color:#fff}
+.srow{display:flex;gap:10px}.srow input{flex:1}
+.sethead{display:grid;grid-template-columns:140px minmax(0,1fr);gap:14px;align-items:center;margin-top:18px;border:2px solid var(--line);border-radius:14px;padding:12px;background:var(--card)}
+.sethead img,.sethead .noimg{width:140px;height:105px;object-fit:contain;background:#fff;border-radius:8px;display:grid;place-items:center}
+.sethead h3{font-size:20px}
+.parts{background:var(--box);border-radius:14px;padding:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.sp{background:var(--bg);border-radius:10px;padding:10px;font-size:14px;line-height:1.35}
+.sp img,.sp .noimg{width:100%;height:80px;object-fit:contain;background:#fff;border-radius:6px;display:grid;place-items:center}
+.sp b{font:800 20px Fredoka,sans-serif;display:block;margin-top:6px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px;border:1px solid rgba(0,0,0,.25)}
+.sp a{color:inherit}
+@media(max-width:520px){.sethead{grid-template-columns:96px minmax(0,1fr)}.sethead img,.sethead .noimg{width:96px;height:72px}}
+.shot{margin-top:14px}.shot canvas{width:100%;height:auto;border-radius:12px;display:block;background:#000}
+.tag{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:6px;background:var(--yel);color:#1b1d21;font:800 13px Fredoka;margin-right:6px;padding:0 5px}
+.cands{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:4px}
+.cand{flex:none;width:72px;border:2px solid var(--line);border-radius:8px;padding:3px;background:#fff;min-height:0;font:600 11px Fredoka;color:#1b1d21}
+.cand img{width:100%;height:52px;object-fit:contain;display:block}
+.cand.on{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
+.x{background:none;color:var(--mut);min-height:36px;padding:4px 8px;font-size:14px}
+.state{font-size:14px;margin-top:6px}
+.state.err{color:#c0392b}.state.ok{color:#1e8a3a}
+.status{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--card);display:none}
+.status.on{display:block}.status.err{background:#fde8e8;color:#7a1010}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--red);width:0;transition:width .3s}
+.sets{display:grid;gap:12px}
+.set{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;border:2px solid var(--line);border-radius:14px;padding:12px;background:var(--card);align-items:start}
+.set .noimg{width:120px;height:90px;border-radius:8px;background:#fff;display:grid;place-items:center}
+.set img{width:120px;height:90px;object-fit:contain;background:#fff;border-radius:8px}
+.set h3{font-size:18px}
+.set .meta{color:var(--mut);font-size:14px;margin:3px 0 6px}
+.match{display:inline-block;font:700 13px Fredoka;padding:3px 9px;border-radius:20px;background:var(--yel);color:#1b1d21}
+.match.all{background:#1e8a3a;color:#fff}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.links a{font:600 14px Fredoka;color:var(--ink);text-decoration:none;border:2px solid var(--line);border-radius:8px;padding:7px 11px;background:var(--bg)}
+@media(max-width:520px){.set{grid-template-columns:84px minmax(0,1fr)}.set img,.set .noimg{width:84px;height:66px}.pc{grid-template-columns:72px minmax(0,1fr)}.pc>img,.pc .ph{width:72px;height:72px}}
+dialog{border:0;border-radius:16px;padding:20px;max-width:min(520px,92vw);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog label{display:block;font-weight:700;margin:12px 0 4px}
+.dact{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+.upd{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;background:#1b1d21;color:#fff;border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.upd button{background:var(--yel);color:#1b1d21}
+footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:2px solid var(--line);padding:12px max(4vw,16px);max-width:780px;margin:0 auto}
+footer .ver{font-size:12px;color:var(--mut)}
+footer .pw{font-size:14px;display:flex;align-items:center;gap:8px}
+footer .pw img{height:25px;width:auto}
+[hidden]{display:none!important}
+
+:root{--bg:light-dark(#f4f1ea,#15171c);--ink:light-dark(#1b1b1b,#f1efe9);--mut:light-dark(#6a665e,#a5a29b);--card:light-dark(#fff,#1f232b);--line:light-dark(#e3ddd0,#2e333d);--box:light-dark(#faf8f3,#171a20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+
+/* ---- mesmo aspeto do OFFsets ---- */
+.top{background:#FFCF00;color:#1b1b1b;padding:18px max(4vw,14px) 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:flex-start;
+ background-image:radial-gradient(circle at 12px 12px,rgba(0,0,0,.07) 7px,transparent 8px);background-size:28px 28px}
+.top .logo{height:50px;width:auto;flex:none}
+.top h1{font:700 30px Fredoka,Nunito,sans-serif;line-height:1.1;margin:0;color:#1b1b1b}
+.top p{margin:2px 0 0;font-size:14px;font-weight:700;opacity:.75;max-width:60ch;color:#1b1b1b}
+.top .back{flex:none;height:44px;min-height:44px;border-radius:12px;background:rgba(0,0,0,.1);color:#1b1b1b;text-decoration:none;font:600 15px Fredoka,sans-serif;padding:0 12px;display:inline-flex;align-items:center;white-space:nowrap;align-self:center}
+@media(max-width:560px){.top h1{font-size:25px}.top>div{flex:1 1 calc(100% - 72px)!important}.top .back{order:3;margin-left:62px}}
+footer .pw{margin-left:auto!important;margin-right:0!important}
+.many{display:flex;align-items:center;gap:10px;margin-top:12px;font-weight:700;min-height:44px;cursor:pointer}
+.many input{width:22px;height:22px;min-height:0;accent-color:var(--red)}
+.pc .nm{font-size:14px;margin-top:2px}
+.cols{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.colb{min-height:36px;padding:4px 10px;font:600 13px Fredoka,sans-serif;border:2px solid var(--line);border-radius:20px;background:var(--bg)}
+.colb.on{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.colb small{color:var(--mut)}
+.gbox{display:flex;gap:10px;align-items:center;margin-top:10px;padding:10px;border-radius:12px;background:var(--yel);color:#1b1d21}
+.gbox.have{background:#d8f0dd}.gbox.none{display:block;background:var(--box);color:var(--ink);border:2px dashed var(--line)}
+.gbox small{display:block;font-size:13px;line-height:1.35}.gbox .cat{opacity:.75}.gbox .ok{color:#1e6b33;font-weight:700}
+.gbox b{font:700 16px Fredoka,sans-serif;display:block}
+.gno{flex:none;display:grid;place-items:center;min-width:58px;height:58px;border-radius:10px;background:#1b1d21;color:#fff;font:800 24px Fredoka,sans-serif;line-height:1}
+.gno small{display:block;font:600 10px Fredoka;opacity:.8}
+.links .sm{min-height:38px;padding:6px 11px;font-size:14px}
+.refrow{display:flex;align-items:center;gap:8px;margin-top:8px}.refrow img{width:48px;height:48px;object-fit:contain;background:#fff;border-radius:8px}
+@media(prefers-color-scheme:dark){.gbox.have{background:#1d3b25;color:#eef0f3}.gbox .ok{color:#7fdc98}}
+</style>
+</head>
+<body>
+<header class="top">
+  <img class="logo" src="logo-off.png" alt="">
+  <div style="flex:1">
+    <h1>OFFparts</h1>
+    <p>Fotografa uma peça e descobre a referência, a cor e a gaveta onde se guarda.</p>
+  </div>
+  <a class="back" id="backBtn" href="./" aria-label="Voltar ao OFFsets">← OFFsets</a>
+</header>
+
+<main class="wrap">
+  <div class="status" id="warn"></div>
+  <div class="step"><span class="num">1</span><h2>Fotografa a peça</h2></div>
+  <button class="go" id="addPhoto">📷 Fotografar a peça</button>
+  <div class="add" style="margin-top:10px">
+    <button class="ghost" id="gal">🖼 Escolher da galeria</button>
+    <button class="ghost" id="addNum"># Escrever número</button>
+  </div>
+  <label class="many"><input type="checkbox" id="many"> Várias peças na mesma foto</label>
+  <input type="file" id="file" accept="image/*" capture="environment" hidden>
+  <input type="file" id="fileG" accept="image/*" hidden>
+  <p class="note">Uma peça de cada vez, de perto, num fundo liso de cor diferente da peça, com boa luz. Para várias peças numa foto, espalha-as sem se tocarem.</p>
+  <div class="shot" id="shot" hidden><canvas id="shotCv"></canvas></div>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+
+  <section id="res" hidden>
+    <div class="step"><span class="num">2</span><h2>Peças reconhecidas</h2></div>
+    <div class="pieces" id="pieces"></div>
+    <button class="ghost" id="clear" style="width:100%;margin-top:12px">Limpar a lista</button>
+  </section>
+</main>
+
+<footer>
+  <span class="ver" id="ver">Versão V8.3.0</span>
+  <span class="pw">Powered by: <picture><source srcset="logo-offbricks-claro.png" media="(prefers-color-scheme: dark)"><img src="logo-offbricks.png" alt="OFFbricks"></picture></span>
+</footer>
+
+<dialog id="dlgNum">
+  <h2 style="font-size:22px">Procurar peça pelo número</h2>
+  <label for="numIn">Número da peça (BrickLink)</label>
+  <input id="numIn" inputmode="text" placeholder="ex.: 3023 ou 98138">
+  <div class="dact"><button class="ghost" id="numCancel">Cancelar</button><button class="go" style="width:auto;min-height:44px;font-size:16px" id="numOk">Procurar</button></div>
+</dialog>
+
+<script>
+{
+const VER='V8.3.0';
+const TEST=!!window.OFF_TEST; // versão de teste: reconhecimento simulado
+const BG='https://api.brickognize.com/predict/parts/';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const T=window.T||(x=>x);
+const blImg=id=>`https://img.bricklink.com/ItemImage/PL/${encodeURIComponent(id)}.png`;
+
+/* ---------- Armazém (o mesmo do OFFsets: offsets.stock e pecas.json) ---------- */
+let stock=ls.get('offsets.stock',null);if(!stock||typeof stock!=='object')stock={};
+stock.g=stock.g||{};stock.n=stock.n||{};stock.p=stock.p||{};
+let CAT=null;
+async function loadCat(){
+  if(CAT)return CAT;
+  const r=await fetch('pecas.json?v='+encodeURIComponent(VER),{cache:'no-cache'});if(!r.ok)throw new Error('Não foi possível abrir a lista de peças.');
+  const j=await r.json();
+  j.byId=new Map(j.p.map(x=>[String(x[0]).toLowerCase(),x]));
+  j.p.forEach(x=>{if(x[3])String(x[3]).split(',').forEach(a=>{a=a.trim().toLowerCase();if(a&&!j.byId.has(a))j.byId.set(a,x)})});
+  j.nx=new Set(j.x||[]);
+  j.stem=new Map();j.p.forEach(x=>{const st=(String(x[0]).match(/^\d{4,}/)||[])[0];if(!st)return;const o=j.stem.get(st);if(o===undefined)j.stem.set(st,x);else if(o&&o[2]!==x[2])j.stem.set(st,null)});
+  j.dec=new Map();j.c.forEach((c,i)=>{if(c[0]==='Decorated')j.dec.set(c[1],i)});
+  j.decX=new Map();j.c.forEach((c,i)=>{if(c[0]!=='Decorated'&&/, Decorated$/.test(c[1]))j.decX.set(c[0]+', '+c[1].replace(/, Decorated$/,''),i)});
+  CAT=j;return j;
+}
+const catKey=ci=>CAT.c[ci][0]+'|'+CAT.c[ci][1];
+const catName=ci=>CAT.c[ci][0]==='Decorated'?CAT.c[ci][1]+', Decorated':CAT.c[ci][1]?CAT.c[ci][0]+', '+CAT.c[ci][1]:CAT.c[ci][0];
+const catBase=b=>{const B=CAT.byId;let x=B.get(b);if(!x)x=B.get(b.replace(/c\d+$/,''));if(!x&&/\d[a-z]$/.test(b))x=B.get(b.slice(0,-1));if(!x)x=B.get(b+'a')||B.get(b+'b');
+ if(!x){const st=(b.match(/^\d{4,}/)||[])[0];if(st)x=CAT.stem.get(st)||null}
+ return x||null};
+const catOfPart=id=>{const k=String(id).toLowerCase();let x=CAT.byId.get(k);if(x)return x[2];
+ if(CAT.nx.has((k.match(/^\d+/)||[])[0]))return null;
+ const m=/^(.+?)(?:pr|pb|px|pat|p)\d+.*$/.exec(k);if(m){const bx=catBase(m[1]);if(bx){const nm=catName(bx[2]),di=CAT.dec.get(nm)??CAT.decX.get(nm);return di!=null?di:bx[2]}}
+ x=catBase(k.replace(/c\d+$/,''));
+ return x&&x[0].toLowerCase()!==k?x[2]:null};
+const drawerOf=id=>{const ci=catOfPart(id);if(ci==null)return null;const g=stock.g[catKey(ci)];return g?+g:null};
+// guardar no Armazém: mesma forma que o OFFsets ({t:data, c:[{cor,q}]})
+const today=()=>new Date().toISOString().slice(0,10);
+function haveTxt(h){const c=h.c||[];if(!c.length)return T('Tens esta peça (sem cores registadas).');
+  return T('Tens:')+' '+c.map(x=>[x.cor,x.q!==''&&x.q!=null?(+x.q>=999?T('muitas'):x.q):''].filter(Boolean).join(' ')||T('sem cor')).join(' · ')}
+function saveHave(id,cor){
+  const fresh=ls.get('offsets.stock',null);if(fresh&&typeof fresh==='object'){stock=fresh;stock.g=stock.g||{};stock.n=stock.n||{};stock.p=stock.p||{}}
+  const h=stock.p[id]||(stock.p[id]={t:today(),c:[]});h.c=h.c||[];
+  if(cor){const c=h.c.find(x=>String(x.cor).toLowerCase()===cor.toLowerCase());if(c){if(c.q!==''&&c.q!=null&&+c.q<999)c.q=+c.q+1}else h.c.push({cor,q:1})}
+  return ls.set('offsets.stock',stock);
+}
+
+/* ---------- cores conhecidas (do OFFcolours ou do OFFspares, se já foram abertos) ---------- */
+const COLS=(()=>{const m=new Map();
+  const a=ls.get('cores.list2',null);(a&&Array.isArray(a.v)?a.v:[]).forEach(c=>{const n=c.bl||c.name;if(n&&c.rgb)m.set(n.toLowerCase(),{name:n,rgb:c.rgb})});
+  const b=ls.get('rb-colors',null);(b&&Array.isArray(b.v)?b.v:[]).forEach(c=>{if(c.name&&c.rgb&&!m.has(c.name.toLowerCase()))m.set(c.name.toLowerCase(),{name:c.name,rgb:c.rgb})});
+  return m})();
+const swatch=n=>{const c=COLS.get(String(n||'').toLowerCase());return c&&/^[0-9a-f]{6}$/i.test(c.rgb)?`<span class="sw" style="background:#${c.rgb}"></span>`:''};
+
+/* ---------- foto: separar várias peças (igual ao OFFspares) ---------- */
+function loadImg(file){return new Promise((ok,bad)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>bad(new Error(T('Não consegui abrir a imagem')));i.src=URL.createObjectURL(file)})}
+function detect(img){
+  const k=480/Math.max(img.width,img.height),W=Math.round(img.width*k),H=Math.round(img.height*k);
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});
+  x.drawImage(img,0,0,W,H);const d=x.getImageData(0,0,W,H).data;
+  const ring=[];for(let y=0;y<H;y++)for(let xx=0;xx<W;xx++)if(y<5||y>=H-5||xx<5||xx>=W-5){const i=y*W+xx;ring.push([d[i*4],d[i*4+1],d[i*4+2]])}
+  const med=ch=>{const a=ring.map(r=>r[ch]).sort((p,q)=>p-q);return a[a.length>>1]};const bg=[med(0),med(1),med(2)];
+  const dist=i=>Math.hypot(d[i*4]-bg[0],d[i*4+1]-bg[1],d[i*4+2]-bg[2]);
+  const rd=ring.map(r=>Math.hypot(r[0]-bg[0],r[1]-bg[1],r[2]-bg[2])).sort((p,q)=>p-q);
+  const Tt=Math.max(32,rd[Math.floor(rd.length*.95)]*1.6);
+  let m=new Uint8Array(W*H);for(let i=0;i<W*H;i++)m[i]=dist(i)>Tt?1:0;
+  for(let pass=0;pass<2;pass++){const n=new Uint8Array(W*H);for(let y=1;y<H-1;y++)for(let xx=1;xx<W-1;xx++){const i=y*W+xx;n[i]=m[i]|m[i-1]|m[i+1]|m[i-W]|m[i+W]}m=n}
+  const lab=new Int32Array(W*H);let boxes=[],id=0;
+  for(let s=0;s<W*H;s++){if(!m[s]||lab[s])continue;id++;const st=[s];lab[s]=id;let b={x0:W,y0:H,x1:0,y1:0,n:0};
+    while(st.length){const i=st.pop(),y=(i/W)|0,xx=i-y*W;b.n++;if(xx<b.x0)b.x0=xx;if(xx>b.x1)b.x1=xx;if(y<b.y0)b.y0=y;if(y>b.y1)b.y1=y;
+      for(const j of [i-1,i+1,i-W,i+W])if(j>=0&&j<W*H&&m[j]&&!lab[j]&&Math.abs((j%W)-xx)<=1){lab[j]=id;st.push(j)}}
+    boxes.push(b)}
+  boxes=boxes.filter(b=>b.n>=W*H*.0006&&(b.x1-b.x0)*(b.y1-b.y0)<W*H*.35);
+  let merged=true;while(merged){merged=false;
+    for(let a=0;a<boxes.length&&!merged;a++)for(let b=a+1;b<boxes.length;b++){const A=boxes[a],B=boxes[b],g=3;
+      if(A.x0-g<=B.x1&&B.x0-g<=A.x1&&A.y0-g<=B.y1&&B.y0-g<=A.y1){A.x0=Math.min(A.x0,B.x0);A.y0=Math.min(A.y0,B.y0);A.x1=Math.max(A.x1,B.x1);A.y1=Math.max(A.y1,B.y1);A.n+=B.n;boxes.splice(b,1);merged=true;break}}}
+  boxes.sort((a,b)=>(Math.round(a.y0/(H/6))-Math.round(b.y0/(H/6)))||a.x0-b.x0);
+  return boxes.slice(0,25).map(b=>{const pad=Math.max(4,.15*Math.max(b.x1-b.x0,b.y1-b.y0));
+    return{x:Math.max(0,(b.x0-pad)/k),y:Math.max(0,(b.y0-pad)/k),x2:Math.min(img.width,(b.x1+pad)/k),y2:Math.min(img.height,(b.y1+pad)/k)}});
+}
+function crop(img,b){const w=b.x2-b.x,h=b.y2-b.y,k=Math.min(1,1024/Math.max(w,h));const c=document.createElement('canvas');
+  c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(img,b.x,b.y,w,h,0,0,c.width,c.height);
+  return new Promise(ok=>c.toBlob(ok,'image/jpeg',.9))}
+function drawShot(img,boxes,first){
+  const cv=$('shotCv'),k=Math.min(1,1000/Math.max(img.width,img.height));cv.width=Math.round(img.width*k);cv.height=Math.round(img.height*k);
+  const x=cv.getContext('2d');x.drawImage(img,0,0,cv.width,cv.height);x.lineWidth=Math.max(2,cv.width/250);
+  const fs=Math.max(14,cv.width/35);x.font=`800 ${fs}px Fredoka,sans-serif`;
+  boxes.forEach((b,i)=>{x.strokeStyle='#ffcf00';x.strokeRect(b.x*k,b.y*k,(b.x2-b.x)*k,(b.y2-b.y)*k);
+    const t=String(first+i),tw=x.measureText(t).width+10;x.fillStyle='#ffcf00';x.fillRect(b.x*k,b.y*k,tw,fs+6);x.fillStyle='#1b1d21';x.fillText(t,b.x*k+5,b.y*k+fs)});
+  $('shot').hidden=false}
+
+/* ---------- peças ---------- */
+let pieces=[],seq=0,tagN=0;
+function status(html,err){const s=$('status');s.className=html?'status on'+(err?' err':''):'status';s.innerHTML=html||''}
+function newPiece(o){const p=Object.assign({id:++seq,cands:[],pick:0,cols:[],col:null,state:'',err:false},o);pieces.unshift(p);return p}
+
+async function addPhoto(file){
+  status('');
+  try{
+    if($('many').checked){
+      const img=await loadImg(file),boxes=detect(img);
+      if(!boxes.length){$('shot').hidden=true;status(T('Não consegui separar as peças do fundo. Usa um fundo liso de cor diferente das peças e afasta-as umas das outras.'),true);return}
+      const first=tagN+1;drawShot(img,boxes,first);
+      const crops=await Promise.all(boxes.map(b=>crop(img,b)));
+      const list=crops.map(bl=>newPiece({tag:++tagN,url:URL.createObjectURL(bl),state:T('A reconhecer a peça…')}));draw();
+      let next=0;const worker=async()=>{while(next<list.length){const i=next++;await recognise(list[i],crops[i])}};
+      await Promise.all([worker(),worker(),worker()]);
+    }else{
+      $('shot').hidden=true;
+      const img=await loadImg(file),blob=await crop(img,{x:0,y:0,x2:img.width,y2:img.height});
+      const p=newPiece({url:URL.createObjectURL(blob),state:T('A reconhecer a peça…')});draw();
+      await recognise(p,blob);
+    }
+  }catch(e){status(esc(e.message),true)}
+}
+async function recognise(p,blob){
+  if(TEST){await sleep(400);const D=[['3023','Plate 1 x 2'],['3001','Brick 2 x 4'],['3069bpr0099','Tile 1 x 2 with print'],['970c00','Hips and Legs']],d=D[(p.id-1)%D.length];
+    p.cands=[{id:d[0],name:d[1],img:'',score:.93},{id:'3710',name:'Plate 1 x 4',img:'',score:.04}];
+    p.cols=[{id:11,name:'Black',score:.8},{id:86,name:'Light Bluish Gray',score:.15}];p.col=p.cols[0].name;p.state='';draw();return}
+  try{
+    const fd=new FormData();fd.append('query_image',blob,'peca.jpg');
+    let r;try{r=await fetch(BG+'?top_k_items=5&predict_color=true',{method:'POST',body:fd})}
+    catch(e){throw new Error(T('Sem ligação ao Brickognize (rede ou bloqueio do navegador).'))}
+    if(!r.ok)throw new Error(T('O Brickognize respondeu com erro')+' '+r.status+'.');
+    const j=await r.json();
+    p.cands=(j.items||[]).filter(i=>i.type==='part'||!i.type).map(i=>({id:String(i.id),name:i.name,img:i.img_url,score:i.score}));
+    p.cols=(j.colors||[]).map(c=>({id:c.id,name:String(c.name||''),score:c.score})).filter(c=>c.name);
+    p.col=p.cols.length?p.cols[0].name:null;
+    if(!p.cands.length)throw new Error(T('Não reconheci a peça. Tenta outra foto, mais de perto.'));
+    p.state='';
+  }catch(e){p.state=e.message;p.err=true}
+  draw();
+}
+function addNumber(n){
+  n=String(n).trim();if(!n)return;
+  const x=CAT&&CAT.byId.get(n.toLowerCase());
+  newPiece({cands:[{id:x?String(x[0]):n,name:x?x[1]:'',img:''}]});draw();
+}
+
+function drawerBox(id){
+  if(!CAT)return `<div class="gbox none">${esc(T('A abrir a lista de peças…'))}</div>`;
+  const ci=catOfPart(id);
+  if(ci==null)return `<div class="gbox none"><b>${esc(T('Sem gaveta'))}</b><small>${esc(T('Esta peça não tem categoria no Armazém (por exemplo pernas e torsos de minifiguras).'))}</small></div>`;
+  const g=drawerOf(id),h=stock.p[id]||stock.p[String(id).toLowerCase()],cn=`<small class="cat">${esc(catName(ci))}</small>`;
+  if(!g)return `<div class="gbox none"><b>${esc(T('Sem gaveta'))}</b>${cn}<small>${esc(Object.keys(stock.g).length?T('Esta categoria ainda não tem gaveta. Escolhe uma no Armazém do OFFsets.'):T('Abre uma vez o Armazém no OFFsets para preparar as gavetas.'))}</small></div>`;
+  const gn=`<span class="gno"><small>${esc(T('Gaveta'))}</small>${g}</span>`,nm=stock.n[g]?`<b>${esc(stock.n[g])}</b>`:'';
+  return h?`<div class="gbox have">${gn}<div>${nm}${cn}<small class="ok">✓ ${esc(T('Está nesta gaveta.'))} ${esc(haveTxt(h))}</small></div></div>`
+          :`<div class="gbox">${gn}<div>${nm}${cn}<small>${esc(T('Ainda não tens esta peça. Se a tivesses, guardava-se nesta gaveta.'))}</small></div></div>`;
+}
+function draw(){
+  $('res').hidden=!pieces.length;
+  $('pieces').innerHTML=pieces.map(p=>{
+    const c=p.cands[p.pick]||{},id=c.id;
+    const ref=id?`<img src="${esc(c.img||blImg(id))}" alt="" class="ref" loading="lazy" onerror="this.remove()">`:'';
+    const cands=p.cands.length>1?`<div class="sub" style="margin-top:6px">${esc(T('Não é esta? Toca na certa:'))}</div><div class="cands">${p.cands.map((x,i)=>`<button class="cand${i===p.pick?' on':''}" data-a="cand" data-p="${p.id}" data-i="${i}" title="${esc(x.name)}">${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy">`:''}${esc(x.id)}</button>`).join('')}</div>`:'';
+    const cols=p.cols.length?`<div class="cols"><span class="sub">${esc(T('Cor'))}:</span> ${p.cols.slice(0,3).map(x=>`<button class="colb${x.name===p.col?' on':''}" data-a="col" data-p="${p.id}" data-c="${esc(x.name)}" translate="no">${swatch(x.name)}${esc(x.name)}${x.score?` <small>${Math.round(x.score*100)}%</small>`:''}</button>`).join('')}</div>`:'';
+    const nm=c.name||(CAT&&id&&(CAT.byId.get(String(id).toLowerCase())||[])[1])||'';
+    return `<div class="pc">${p.url?`<img src="${esc(p.url)}" alt="">`:id?`<img src="${esc(blImg(id))}" alt="" onerror="this.outerHTML='<div class=ph>?</div>'">`:'<div class="ph">?</div>'}<div>
+      <div style="display:flex;justify-content:space-between;gap:8px"><h3>${p.tag?`<span class="tag">${p.tag}</span>`:''}${id?`<span translate="no">${esc(id)}</span>`:esc(T('Peça'))}</h3><button class="x" data-a="del" data-p="${p.id}" aria-label="Remover peça">✕</button></div>
+      ${nm?`<div class="nm" translate="no">${esc(nm)}</div>`:''}
+      ${id?`<div class="sub">${esc(T('Ref. BrickLink'))} ${esc(id)}${c.score?' · '+Math.round(c.score*100)+'% '+esc(T('de certeza')):''}</div>`:''}
+      ${p.state?`<div class="state${p.err?' err':''}">${esc(p.state)}</div>`:''}
+      ${id&&!p.state?cols+drawerBox(id)+`<div class="links"><button class="ghost sm" data-a="have" data-p="${p.id}">＋ ${esc(T('Guardar no Armazém'))}${p.col?` <span translate="no">(${esc(p.col)})</span>`:''}</button><a href="https://www.bricklink.com/v2/catalog/catalogitem.page?P=${encodeURIComponent(id)}" target="_blank" rel="noopener">BrickLink ↗</a></div>`:''}
+      ${ref&&p.url?`<div class="refrow">${ref}<span class="sub">${esc(T('Imagem de referência'))}</span></div>`:''}
+      ${cands}
+    </div></div>`}).join('');
+}
+$('pieces').addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;
+  const p=pieces.find(x=>x.id===+b.dataset.p);if(!p)return;
+  const a=b.dataset.a;
+  if(a==='del'){pieces=pieces.filter(x=>x!==p);if(p.url)URL.revokeObjectURL(p.url);draw();return}
+  if(a==='cand'){p.pick=+b.dataset.i;draw();return}
+  if(a==='col'){p.col=b.dataset.c;draw();return}
+  if(a==='have'){const id=p.cands[p.pick].id;
+    if(saveHave(id,p.col)){const g=drawerOf(id);status('✓ '+esc(id)+' '+esc(T('guardada no Armazém'))+(g?' ('+esc(T('gaveta'))+' '+g+')':'')+'.');draw()}
+    else status(esc(T('Não foi possível guardar: a memória do navegador está cheia.')),true)}
+});
+$('clear').addEventListener('click',()=>{pieces.forEach(p=>p.url&&URL.revokeObjectURL(p.url));pieces=[];tagN=0;$('shot').hidden=true;status('');draw()});
+
+/* ---------- entradas ---------- */
+$('addPhoto').addEventListener('click',()=>$('file').click());
+$('gal').addEventListener('click',()=>$('fileG').click());
+const onFile=e=>{const f=e.target.files[0];if(f&&f.type.startsWith('image/'))addPhoto(f);e.target.value=''};
+$('file').addEventListener('change',onFile);$('fileG').addEventListener('change',onFile);
+$('many').checked=!!ls.get('parts.many',false);$('many').addEventListener('change',()=>ls.set('parts.many',$('many').checked));
+$('addNum').addEventListener('click',()=>{$('numIn').value='';$('dlgNum').showModal();$('numIn').focus()});
+$('numCancel').addEventListener('click',()=>$('dlgNum').close());
+$('numOk').addEventListener('click',()=>{const v=$('numIn').value.trim();if(v){$('dlgNum').close();addNumber(v)}});
+$('numIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('numOk').click()});
+$('backBtn').addEventListener('click',e=>{e.preventDefault();
+  try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){history.back();return}}catch(x){}
+  location.replace('./')});
+if(TEST){$('warn').className='status on';$('warn').innerHTML='<strong>Versão de teste.</strong> O reconhecimento das peças é simulado.'}
+loadCat().then(draw).catch(e=>status(esc(e.message),true));
+draw();
+}
+</script>
+</body>
+</html>
