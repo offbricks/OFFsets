@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>OFFspares · OFFsets</title><script src="idiomas.js?v=8.4.2"></script>
+<title>OFFspares · OFFsets</title><script src="idiomas.js?v=8.4.3"></script>
 <meta name="theme-color" content="#d01012">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -165,7 +165,7 @@ footer .pw{margin-left:auto!important;margin-right:0!important}
 </main>
 
 <footer>
-  <span class="ver" id="ver">Versão V8.4.2</span>
+  <span class="ver" id="ver">Versão V8.4.3</span>
   <span class="pw">Powered by: <picture><source srcset="logo-offbricks-claro.png" media="(prefers-color-scheme: dark)"><img src="logo-offbricks.png" alt="OFFbricks"></picture></span>
 </footer>
 
@@ -358,7 +358,7 @@ function draw(){
   updateGo();
 }
 function updateGo(){
-  const ok=pieces.filter(p=>p.partNum&&p.colorId);
+  const ok=pieces.filter(p=>p.partNum&&p.colorId!=null);
   $('go').disabled=busy||!ok.length||(!key&&!TEST);
   $('go').textContent=ok.length?`Procurar sets (${ok.length} peça${ok.length>1?'s':''})`:'Procurar sets';
 }
@@ -376,7 +376,7 @@ $('pieces').addEventListener('change',e=>{
 /* ---------- Procura de sets ---------- */
 function status(html,err,pct){const s=$('status');s.className='status on'+(err?' err':'');s.innerHTML=html+(pct!=null?`<div class="bar"><i style="width:${pct}%"></i></div>`:'')}
 async function search(){
-  const seen=new Set();const list=pieces.filter(p=>p.partNum&&p.colorId&&!seen.has(p.partNum+'|'+p.colorId)&&seen.add(p.partNum+'|'+p.colorId));
+  const seen=new Set();const list=pieces.filter(p=>p.partNum&&p.colorId!=null&&!seen.has(p.partNum+'|'+p.colorId)&&seen.add(p.partNum+'|'+p.colorId));
   if(!list.length||busy)return;
   busy=true;updateGo();$('res').hidden=true;
   if(TEST){status('A procurar sets (simulação)…',false,60);await sleep(900);
@@ -418,7 +418,7 @@ async function search(){
   finally{busy=false;updateGo()}
 }
 function showMore(total){
-  total=total||new Set(pieces.filter(p=>p.partNum&&p.colorId).map(p=>p.partNum+'|'+p.colorId)).size;
+  total=total||new Set(pieces.filter(p=>p.partNum&&p.colorId!=null).map(p=>p.partNum+'|'+p.colorId)).size;
   const next=ranked.slice(shown,shown+10);shown+=next.length;
   $('sets').insertAdjacentHTML('beforeend',next.map(r=>{
     const s=r.set,n=esc(s.set_num);
