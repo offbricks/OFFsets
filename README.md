@@ -552,3 +552,8 @@ As escolhas ficam guardadas para a vez seguinte.
 
 ## V8.1.0
 - Vale sempre a classificação do BrickLink: quando o Rebrickable diz que a peça tem no BrickLink o mesmo número (ex.: 15082, que no BrickLink é "Minifigure, Body Wear"), a app não procura a categoria noutro número. Se essa categoria não está na app, a peça fica sem gaveta.
+
+## V8.4.1
+- Armazém, dentro de uma gaveta: as categorias começam fechadas; o botão "Categorias (N) ▸" abre e fecha a lista.
+- Armazém, ficha da peça: a cor escolhe-se numa janela própria com pesquisa e amostras de cor (cores do Rebrickable, as mais usadas do BrickLink e as que já estão no stock). Também se pode escrever uma cor que não esteja na lista. Ao juntar uma cor nova a janela abre logo.
+- OFFparts, "Guardar no Armazém": a cor passa a ser uma lista normal (cores reconhecidas na foto primeiro, depois todas).

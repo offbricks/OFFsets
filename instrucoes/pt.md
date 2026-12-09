@@ -74,8 +74,8 @@ O separador **Peças em falta** junta numa lista todas as peças que faltam nos 
 O **Armazém** é o teu stock de peças soltas, arrumado em gavetas numeradas.
 
 - Cada categoria de peças (classificação do BrickLink) vai para uma gaveta. Usa **Distribuir categorias pelas gavetas** para escolher. Uma gaveta pode ter várias categorias.
-- Dá um nome à gaveta (por exemplo "Placas"). Com nome, o cartão mostra só o nome; as categorias vêem-se ao abrir a gaveta.
-- Para registar uma peça, procura-a pelo número ou pelo nome e toca nela. Na ficha da peça, cada linha é uma cor e um estado (Novo, Usado ou Mau estado), com a quantidade (botões **−** e **+**), o preço de compra e de venda **por peça** e uma nota. Tudo é opcional. Por baixo aparece o total de peças e o valor de compra e de venda.
+- Dá um nome à gaveta (por exemplo "Placas"). Com nome, o cartão mostra só o nome; as categorias vêem-se ao abrir a gaveta, tocando em **Categorias**.
+- Para registar uma peça, procura-a pelo número ou pelo nome e toca nela. Na ficha da peça, cada linha é uma cor e um estado (Novo, Usado ou Mau estado), com a quantidade (botões **−** e **+**), o preço de compra e de venda **por peça** e uma nota. A cor escolhe-se numa lista com pesquisa (escreve, por exemplo, "bluish"). Tudo é opcional. Por baixo aparece o total de peças e o valor de compra e de venda.
 - **📦 Set desmontado** junta ao Armazém, de uma vez, as peças de um set teu, já com cor e quantidade e sem as que lhe faltam. Escolhes o estado das peças e se entram as peças extra. Se te enganares, toca em **↩ Desfazer**.
 - Pernas, torsos e Body Wear de minifiguras não têm gaveta.
 

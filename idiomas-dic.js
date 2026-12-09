@@ -970,4 +970,11 @@ window.OFF_DIC={"(LEGO Alemanha). Mantive o valor que já estava escrito.":["(LE
 "✓ Entraram {n} peças no Armazém.":["✓ {n} parts were added to Storage.","✓ {n} klodser blev tilføjet til Lager."],
 "Desfeito: o Armazém voltou a ficar como estava.":["Undone: Storage is back to how it was.","Fortrudt: Lageret er som før."],
 "compra {n} €":["purchase {n} €","køb {n} €"],
-"venda {n} €":["sale {n} €","salg {n} €"]};
+"venda {n} €":["sale {n} €","salg {n} €"],
+"Escolher cor":["Choose colour","Vælg farve"],
+"Procurar cor (ex.: red, bluish, trans)…":["Search colour (e.g. red, bluish, trans)…","Søg farve (fx red, bluish, trans)…"],
+"Escolher cor…":["Choose colour…","Vælg farve…"],
+"Usar":["Use","Brug"],
+"Nenhuma cor.":["No colours.","Ingen farver."],
+"Reconhecidas na foto":["Recognised in the photo","Genkendt på billedet"],
+"Todas as cores":["All colours","Alle farver"]};

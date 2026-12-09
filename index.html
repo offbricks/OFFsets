@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OFFsets – Coleção Lego</title><script src="idiomas.js?v=8.4.0"></script>
+<title>OFFsets – Coleção Lego</title><script src="idiomas.js?v=8.4.1"></script>
 <meta name="theme-color" content="#D01012">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -208,7 +208,7 @@ label.f .mpre input{border:0;border-radius:0;flex:1;min-width:0}
 #grid .mpc:not(.skc):not(.open) .mnm{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
 .mset{display:inline-flex;align-items:stretch;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--field)}
 .mset .fset{border:0;border-radius:0;background:transparent}
-/* V8.4.0: na lista "Faz falta em", a etiqueta vem preenchida: verde suave = set para venda, vermelho suave = coleção */
+/* V8.4.1: na lista "Faz falta em", a etiqueta vem preenchida: verde suave = set para venda, vermelho suave = coleção */
 .mset.col{background:rgba(208,16,18,.22);border-color:rgba(208,16,18,.55)}.mset.ven{background:rgba(35,140,70,.28);border-color:rgba(35,140,70,.65)}
 .mset .ok{background:var(--field)!important;border-left-color:inherit!important}
 .mleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mute);margin-top:6px}.mleg i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}.mleg .lv{background:rgba(35,140,70,.5)}.mleg .lc{background:rgba(208,16,18,.42)}
@@ -275,7 +275,13 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 .ghit{border:0;background:var(--y);color:#1b1b1b;border-radius:8px;padding:4px 9px;font-size:12px;font-weight:800;min-height:32px;cursor:pointer;margin-top:6px}
 .sgcat{grid-template-columns:0 minmax(0,1fr) auto}.sclist{display:flex;flex-direction:column;gap:10px}.sccat small{font-weight:400}
 .skcol{display:grid;gap:8px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--field)}
-.skcor{display:flex;align-items:center;gap:6px}.skcor i{flex:none;width:22px;height:22px;border-radius:6px;border:1px solid rgba(0,0,0,.25)}.skcor input{flex:1}
+.skcor{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.skcor i,.colrow i{flex:none;width:22px;height:22px;border-radius:6px;border:1px solid rgba(0,0,0,.25)}.skcor i.none,.colrow i.none{background:repeating-linear-gradient(45deg,transparent 0 4px,rgba(0,0,0,.12) 4px 8px)}
+.skcor span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.skcor em{color:var(--mute);font-style:normal}.skcor b{flex:none;color:var(--mute)}
+.collist{display:grid;gap:4px;margin-top:10px;max-height:60vh;overflow-y:auto}
+.colrow{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);font:inherit;font-weight:700;text-align:left;cursor:pointer}
+.colrow.on{outline:2px solid var(--r)}
+.sgcbtn{display:flex;align-items:center;gap:6px;width:100%;justify-content:flex-start}.sgcbtn .arr{font-size:16px}
 .skq{display:flex;gap:6px;align-items:center}.skq input{flex:1;text-align:center;min-width:0}.skq .btn{flex:none;min-width:56px;padding:0;font-size:22px}.sktl .btn{white-space:nowrap;flex:none}.skcol .f{margin:0}
 .lotchk{display:flex;align-items:flex-end}.lotchk span{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:700}.lotchk input{width:22px;height:22px}
 .sktl{display:flex;justify-content:space-between;align-items:center;gap:8px}.sktot{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--y);color:#1b1b1b;font-size:14px}
@@ -621,9 +627,11 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
  <div class="dlg">
   <h2><span id="sgTitle">Gaveta</span><span style="flex:1"></span><button type="button" class="ibtn" data-close aria-label="Fechar">✕</button></h2>
   <label class="f">Nome da gaveta <small style="font-weight:400">(opcional; sem nome, aparecem as categorias)</small><input id="sgName" autocomplete="off" placeholder="ex.: Bricks pequenos"></label>
-  <div class="sec"><h4>Categorias nesta gaveta</h4>
-   <div id="sgCats" class="flist"></div>
-   <select id="sgAddSel" class="msel" style="margin-top:10px" aria-label="Juntar categoria"></select>
+  <div class="sec"><button type="button" class="btn sgcbtn" id="sgCatsBtn" aria-expanded="false"><span>Categorias</span><span id="sgCatsN"></span><span class="sp"></span><span class="arr">▸</span></button>
+   <div id="sgCatsBox" class="hide">
+    <div id="sgCats" class="flist" style="margin-top:8px"></div>
+    <select id="sgAddSel" class="msel" style="margin-top:10px" aria-label="Juntar categoria"></select>
+   </div>
   </div>
   <div class="sec"><h4>Peças que tens nesta gaveta<span id="sgPartsN"></span></h4>
    <div id="sgParts" class="flist"></div>
@@ -644,6 +652,14 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 </div>
 
 <!-- Stock de peças: distribuir categorias -->
+<div class="ov" id="ovCol" role="dialog" aria-modal="true" aria-labelledby="colTitle">
+ <div class="dlg">
+  <h2><span id="colTitle">Escolher cor</span><span style="flex:1"></span><button type="button" class="ibtn" data-close aria-label="Fechar">✕</button></h2>
+  <input id="colQ" type="search" autocomplete="off" placeholder="Procurar cor (ex.: red, bluish, trans)…" aria-label="Procurar cor">
+  <div id="colList" class="collist"></div>
+ </div>
+</div>
+
 <div class="ov" id="ovLot" role="dialog" aria-modal="true" aria-labelledby="lotTitle">
  <div class="dlg">
   <h2><span id="lotTitle">Juntar as peças de um set desmontado</span><span style="flex:1"></span><button type="button" class="ibtn" data-close aria-label="Fechar">✕</button></h2>
@@ -676,7 +692,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V8.4.0';
+const VERSION='V8.4.1';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -1801,7 +1817,7 @@ function vibe(){try{if(navigator.vibrate&&navigator.vibrate(45))return}catch(e){
  try{if(!buzzSw){buzzSw=document.createElement('label');buzzSw.setAttribute('aria-hidden','true');buzzSw.style.cssText='position:fixed;left:-99px;top:0;width:1px;height:1px;overflow:hidden;opacity:0';
   const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;buzzSw.appendChild(i);document.body.appendChild(buzzSw)}buzzSw.click()}catch(e){}}
 function buzz(kind){if(buzzOn)vibe();beep(kind)}
-/* V8.4.0: idioma da app (o idiomas.js traduz os textos) */
+/* V8.4.1: idioma da app (o idiomas.js traduz os textos) */
 $$('#langs [data-lang]').forEach(b=>{b.classList.toggle('on',b.dataset.lang===(window.OFF_LANG||'pt'));b.onclick=()=>{if(b.dataset.lang!==(window.OFF_LANG||'pt'))window.OFF_setLang(b.dataset.lang)}});
 $('#iBuzz').addEventListener('change',e=>{buzzOn=e.target.checked;store.set(KBZ,buzzOn)});
 $('#iSnd').addEventListener('change',e=>{sndN=+e.target.value||0;store.set(KSN,sndN);beep('plus')});
@@ -2333,7 +2349,32 @@ let skId=null;
 function openPart(id){skId=id;const x=CAT.byId.get(String(id).toLowerCase())||[id,'',null],g=drawerOf(id);
  $('#spTitle').textContent=id;$('#spHead').innerHTML=`<div class="fph big">${skImg(id)}</div><div style="min-width:0"><b>${esc(id)}</b><small>${esc(x[1]||'')}</small>${x[2]!=null?`<small>${esc(catName(x[2]))}</small>`:''}<div style="margin-top:6px">${gBadge(g)}</div></div>`;
  spRender();show('#ovSp')}
-// V8.4.0: cada linha = uma cor e um estado: {cor, q, e:'novo'|'usado'|'mau'|'', pc: compra €/peça, pv: venda €/peça, nota} (tudo opcional)
+/* V8.4.1: escolher a cor numa lista própria (as cores do OFFcolours, se já foi aberto; senão as mais comuns), com procura */
+const SK_COLS0=[['Black','05131D'],['White','FFFFFF'],['Light Bluish Gray','A0A5A9'],['Dark Bluish Gray','6C6E68'],['Light Gray','9BA19D'],['Dark Gray','6D6E5C'],['Red','C91A09'],['Dark Red','720E0F'],
+ ['Blue','0055BF'],['Dark Blue','0A3463'],['Medium Blue','5A93DB'],['Bright Light Blue','9FC3E9'],['Medium Azure','36AEBF'],['Dark Azure','078BC9'],['Yellow','F2CD37'],['Bright Light Yellow','FFF03A'],
+ ['Orange','FE8A18'],['Bright Light Orange','F8BB3D'],['Dark Orange','A95500'],['Green','237841'],['Bright Green','4B9F4A'],['Dark Green','184632'],['Lime','BBE90B'],['Olive Green','9B9A5A'],['Sand Green','A0BCAC'],
+ ['Tan','E4CD9E'],['Dark Tan','958A73'],['Reddish Brown','582A12'],['Dark Brown','352100'],['Medium Nougat','AA7D55'],['Nougat','D09168'],['Light Nougat','F6D7B3'],['Bright Pink','E4ADC8'],['Dark Pink','C870A0'],
+ ['Magenta','923978'],['Medium Lavender','AC78BA'],['Lavender','E1D5ED'],['Dark Purple','3F3691'],['Coral','FF698F'],['Pearl Gold','AA7F2E'],['Flat Silver','898788'],['Chrome Silver','E0E0E0'],['Pearl Dark Gray','575857'],
+ ['Trans-Clear','FCFCFC'],['Trans-Black','635F52'],['Trans-Red','C91A09'],['Trans-Orange','F08F1C'],['Trans-Yellow','F5CD2F'],['Trans-Neon Green','F8F184'],['Trans-Green','84B68D'],['Trans-Light Blue','AEEFEC'],['Trans-Dark Blue','0020A0']];
+function skColorList(){const M=new Map(),add=(n,rgb)=>{n=String(n||'').trim();if(!n)return;const k=n.toLowerCase();if(!M.has(k))M.set(k,{n,rgb:/^[0-9a-f]{6}$/i.test(rgb||'')?'#'+rgb:''})};
+ const c=store.get('cores.list2',null);(c&&Array.isArray(c.v)?c.v:[]).forEach(x=>add(x.bl||x.name,x.rgb));
+ const b=store.get('rb-colors',null);(b&&Array.isArray(b.v)?b.v:[]).forEach(x=>add(x.name,x.rgb));
+ SK_COLS0.forEach(([n,r])=>add(n,r));
+ Object.values(stock.p).forEach(h=>(h&&h.c||[]).forEach(x=>add(x.cor,'')));
+ return [...M.values()].sort((a,b)=>a.n.localeCompare(b.n,'en'))}
+let colCb=null,colAll=[];
+function pickColor(cur,cb){colCb=cb;colAll=skColorList();$('#colQ').value='';colRender(cur);show('#ovCol');setTimeout(()=>$('#colQ').focus({preventScroll:true}),50)}
+function colRender(cur){const q=$('#colQ').value.trim().toLowerCase(),ws=q.split(/\s+/).filter(Boolean);
+ const L=colAll.filter(c=>ws.every(w=>c.n.toLowerCase().includes(w)));
+ const typed=$('#colQ').value.trim(),exact=L.some(c=>c.n.toLowerCase()===q);
+ $('#colList').innerHTML=(q?'':`<button type="button" class="colrow" data-col=""><i class="none"></i><span>Sem cor</span></button>`)
+  +L.map(c=>`<button type="button" class="colrow${cur&&c.n.toLowerCase()===String(cur).toLowerCase()?' on':''}" data-col="${esc(c.n)}" translate="no"><i${c.rgb?` style="background:${c.rgb}"`:' class="none"'}></i><span>${esc(c.n)}</span></button>`).join('')
+  +(typed&&!exact?`<button type="button" class="colrow" data-col="${esc(typed)}"><i class="none"></i><span><span>Usar</span> «<span translate="no">${esc(typed)}</span>»</span></button>`:'')
+  +(!L.length&&!typed?'<p class="hint">Nenhuma cor.</p>':'')}
+$('#colQ').addEventListener('input',()=>colRender(null));
+$('#colQ').addEventListener('keydown',e=>{if(e.key==='Enter'){const f=$('#colList .colrow');if(f)f.click()}});
+$('#colList').addEventListener('click',e=>{const b=e.target.closest('[data-col]');if(!b)return;const v=b.dataset.col;hide('#ovCol');if(colCb)colCb(v);colCb=null});
+// V8.4.1: cada linha = uma cor e um estado: {cor, q, e:'novo'|'usado'|'mau'|'', pc: compra €/peça, pv: venda €/peça, nota} (tudo opcional)
 const SK_EST={novo:'Novo',usado:'Usado',mau:'Mau estado'};
 const skNum=v=>{v=String(v??'').trim().replace(',','.');if(v==='')return '';const n=parseFloat(v);return isNaN(n)||n<0?'':Math.round(n*1000)/1000};
 const skPriceTxt=v=>v===''||v==null?'':String(v).replace('.',',');
@@ -2353,7 +2394,7 @@ function spRender(){const h=stock.p[skId];
  const L=h&&h.c||[];
  $('#spCols').innerHTML=L.map((c,i)=>{const rgb=skColorRgb(c.cor);
   return `<div class="skcol" data-i="${i}">
-   <div class="row"><label class="f">Cor<span class="skcor">${rgb?`<i style="background:${rgb}"></i>`:''}<input list="dlSkCores" value="${esc(c.cor||'')}" data-k="cor" placeholder="ex.: Red"></span></label>
+   <div class="row"><label class="f">Cor<button type="button" class="skcor" data-pick><i${rgb?` style="background:${rgb}"`:' class="none"'}></i><span translate="no">${c.cor?esc(c.cor):'<em>Escolher cor…</em>'}</span><b>▾</b></button></label>
     <label class="f">Estado<select data-k="e"><option value="">—</option>${Object.entries(SK_EST).map(([k,v])=>`<option value="${k}"${c.e===k?' selected':''}>${v}</option>`).join('')}</select></label></div>
    <label class="f">Quantidade<span class="skq"><button type="button" class="btn" data-q="-1" aria-label="Menos uma">−</button><input type="number" inputmode="numeric" min="0" value="${c.q??''}" data-k="q" placeholder="—"><button type="button" class="btn" data-q="1" aria-label="Mais uma">+</button></span></label>
    <div class="row"><label class="f">Compra (€ por peça)<input inputmode="decimal" value="${esc(skPriceTxt(c.pc))}" data-k="pc" placeholder="—"></label>
@@ -2364,7 +2405,7 @@ function spRender(){const h=stock.p[skId];
  $('#spTot').innerHTML=L.length>1?`<b>Total:</b> ${esc(skTotTxt(skTotals(L)))}`:'';$('#spTot').classList.toggle('hide',L.length<2)}
 $('#spToggle').onclick=async()=>{if(stock.p[skId]){if((stock.p[skId].c||[]).length&&!await ask('Já não tens esta peça?','As cores e quantidades registadas para esta peça também saem.','Tirar do stock'))return;delete stock.p[skId]}else stock.p[skId]={t:today(),c:[]};
  saveStock();spRender();render()};
-$('#spAddCol').onclick=()=>{const h=stock.p[skId];if(!h)return;h.c=h.c||[];h.c.push({cor:'',q:'',e:''});saveStock();spRender();const ins=$$('#spCols input[data-k=cor]');if(ins.length)ins[ins.length-1].focus()};
+$('#spAddCol').onclick=()=>{const h=stock.p[skId];if(!h)return;h.c=h.c||[];h.c.push({cor:'',q:'',e:''});saveStock();spRender();const i=h.c.length-1;pickColor('',v=>{const c=h.c[i];if(!c)return;c.cor=v;saveStock();spRender();render()})};
 $('#spCols').addEventListener('change',e=>{const r=e.target.closest('.skcol'),h=stock.p[skId];if(!r||!h)return;const c=h.c[+r.dataset.i];if(!c)return;const k=e.target.dataset.k;if(!k)return;
  if(k==='cor')c.cor=e.target.value.trim();
  if(k==='q')c.q=e.target.value===''?'':Math.max(0,Math.min(999,parseInt(e.target.value)||0));
@@ -2374,17 +2415,17 @@ $('#spCols').addEventListener('change',e=>{const r=e.target.closest('.skcol'),h=
  if(k==='q')e.target.value=c.q;
  saveStock();
  // sem redesenhar a janela (para não perder o campo seguinte onde se está a escrever): só a amostra de cor e os totais
- if(k==='cor'){const sw=r.querySelector('.skcor'),rgb=skColorRgb(c.cor);let i=sw.querySelector('i');if(rgb){if(!i){i=document.createElement('i');sw.prepend(i)}i.style.background=rgb}else if(i)i.remove()}
  r.querySelector('.sktl .meta').textContent=skTotTxt(skTotals([c]));
  const L=h.c;$('#spTot').innerHTML=L.length>1?`<b>Total:</b> ${esc(skTotTxt(skTotals(L)))}`:'';
  render()});
 $('#spCols').addEventListener('click',e=>{const r=e.target.closest('.skcol'),h=stock.p[skId];if(!r||!h)return;
+ const pk=e.target.closest('[data-pick]');if(pk){const c=h.c[+r.dataset.i];if(!c)return;pickColor(c.cor,v=>{c.cor=v;saveStock();spRender();render()});return}
  const qb=e.target.closest('[data-q]');if(qb){const c=h.c[+r.dataset.i];if(!c)return;const q=c.q===''||c.q==null?0:+c.q;if(q>=999)return;c.q=Math.max(0,q+(+qb.dataset.q));saveStock();spRender();render();return}
  if(!e.target.closest('[data-del]'))return;h.c.splice(+r.dataset.i,1);saveStock();spRender();render()});
 // lista de cores para escolher (a do OFFcolours, se já foi aberta); também se pode escrever à mão
 (()=>{const c=store.get('cores.list2',null),L=c&&Array.isArray(c.v)?c.v:[];$('#dlSkCores').innerHTML=[...new Set(L.map(x=>x.bl||x.name).filter(Boolean))].sort().map(n=>`<option value="${esc(n)}">`).join('')})();
 
-/* V8.4.0: juntar ao Armazém as peças de um set desmontado (inventário do Rebrickable, sem as peças em falta do set) */
+/* V8.4.1: juntar ao Armazém as peças de um set desmontado (inventário do Rebrickable, sem as peças em falta do set) */
 let lotList=null,lotUndo=null,lotSeq=0;
 // número da peça no Armazém (lista do BrickLink): o mesmo, um número alternativo conhecido, ou o que o Rebrickable diz ser o do BrickLink
 const skKeyFor=rb=>{const k=String(rb).toLowerCase();let x=CAT&&CAT.byId.get(k);if(x)return String(x[0]);
@@ -2418,8 +2459,10 @@ $('#lotGo').onclick=()=>{if(!lotList||!lotList.length)return;const e=$('#lotE').
 $('#lotUndo').onclick=()=>{if(!lotUndo)return;stock.p=JSON.parse(lotUndo);lotUndo=null;saveStock();render();$('#lotUndo').classList.add('hide');$('#lotMsg').className='msg';$('#lotMsg').textContent='Desfeito: o Armazém voltou a ficar como estava.'};
 /* gaveta: nome, categorias que lá estão, peças que tens nela */
 let skG=null;
-function openDrawer(g){skG=+g;$('#sgTitle').textContent='Gaveta '+skG;$('#sgName').value=stock.n[skG]||'';sgRender();show('#ovSg')}
-function sgRender(){const cs=drawerCats(skG);
+function sgCatsOpen(on){$('#sgCatsBox').classList.toggle('hide',!on);$('#sgCatsBtn').setAttribute('aria-expanded',on);$('#sgCatsBtn .arr').textContent=on?'▾':'▸'}
+function openDrawer(g){skG=+g;$('#sgTitle').textContent='Gaveta '+skG;$('#sgName').value=stock.n[skG]||'';sgCatsOpen(false);sgRender();show('#ovSg')}
+$('#sgCatsBtn').onclick=()=>sgCatsOpen($('#sgCatsBox').classList.contains('hide'));
+function sgRender(){const cs=drawerCats(skG);$('#sgCatsN').textContent=` (${cs.length})`;
  $('#sgCats').innerHTML=cs.map(i=>`<div class="frow sgcat"><span></span><div style="min-width:0"><b>${esc(catName(i))}</b><small>${catCount(i)}</small></div><button type="button" class="btn" data-out="${i}">Tirar</button></div>`).join('')||'<p class="hint">Esta gaveta ainda não tem categorias.</p>';
  const free=CAT.c.map((c,i)=>i).filter(i=>+stock.g[catKey(i)]!==skG);
  $('#sgAddSel').innerHTML='<option value="">Juntar uma categoria a esta gaveta…</option>'+free.map(i=>{const g=stock.g[catKey(i)];return `<option value="${i}">${esc(catName(i))}${g?' (agora na gaveta '+g+')':' (sem gaveta)'}</option>`}).join('');

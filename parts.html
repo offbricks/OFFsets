@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>OFFparts · OFFsets</title><script src="idiomas.js?v=8.4.0"></script>
+<title>OFFparts · OFFsets</title><script src="idiomas.js?v=8.4.1"></script>
 <meta name="theme-color" content="#d01012">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -191,14 +191,14 @@ footer .pw{margin-left:auto!important;margin-right:0!important}
 </main>
 
 <footer>
-  <span class="ver" id="ver">Versão V8.4.0</span>
+  <span class="ver" id="ver">Versão V8.4.1</span>
   <span class="pw">Powered by: <picture><source srcset="logo-offbricks-claro.png" media="(prefers-color-scheme: dark)"><img src="logo-offbricks.png" alt="OFFbricks"></picture></span>
 </footer>
 
 <dialog id="dlgHave">
   <h2 style="font-size:22px">Guardar no Armazém · <span id="hvTitle" translate="no"></span></h2>
   <p class="note" style="margin-top:4px">Tudo opcional. Se já tens esta peça na mesma cor e estado, a quantidade soma-se.</p>
-  <label for="hvCor">Cor</label><input id="hvCor" list="dlCores" autocomplete="off" placeholder="ex.: Red"><datalist id="dlCores"></datalist>
+  <label for="hvCor">Cor</label><select id="hvCor" translate="no"></select>
   <div class="hvrow"><div><label for="hvE">Estado</label><select id="hvE"><option value="">—</option><option value="novo">Novo</option><option value="usado">Usado</option><option value="mau">Mau estado</option></select></div>
   <div><label for="hvQ">Quantidade</label><div class="hvq"><button class="ghost" id="hvMinus" type="button" aria-label="Menos uma">−</button><input id="hvQ" type="number" inputmode="numeric" min="0"><button class="ghost" id="hvPlus" type="button" aria-label="Mais uma">+</button></div></div></div>
   <div class="hvrow"><div><label for="hvPc">Compra (€ por peça)</label><input id="hvPc" inputmode="decimal" placeholder="—"></div><div><label for="hvPv">Venda (€ por peça)</label><input id="hvPv" inputmode="decimal" placeholder="—"></div></div>
@@ -215,7 +215,7 @@ footer .pw{margin-left:auto!important;margin-right:0!important}
 
 <script>
 {
-const VER='V8.4.0';
+const VER='V8.4.1';
 const TEST=!!window.OFF_TEST; // versão de teste: reconhecimento simulado
 const BG='https://api.brickognize.com/predict/parts/';
 const $=id=>document.getElementById(id);
@@ -270,10 +270,19 @@ function saveHave(id,o){
   return ls.set('offsets.stock',stock);
 }
 const num=v=>{v=String(v??'').trim().replace(',','.');if(v==='')return '';const n=parseFloat(v);return isNaN(n)||n<0?'':Math.round(n*1000)/1000};
+const COLS0=[['Black','05131D'],['White','FFFFFF'],['Light Bluish Gray','A0A5A9'],['Dark Bluish Gray','6C6E68'],['Light Gray','9BA19D'],['Dark Gray','6D6E5C'],['Red','C91A09'],['Dark Red','720E0F'],
+ ['Blue','0055BF'],['Dark Blue','0A3463'],['Medium Blue','5A93DB'],['Bright Light Blue','9FC3E9'],['Medium Azure','36AEBF'],['Dark Azure','078BC9'],['Yellow','F2CD37'],['Bright Light Yellow','FFF03A'],
+ ['Orange','FE8A18'],['Bright Light Orange','F8BB3D'],['Dark Orange','A95500'],['Green','237841'],['Bright Green','4B9F4A'],['Dark Green','184632'],['Lime','BBE90B'],['Olive Green','9B9A5A'],['Sand Green','A0BCAC'],
+ ['Tan','E4CD9E'],['Dark Tan','958A73'],['Reddish Brown','582A12'],['Dark Brown','352100'],['Medium Nougat','AA7D55'],['Nougat','D09168'],['Light Nougat','F6D7B3'],['Bright Pink','E4ADC8'],['Dark Pink','C870A0'],
+ ['Magenta','923978'],['Medium Lavender','AC78BA'],['Lavender','E1D5ED'],['Dark Purple','3F3691'],['Coral','FF698F'],['Pearl Gold','AA7F2E'],['Flat Silver','898788'],['Chrome Silver','E0E0E0'],['Pearl Dark Gray','575857'],
+ ['Trans-Clear','FCFCFC'],['Trans-Black','635F52'],['Trans-Red','C91A09'],['Trans-Orange','F08F1C'],['Trans-Yellow','F5CD2F'],['Trans-Neon Green','F8F184'],['Trans-Green','84B68D'],['Trans-Light Blue','AEEFEC'],['Trans-Dark Blue','0020A0']].map(x=>x[0]);
 let haveP=null;
 function openHave(p){haveP=p;const c=p.cands[p.pick];
-  $('hvTitle').textContent=c.id;$('hvCor').value=p.col||'';$('hvQ').value=1;$('hvE').value=ls.get('parts.estado','usado');$('hvPc').value='';$('hvPv').value='';$('hvNota').value='';
-  $('dlCores').innerHTML=[...new Set([...p.cols.map(x=>x.name),...[...COLS.values()].map(x=>x.name)])].map(n=>`<option value="${esc(n)}">`).join('');
+  $('hvTitle').textContent=c.id;$('hvQ').value=1;$('hvE').value=ls.get('parts.estado','usado');$('hvPc').value='';$('hvPv').value='';$('hvNota').value='';
+  const rec=[...new Set(p.cols.map(x=>x.name))],all=[...new Set([...[...COLS.values()].map(x=>x.name),...COLS0])].filter(n=>!rec.includes(n)).sort((a,b)=>a.localeCompare(b,'en'));
+  $('hvCor').innerHTML=`<option value="">${esc(T('Sem cor'))}</option>`+(rec.length?`<optgroup label="${esc(T('Reconhecidas na foto'))}">${rec.map(n=>`<option>${esc(n)}</option>`).join('')}</optgroup>`:'')
+    +`<optgroup label="${esc(T('Todas as cores'))}">${all.map(n=>`<option>${esc(n)}</option>`).join('')}</optgroup>`;
+  $('hvCor').value=p.col||'';
   $('dlgHave').showModal()}
 $('hvMinus').addEventListener('click',()=>{$('hvQ').value=Math.max(0,(+$('hvQ').value||0)-1)});
 $('hvPlus').addEventListener('click',()=>{$('hvQ').value=Math.min(999,(+$('hvQ').value||0)+1)});
@@ -447,7 +456,7 @@ $('pieces').addEventListener('click',e=>{
 });
 $('clear').addEventListener('click',()=>{pieces.forEach(p=>p.url&&URL.revokeObjectURL(p.url));pieces=[];tagN=0;$('shot').hidden=true;status('');draw()});
 
-/* ---------- Set montado: identificar o set por uma foto (veio do OFFspares na V8.4.0) ---------- */
+/* ---------- Set montado: identificar o set por uma foto (veio do OFFspares na V8.4.1) ---------- */
 const mySets=(()=>{try{return (ls.get('offsets.sets',[])||[]).filter(s=>s&&s.dest!=='vend')}catch(e){return []}})();
 const normN=v=>{v=String(v||'').trim();return v&&!/-\d+$/.test(v)?v+'-1':v};
 const mineBadge=num=>{const n=mySets.filter(s=>normN(s.num)===normN(num)).length;return n?`<span class="mine">${n>1?'Tens '+n+' exemplares!':'Tens este set!'}</span>`:''};
