@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OFFsets – Coleção Lego</title><script src="idiomas.js?v=8.3.0"></script>
+<title>OFFsets – Coleção Lego</title><script src="idiomas.js?v=8.3.1"></script>
 <meta name="theme-color" content="#D01012">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -208,6 +208,10 @@ label.f .mpre input{border:0;border-radius:0;flex:1;min-width:0}
 #grid .mpc:not(.skc):not(.open) .mnm{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
 .mset{display:inline-flex;align-items:stretch;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--field)}
 .mset .fset{border:0;border-radius:0;background:transparent}
+/* V8.3.1: na lista "Faz falta em", a etiqueta vem preenchida: verde suave = set para venda, vermelho suave = coleção */
+.mset.col{background:rgba(208,16,18,.12);border-color:rgba(208,16,18,.35)}.mset.ven{background:rgba(35,140,70,.16);border-color:rgba(35,140,70,.45)}
+.mset .ok{background:var(--field)!important;border-left-color:inherit!important}
+.mleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mute);margin-top:6px}.mleg i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}.mleg .lv{background:rgba(35,140,70,.35)}.mleg .lc{background:rgba(208,16,18,.3)}
 .mset .ok{border:0;border-left:1px solid var(--line);background:#e3f4e8;color:#1d5e33;font-weight:800;min-width:40px;min-height:32px;font-size:15px}
 #lookMsg,#bsMsg{display:none!important}
 .toasts{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;gap:8px;width:min(440px,calc(100% - 28px));pointer-events:none}
@@ -274,6 +278,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 @media(max-width:560px){.bar .sp{display:none}.bar>div:nth-child(2){flex:1}#btnCfg{order:2}.hlinks{order:3;flex-basis:100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.hlinks .spbtn{grid-column:span 2;justify-content:center;padding:0 6px;font-size:14px;height:40px;white-space:nowrap;overflow:hidden}.hlinks .spbtn:nth-child(n+4){grid-column:span 3}.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.tab{padding:8px 10px;font-size:14px;white-space:nowrap}.row3{grid-template-columns:repeat(2,minmax(0,1fr))}.bar h1{font-size:25px}.stat b{font-size:19px}.fab{padding:12px 18px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-color-scheme:dark){.mset.col,.fset.c{background:rgba(230,60,60,.24);border-color:rgba(230,80,80,.5)}.mset.ven,.fset.v{background:rgba(60,180,100,.26);border-color:rgba(80,190,110,.55)}.mleg .lv{background:rgba(60,180,100,.55)}.mleg .lc{background:rgba(230,60,60,.5)}}
 </style>
 </head>
 <body>
@@ -654,7 +659,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V8.3.0';
+const VERSION='V8.3.1';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -795,7 +800,7 @@ const missAllN=()=>{let n=0;missAll().map.forEach(g=>n+=g.total);return n};
 const fromBtn=(g,f)=>{const sn=String(f.num||'').replace(/-1$/,'');
  const label=f.src==='loose'?(f.int?f.int+' · ':'')+f.fig:sn+(f.int?' - nº'+f.int:'')+(f.fig?' · '+f.fig:'');
  const open=f.src==='loose'?`data-fc="${esc(f.id)}"`:`data-id="${esc(f.id)}"`;
- return `<span class="mset"><button type="button" class="fset${f.dest==='ven'?' v':''}${f.fig?' ffig':''}" ${open}>${esc(label)}${f.n>1?' ×'+f.n:''}${f.src==='whole'?' <small>(falta inteira)</small>':''}</button><button type="button" class="ok" data-ok="${esc(f.id)}" data-k="${esc(g.k)}" data-src="${f.src}" data-mid="${esc(f.mid||'')}" aria-label="Peça encontrada">✓</button></span>`};
+ return `<span class="mset ${f.dest==='ven'?'ven':'col'}"><button type="button" class="fset${f.dest==='ven'?' v':''}${f.fig?' ffig':''}" ${open}>${esc(label)}${f.n>1?' ×'+f.n:''}${f.src==='whole'?' <small>(falta inteira)</small>':''}</button><button type="button" class="ok" data-ok="${esc(f.id)}" data-k="${esc(g.k)}" data-src="${f.src}" data-mid="${esc(f.mid||'')}" aria-label="Peça encontrada">✓</button></span>`};
 let missOpen=new Set(); // peças em falta abertas (a mostrar os sets onde fazem falta)
 // Onde ir buscar uma peça em caso de emergência: sets usados à venda (não vendidos) onde a peça foi confirmada no Gestor de peças
 // (com ✓ ou contada até ao fim = partsChecked; ou contada só em parte: as que tem = quantidade − as que faltam)
@@ -824,7 +829,7 @@ function renderMissAll(){
  $('#grid').innerHTML=list.map(g=>`<div class="fcard mpc${missOpen.has(g.k)?' open':''}" data-mk="${esc(g.k)}"><div class="mimg"><div class="fph">${partImg(g.img)}</div>${(gv=>gv?`<div class="mgav">Gaveta ${gv}</div>`:'')(CAT&&drawerOf(g.part))}</div><div style="flex:1;min-width:0">
   <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><h3>${esc(g.part)}</h3><span class="qtyb" style="color:var(--r)">×${g.total}</span></div>
   <div class="meta mnm">${esc(g.name||'')}</div><div class="meta mcl">${colorTxt(g)}</div>
-  <div class="mopen">${stockHit(g)}<div class="mdt">Faz falta em</div><div class="fsets">${g.from.map(f=>fromBtn(g,f)).join('')}</div>${donorsHTML(g,DON)}</div>
+  <div class="mopen">${stockHit(g)}<div class="mdt">Faz falta em</div><div class="fsets">${g.from.map(f=>fromBtn(g,f)).join('')}</div><div class="mleg"><span><i class="lv"></i>verde = para venda</span><span><i class="lc"></i>vermelho = coleção</span></div>${donorsHTML(g,DON)}</div>
  </div></div>`).join(''); // 3 linhas: referência e quantidade, descrição, cor; tocando na peça mostra os sets onde faz falta
  $$('#grid .fph img').forEach(i=>i.onerror=()=>{i.parentNode.innerHTML=PART});
  const e=$('#empty');
@@ -1779,7 +1784,7 @@ function vibe(){try{if(navigator.vibrate&&navigator.vibrate(45))return}catch(e){
  try{if(!buzzSw){buzzSw=document.createElement('label');buzzSw.setAttribute('aria-hidden','true');buzzSw.style.cssText='position:fixed;left:-99px;top:0;width:1px;height:1px;overflow:hidden;opacity:0';
   const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;buzzSw.appendChild(i);document.body.appendChild(buzzSw)}buzzSw.click()}catch(e){}}
 function buzz(kind){if(buzzOn)vibe();beep(kind)}
-/* V8.3.0: idioma da app (o idiomas.js traduz os textos) */
+/* V8.3.1: idioma da app (o idiomas.js traduz os textos) */
 $$('#langs [data-lang]').forEach(b=>{b.classList.toggle('on',b.dataset.lang===(window.OFF_LANG||'pt'));b.onclick=()=>{if(b.dataset.lang!==(window.OFF_LANG||'pt'))window.OFF_setLang(b.dataset.lang)}});
 $('#iBuzz').addEventListener('change',e=>{buzzOn=e.target.checked;store.set(KBZ,buzzOn)});
 $('#iSnd').addEventListener('change',e=>{sndN=+e.target.value||0;store.set(KSN,sndN);beep('plus')});

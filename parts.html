@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>OFFparts · OFFsets</title><script src="idiomas.js?v=8.3.0"></script>
+<title>OFFparts · OFFsets</title><script src="idiomas.js?v=8.3.1"></script>
 <meta name="theme-color" content="#d01012">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -123,14 +123,15 @@ footer .pw{margin-left:auto!important;margin-right:0!important}
 .links .sm{min-height:38px;padding:6px 11px;font-size:14px}
 .refrow{display:flex;align-items:center;gap:8px;margin-top:8px}.refrow img{width:48px;height:48px;object-fit:contain;background:#fff;border-radius:8px}
 @media(prefers-color-scheme:dark){.gbox.have{background:#1d3b25;color:#eef0f3}.gbox .ok{color:#7fdc98}}
-.mbox{margin-top:10px;padding:10px;border-radius:12px;background:#fde8e8;color:#5c0d0d}
-.mbox b{font:700 16px Fredoka,sans-serif;display:block}.mbox small{display:block;font-size:13px;margin-top:2px}
+.mbox{margin-top:10px;padding:10px;border-radius:12px;background:var(--card);border:2px solid #f0b8b8;color:var(--ink)}
+.mbox b{font:700 16px Fredoka,sans-serif;display:block;color:var(--red)}.mbox small{display:block;font-size:13px;margin-top:2px}
 .mbox.none{background:var(--box);color:var(--mut);font-size:13px;border:2px dashed var(--line)}
 .fsets{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.fset{display:inline-block;font:700 13px Fredoka,sans-serif;padding:5px 10px;border-radius:20px;background:#fff;color:#1b1d21;border:2px solid #e8b4b4}
-.fset.v{border-color:#2f7d4a}
+.fset{display:inline-block;font:700 13px Fredoka,sans-serif;padding:5px 10px;border-radius:20px;color:inherit;background:rgba(208,16,18,.12);border:1px solid rgba(208,16,18,.35)}
+.fset.v{background:rgba(35,140,70,.16);border-color:rgba(35,140,70,.45)}
+.mleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;margin-top:8px;opacity:.85}.mleg i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}.mleg .lv{background:rgba(35,140,70,.35)}.mleg .lc{background:rgba(208,16,18,.3)}
 .leg{margin-top:8px!important;opacity:.8}.leg .fset{padding:0;width:22px;height:12px;vertical-align:-1px}.ocol{margin-top:6px}.oth{margin-top:8px}.oth summary{cursor:pointer;font:600 14px Fredoka,sans-serif;min-height:32px;display:flex;align-items:center}.ocol .sub{color:inherit;opacity:.85}
-@media(prefers-color-scheme:dark){.mbox{background:#3a1a1c;color:#f6dada}.fset{background:#1b1e23;color:#eef0f3}}
+@media(prefers-color-scheme:dark){.mset.col,.fset.c{background:rgba(230,60,60,.24);border-color:rgba(230,80,80,.5)}.mset.ven,.fset.v{background:rgba(60,180,100,.26);border-color:rgba(80,190,110,.55)}.mleg .lv{background:rgba(60,180,100,.55)}.mleg .lc{background:rgba(230,60,60,.5)}}
 </style>
 </head>
 <body>
@@ -166,7 +167,7 @@ footer .pw{margin-left:auto!important;margin-right:0!important}
 </main>
 
 <footer>
-  <span class="ver" id="ver">Versão V8.3.0</span>
+  <span class="ver" id="ver">Versão V8.3.1</span>
   <span class="pw">Powered by: <picture><source srcset="logo-offbricks-claro.png" media="(prefers-color-scheme: dark)"><img src="logo-offbricks.png" alt="OFFbricks"></picture></span>
 </footer>
 
@@ -179,7 +180,7 @@ footer .pw{margin-left:auto!important;margin-right:0!important}
 
 <script>
 {
-const VER='V8.3.0';
+const VER='V8.3.1';
 const TEST=!!window.OFF_TEST; // versão de teste: reconhecimento simulado
 const BG='https://api.brickognize.com/predict/parts/';
 const $=id=>document.getElementById(id);
@@ -254,7 +255,7 @@ function missBox(id,col){
   const L=missAll().filter(m=>partIs(m.part,id));
   if(!L.length)return `<div class="mbox none">${esc(T('Esta peça não faz falta em nenhum set nem minifigura.'))}</div>`;
   const chip=m=>{const lab=(m.num?m.num+(m.int?' - nº'+m.int:''):(m.int?m.int:''))+(m.fig?(m.num||m.int?' · ':'')+m.fig:'');
-    return `<span class="fset${m.dest==='ven'?' v':''}" translate="no">${esc(lab||'?')}${m.n>1?' ×'+m.n:''}</span>`};
+    return `<span class="fset${m.dest==='ven'?' v':' c'}" translate="no">${esc(lab||'?')}${m.n>1?' ×'+m.n:''}</span>`};
   const same=L.filter(m=>colIs(m.color,col)),other=L.filter(m=>!colIs(m.color,col));
   const tot=same.reduce((t,m)=>t+m.n,0);
   let h=`<div class="mbox"><b>🔎 ${esc(T('Faz falta em'))}</b>`;
@@ -263,7 +264,7 @@ function missBox(id,col){
   if(other.length){const by=new Map();other.forEach(m=>{const k=m.color||'?';if(!by.has(k))by.set(k,[]);by.get(k).push(m)});
     const body=[...by].map(([c,ms])=>`<div class="ocol"><span class="sub" translate="no">${swatch(c)}${esc(c)}</span><div class="fsets">${ms.map(chip).join('')}</div></div>`).join('');
     h+=col?`<details class="oth"><summary>${esc(T('Noutras cores'))} (${other.length})</summary>${body}</details>`:`<small style="margin-top:8px">${esc(T('Em que cor:'))}</small>${body}`}
-  if(L.some(m=>m.dest==='ven'))h+=`<small class="leg"><span class="fset v"></span> ${esc(T('contorno verde: para venda'))}</small>`;
+  h+=`<div class="mleg"><span><i class="lv"></i>${esc(T('verde = para venda'))}</span><span><i class="lc"></i>${esc(T('vermelho = coleção'))}</span></div>`;
   return h+'</div>'}
 
 /* ---------- foto: separar várias peças (igual ao OFFspares) ---------- */

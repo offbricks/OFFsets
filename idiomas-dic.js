@@ -926,4 +926,6 @@ window.OFF_DIC={"(LEGO Alemanha). Mantive o valor que já estava escrito.":["(LE
 "Nesta cor não faz falta em nenhum set.":["In this colour it isn't missing from any set.","I denne farve mangler den ikke i noget sæt."],
 "Noutras cores":["In other colours","I andre farver"],
 "Em que cor:":["In which colour:","I hvilken farve:"],
-"contorno verde: para venda":["green outline: for sale","grøn kant: til salg"]};
+"contorno verde: para venda":["green outline: for sale","grøn kant: til salg"],
+"verde = para venda":["green = for sale","grøn = til salg"],
+"vermelho = coleção":["red = collection","rød = samling"]};
