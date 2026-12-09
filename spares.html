@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>OFFspares · OFFsets</title><script src="idiomas.js?v=8.3.1"></script>
+<title>OFFspares · OFFsets</title><script src="idiomas.js?v=8.3.2"></script>
 <meta name="theme-color" content="#d01012">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -46,7 +46,7 @@ input,select{width:100%;font:16px Nunito,sans-serif;padding:10px 12px;border:2px
 .pc .sub{font-size:13px;color:var(--mut)}
 .pc .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
 .pc .row>*{flex:1 1 150px}
-.seg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:4px;margin-top:18px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:4px;margin-top:18px}
 .seg button{background:none;min-height:44px;font-size:15px}
 .seg button[aria-selected=true]{background:var(--red);color:#fff}
 .srow{display:flex;gap:10px}.srow input{flex:1}
@@ -123,7 +123,6 @@ footer .pw{margin-left:auto!important;margin-right:0!important}
   <div class="status" id="keyWarn"></div>
   <div class="seg" role="tablist">
     <button role="tab" id="tabA" aria-selected="true">Que set é?</button>
-    <button role="tab" id="tabC" aria-selected="false">Set montado</button>
     <button role="tab" id="tabB" aria-selected="false">Peças extra de um set</button>
   </div>
   <div id="modeA">
@@ -152,22 +151,6 @@ footer .pw{margin-left:auto!important;margin-right:0!important}
   </section>
   </div>
 
-  <div id="modeC" hidden>
-    <div class="step"><span class="num">1</span><h2>Fotografa o set montado</h2></div>
-    <button class="go" id="mcPhoto">📷 Fotografar o set</button>
-    <div class="add" style="margin-top:10px"><button class="ghost" id="mcGal" style="grid-column:1/-1">🖼 Escolher imagem guardada</button></div>
-    <input type="file" id="mcFile" accept="image/*" capture="environment" hidden>
-    <input type="file" id="mcFileG" accept="image/*" hidden>
-    <p class="note">Fotografa o set inteiro, de frente ou um pouco de lado, com boa luz e fundo liso. Pode ter algumas peças em falta. A foto só diz <b>que set é</b>: para saber se está a 100%, valida as peças no Gestor de peças do OFFsets.</p>
-    <div class="shot" id="mcShot" hidden><img id="mcImg" alt="Foto do set" style="width:100%;max-height:320px;object-fit:contain;border-radius:12px;background:#fff"></div>
-    <div class="status" id="mcStatus" role="status" aria-live="polite"></div>
-    <section id="mcRes" hidden>
-      <div class="step"><span class="num">2</span><h2>Sets parecidos</h2></div>
-      <p class="note">O primeiro é o mais provável. Confirma pela imagem antes de escolher.</p>
-      <div class="sets" id="mcSets"></div>
-    </section>
-  </div>
-
   <div id="modeB" hidden>
     <div class="step"><span class="num">1</span><h2>Número do set</h2></div>
     <div class="srow"><input id="setIn" inputmode="text" placeholder="ex.: 42141 ou 10297-1" aria-label="Número do set"><button class="go" id="setGo" style="width:auto;min-height:48px;font-size:17px">Ver peças extra</button></div>
@@ -182,7 +165,7 @@ footer .pw{margin-left:auto!important;margin-right:0!important}
 </main>
 
 <footer>
-  <span class="ver" id="ver">Versão V8.3.1</span>
+  <span class="ver" id="ver">Versão V8.3.2</span>
   <span class="pw">Powered by: <picture><source srcset="logo-offbricks-claro.png" media="(prefers-color-scheme: dark)"><img src="logo-offbricks.png" alt="OFFbricks"></picture></span>
 </footer>
 
@@ -463,10 +446,10 @@ $('numIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('numOk').click()}
 /* ---------- Peças extra de um set ---------- */
 const BRICK='<div class="noimg"><svg viewBox="0 0 60 40" width="56"><rect x="4" y="12" width="52" height="24" rx="3" fill="#d01012"/><rect x="12" y="6" width="12" height="8" fill="#d01012"/><rect x="36" y="6" width="12" height="8" fill="#d01012"/></svg></div>';
 const DEMO_SPARES=[['3023','Plate 1 x 2','Black','05131D',1],['3024','Plate 1 x 1','Red','C91A09',2],['4073','Plate Round 1 x 1','Trans-Clear','FCFCFC',2],['3069b','Tile 1 x 2','Light Bluish Gray','A0A5A9',1],['98138','Tile Round 1 x 1','Yellow','F2CD37',2],['2412b','Grille 1 x 2','Dark Bluish Gray','6C6E68',1],['4274','Technic Pin 1/2','Light Bluish Gray','A0A5A9',1],['3794b','Plate 1 x 2 with 1 Stud','White','FFFFFF',1]];
-function setTab(b){if(!['A','B','C'].includes(b))b='A';['A','B','C'].forEach(x=>{$('mode'+x).hidden=x!==b;$('tab'+x).setAttribute('aria-selected',x===b)});ls.set('spares.tab',b)}
+function setTab(b){if(!['A','B'].includes(b))b='A';['A','B'].forEach(x=>{$('mode'+x).hidden=x!==b;$('tab'+x).setAttribute('aria-selected',x===b)});ls.set('spares.tab',b)}
 function resetA(){pieces.forEach(p=>p.url&&URL.revokeObjectURL(p.url));pieces=[];tagN=0;ranked=[];shown=0;
   $('shot').hidden=true;$('res').hidden=true;$('sets').innerHTML='';$('status').className='status';draw()}
-$('tabA').addEventListener('click',()=>{if(!busy)resetA();setTab('A')});$('tabC').addEventListener('click',()=>setTab('C'));$('tabB').addEventListener('click',()=>{setTab('B');$('setIn').focus()});
+$('tabA').addEventListener('click',()=>{if(!busy)resetA();setTab('A')});$('tabB').addEventListener('click',()=>{setTab('B');$('setIn').focus()});
 function setStatus(html,err){const s=$('setStatus');s.className=html?'status on'+(err?' err':''):'status';s.innerHTML=html||''}
 async function showSpares(){
   let n=$('setIn').value.trim().replace(/\s+/g,'');if(!n)return;
@@ -496,40 +479,6 @@ async function showSpares(){
 $('setGo').addEventListener('click',showSpares);
 $('setIn').addEventListener('keydown',e=>{if(e.key==='Enter')showSpares()});
 setTab(ls.get('spares.tab','A'));
-
-/* ---------- Set montado: identificar o set por uma foto (Brickognize) ---------- */
-const BGS='https://api.brickognize.com/predict/sets/';
-const DEMO_BUILT=[['60337-1','Express Passenger Train',.86],['60336-1','Freight Train',.41],['60197-1','Passenger Train',.22]];
-function mcStatus(html,err){const s=$('mcStatus');s.className=html?'status on'+(err?' err':''):'status';s.innerHTML=html||''}
-function builtCard(c){const n=normN(c.id),mine=mySets.some(s=>normN(s.num)===n),sn=n.replace(/-1$/,'');
-  return `<article class="set">${c.img?`<img src="${esc(c.img)}" alt="" loading="lazy">`:BRICK}<div>
-    <h3>${esc(sn)} · ${esc(c.name)}</h3>${mineBadge(n)}
-    <div class="meta">${Math.round((c.score||0)*100)}% de certeza</div>
-    <div class="links"><a class="offgo" href="./?set=${encodeURIComponent(n)}">${mine?'Abrir no OFFsets':'Adicionar ao OFFsets'}</a><a href="https://rebrickable.com/sets/${encodeURIComponent(n)}/" target="_blank" rel="noopener">Rebrickable</a><a href="https://www.bricklink.com/v2/catalog/catalogitem.page?S=${encodeURIComponent(n)}" target="_blank" rel="noopener">BrickLink</a></div>
-  </div></article>`}
-async function identifyBuilt(file){
-  if(!file)return;$('mcRes').hidden=true;$('mcSets').innerHTML='';
-  $('mcImg').src=URL.createObjectURL(file);$('mcShot').hidden=false;mcStatus('A identificar o set…');
-  try{
-    let list;
-    if(TEST){await sleep(900);list=DEMO_BUILT.map(d=>({id:d[0],name:d[1],img:'',score:d[2]}))}
-    else{
-      const img=await loadImg(file),cv=document.createElement('canvas'),k=Math.min(1,1600/Math.max(img.width,img.height)); // fotos grandes: reduzidas antes de enviar
-      cv.width=Math.round(img.width*k);cv.height=Math.round(img.height*k);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
-      const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.88));
-      const fd=new FormData();fd.append('query_image',blob,'set.jpg');
-      let r;try{r=await fetch(BGS,{method:'POST',body:fd})}catch(e){throw new Error('Sem ligação ao Brickognize (rede ou bloqueio do navegador).')}
-      if(!r.ok)throw new Error('O Brickognize respondeu com erro '+r.status+'.');
-      const j=await r.json();
-      list=(j.items||[]).filter(i=>!i.type||i.type==='set').map(i=>({id:String(i.id),name:i.name||'',img:i.img_url||'',score:+i.score||0}));
-    }
-    if(!list.length)throw new Error('Não reconheci o set. Tenta outra foto: o set inteiro, com boa luz e fundo liso.');
-    $('mcSets').innerHTML=list.slice(0,5).map(builtCard).join('');$('mcRes').hidden=false;
-    mcStatus(TEST?'Versão de teste: os sets são exemplos simulados. O reconhecimento real só funciona na versão do GitHub.':'');
-  }catch(e){mcStatus(esc(e.message),true)}
-}
-$('mcPhoto').addEventListener('click',()=>$('mcFile').click());$('mcGal').addEventListener('click',()=>$('mcFileG').click());
-['mcFile','mcFileG'].forEach(id=>$(id).addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];e.target.value='';identifyBuilt(f)}));
 
 /* ---------- Chave (vem do OFFsets) ---------- */
 function keyWarn(){const w=$('keyWarn');if(TEST){w.className='status on';w.innerHTML='<strong>Versão de teste.</strong> A separação das peças na foto é real; a identificação das peças e os sets são exemplos simulados, porque aqui a app não pode contactar o Brickognize nem o Rebrickable.';return}if(key){w.className='status'}else{w.className='status on err';w.innerHTML='Para procurar sets precisas da chave da API do Rebrickable. Põe-na nas <a href="./">Definições do OFFsets</a> (roda dentada).'}}

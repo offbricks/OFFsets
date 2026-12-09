@@ -473,6 +473,10 @@ As escolhas ficam guardadas para a vez seguinte.
 ## V8.0.9
 - Correção: as pernas das minifiguras (ex.: 970c00, com ou sem impressão) iam para a gaveta 98 porque eram confundidas com a peça 970 (só as ancas, que é uma Body Part). Agora as famílias de números das pernas e dos troncos (970, 973, 3815… — lista "x" no pecas.json, tirada do catálogo do BrickLink) nunca usam outra peça da família para ganhar gaveta. As peças dessas famílias que estão mesmo na lista (ex.: 970 ancas) continuam na sua gaveta.
 
+## V8.3.2
+
+- O separador "Set montado" (identificar um set montado pela foto) passou do OFFspares para o OFFparts. O OFFparts tem agora dois separadores no topo: "Peça" e "Set montado". O OFFspares fica com "Que set é?" e "Peças extra de um set".
+
 ## V8.3.1
 
 - Na lista "Faz falta em" (separador Peças em falta e OFFparts), as etiquetas dos sets vêm preenchidas com uma cor suave e translúcida: verde = set para venda, vermelho = coleção. Por baixo há a legenda "verde = para venda · vermelho = coleção".

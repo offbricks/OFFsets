@@ -96,9 +96,9 @@ O **Armazém** é o teu stock de peças soltas, arrumado em gavetas numeradas.
 2. Toca em **Partilhar** ou **Copiar link** e envia por WhatsApp, Messenger ou outra rede. Se o link for muito grande, escolhe um tema ou usa **Descarregar ficheiro HTML**.
 3. Quem abre o link vê só esses sets, no idioma do telefone dele, e pode tocar em **Tenho interesse** para te escrever no WhatsApp.
 
-**OFFspares** é o detetive de sets: tira uma foto às peças que sobraram e descobre de que set vieram. Também reconhece um set montado pela foto e mostra as peças extra de um set.
+**OFFspares** é o detetive de sets: tira uma foto às peças que sobraram e descobre de que set vieram. Também mostra as peças extra de um set.
 
-**OFFparts** identifica uma peça pela foto, como o Brickognize. Fotografa uma peça (ou várias, com **Várias peças na mesma foto**) ou escreve o número. A app diz a referência BrickLink, o nome, a cor e a gaveta do Armazém: se já tens a peça, diz que está nessa gaveta e as cores que registaste; se não tens, diz em que gaveta se guardaria. Se a peça faz falta em sets ou minifiguras teus, mostra logo **Faz falta em**, com o número do set e o número interno: primeiro os da cor escolhida e, fechados, os das outras cores. Com **＋ Guardar no Armazém** registas logo a peça, na cor escolhida.
+**OFFparts** identifica uma peça pela foto, como o Brickognize. Fotografa uma peça (ou várias, com **Várias peças na mesma foto**) ou escreve o número. A app diz a referência BrickLink, o nome, a cor e a gaveta do Armazém: se já tens a peça, diz que está nessa gaveta e as cores que registaste; se não tens, diz em que gaveta se guardaria. Se a peça faz falta em sets ou minifiguras teus, mostra logo **Faz falta em**, com o número do set e o número interno: primeiro os da cor escolhida e, fechados, os das outras cores. Com **＋ Guardar no Armazém** registas logo a peça, na cor escolhida. No separador **Set montado**, fotografa um set montado (pode ter algumas peças em falta) e a app sugere até 5 sets parecidos, com a certeza e se já o tens.
 
 **OFFcolours** tem todas as cores LEGO, com o nome BrickLink, o nome LEGO, o nome em português e o código. Toca numa cor para copiar o código, ou usa **Identificar cor** para saber a cor de uma peça pela câmara.
 
