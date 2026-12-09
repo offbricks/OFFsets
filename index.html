@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OFFsets – Coleção Lego</title><script src="idiomas.js?v=8.4.4"></script>
+<title>OFFsets – Coleção Lego</title><script src="idiomas.js?v=8.4.5"></script>
 <meta name="theme-color" content="#D01012">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -208,7 +208,7 @@ label.f .mpre input{border:0;border-radius:0;flex:1;min-width:0}
 #grid .mpc:not(.skc):not(.open) .mnm{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
 .mset{display:inline-flex;align-items:stretch;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--field)}
 .mset .fset{border:0;border-radius:0;background:transparent}
-/* V8.4.4: na lista "Faz falta em", a etiqueta vem preenchida: verde suave = set para venda, vermelho suave = coleção */
+/* V8.4.5: na lista "Faz falta em", a etiqueta vem preenchida: verde suave = set para venda, vermelho suave = coleção */
 .mset.col{background:rgba(208,16,18,.22);border-color:rgba(208,16,18,.55)}.mset.ven{background:rgba(35,140,70,.28);border-color:rgba(35,140,70,.65)}
 .mset .ok{background:var(--field)!important;border-left-color:inherit!important}
 .mleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mute);margin-top:6px}.mleg i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}.mleg .lv{background:rgba(35,140,70,.5)}.mleg .lc{background:rgba(208,16,18,.42)}
@@ -663,7 +663,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 <div class="ov" id="ovLot" role="dialog" aria-modal="true" aria-labelledby="lotTitle">
  <div class="dlg">
   <h2><span id="lotTitle">Juntar as peças de um set desmontado</span><span style="flex:1"></span><button type="button" class="ibtn" data-close aria-label="Fechar">✕</button></h2>
-  <p class="hint" style="margin-top:0">Escreve o número do set. Se tiveres mais do que um, escolhe qual. As peças dele entram no Armazém, já com cor e quantidade, sem as que lhe faltam. As minifiguras não entram. O set continua na tua lista.</p>
+  <p class="hint" style="margin-top:0">Escreve o número do set. Se tiveres mais do que um, escolhe qual. As peças dele entram no Armazém, já com cor e quantidade, sem as que lhe faltam. O set sai da tua lista e as minifiguras passam a soltas.</p>
   <label class="f">Número do set<input id="lotNum" type="search" autocomplete="off" placeholder="ex.: 10497" enterkeyhint="search"></label>
   <div id="lotPick" class="clist" style="margin:8px 0 10px"></div>
   <div class="row"><label class="f">Estado das peças<select id="lotE"><option value="">—</option><option value="novo">Novo</option><option value="usado">Usado</option><option value="mau">Mau estado</option></select></label>
@@ -693,7 +693,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V8.4.4';
+const VERSION='V8.4.5';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -1632,6 +1632,25 @@ function copiesBox(){
  $('#copiesL').innerHTML=list.map(s=>`<button type="button" data-id="${esc(s.id)}" class="${s.id===me?'me':''}"><span>${destTxt(s)} · ${EST[estOf(s)]}${s.int?' · '+esc(String(s.num).replace(/-1$/,''))+' - nº'+esc(s.int):''}${s.id===me?' (esta ficha)':''}</span><b>${eur(s.dest==='vend'?s.sale:s.val)}</b></button>`).join('');
 }
 $('#copiesL').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b||b.dataset.id===editId)return;if(locked){openSet(b.dataset.id);return}const o=saveForm();if(o)openSet(b.dataset.id)});
+// tira um set da lista; com keepFigs as minifiguras que lá estavam passam a soltas, com os dados todos.
+// Devolve quantas ficaram soltas e uma função para pôr tudo como estava (o set volta ao mesmo sítio).
+function removeSet(s,keepFigs){
+ const sid=s.id,keys=Object.keys(figData).filter(k=>k.includes('@'+sid+'#'));
+ let kept=0;const before={...figData};
+ if(keepFigs){
+  (s.minifigs||[]).forEach(m=>{const q=+m.qty||1,mi=Math.min(q,+m.missing||0);
+   for(let k=1;k<=q-mi;k++){const key=`${m.id}@${sid}#${k}`,d=figData[key]||{};let n=2;while(figData[m.id+'~'+n])n++;
+    figData[m.id+'~'+n]={...d,loose:true,ref:m.id,name:d.name||m.name||m.id,img:d.img||m.img||'',dest:d.dest&&d.dest!=='vend'?d.dest:(s.dest==='ven'?'ven':'col'),estado:d.estado||estOf(s),
+     theme:d.theme||s.theme||'',sub:d.sub||s.sub||'',year:d.year||s.year||null,int:'',fromNo:'',notes:d.notes||'',created:Date.now()};kept++}});
+ }
+ const oldFigs={};keys.forEach(k=>oldFigs[k]=figData[k]);const newFigs=Object.keys(figData).filter(k=>!(k in before));
+ keys.forEach(k=>delete figData[k]); // nada fica esquecido na memória (os registos de vendas antigas ficam)
+ const pos=sets.indexOf(s);
+ saveFigs();sets=sets.filter(x=>x.id!==sid);save();
+ const undo=()=>{if(sets.some(x=>x.id===sid))return false;
+  newFigs.forEach(k=>delete figData[k]);Object.assign(figData,oldFigs);
+  sets.splice(Math.min(pos,sets.length),0,s);saveFigs();save();render();return true};
+ return {kept,undo}}
 $('#btnDel').onclick=async()=>{
  const sid=editId,s=sets.find(x=>x.id===sid);if(!s)return;
  const keys=Object.keys(figData).filter(k=>k.includes('@'+sid+'#')),withData=keys.filter(k=>Object.keys(figData[k]||{}).length);
@@ -1642,21 +1661,8 @@ $('#btnDel').onclick=async()=>{
  if(!r)return;
  if(r===true&&withData.length){ // apagar tudo: segunda confirmação, a escrever APAGAR
   if(!await ask('Apagar mesmo tudo?',`${T('O set')} ${sn} ${T(`e as fichas de ${withData.length} minifigura${withData.length>1?'s':''}`)} ${T('(preços, estrelas, localização…) vão ser apagadas. Só dá para anular logo a seguir. Para confirmar, escreve APAGAR.')}`,'Apagar tudo',null,'APAGAR'))return}
- let kept=0;const before={...figData};
- if(r==='alt'){ // as minifiguras que estavam no set passam a soltas, com os dados todos
-  (s.minifigs||[]).forEach(m=>{const q=+m.qty||1,mi=Math.min(q,+m.missing||0);
-   for(let k=1;k<=q-mi;k++){const key=`${m.id}@${sid}#${k}`,d=figData[key]||{};let n=2;while(figData[m.id+'~'+n])n++;
-    figData[m.id+'~'+n]={...d,loose:true,ref:m.id,name:d.name||m.name||m.id,img:d.img||m.img||'',dest:d.dest&&d.dest!=='vend'?d.dest:(s.dest==='ven'?'ven':'col'),estado:d.estado||estOf(s),
-     theme:d.theme||s.theme||'',sub:d.sub||s.sub||'',year:d.year||s.year||null,int:'',fromNo:'',notes:d.notes||'',created:Date.now()};kept++}});
- }
- const oldFigs={};keys.forEach(k=>oldFigs[k]=figData[k]);const newFigs=Object.keys(figData).filter(k=>!(k in before));
- keys.forEach(k=>delete figData[k]); // nada fica esquecido na memória (os registos de vendas antigas ficam)
- const pos=sets.indexOf(s);
- saveFigs();sets=sets.filter(x=>x.id!==sid);save();hide('#ovSet');render();
- undoToast(()=>{ // «Anular o "Eliminar"»: o set volta ao mesmo sítio, com as fichas das minifiguras
-  if(sets.some(x=>x.id===sid))return;
-  newFigs.forEach(k=>delete figData[k]);Object.assign(figData,oldFigs);
-  sets.splice(Math.min(pos,sets.length),0,s);saveFigs();save();render();flash('O set voltou.','ok')});
+ const {kept,undo}=removeSet(s,r==='alt');hide('#ovSet');render();
+ undoToast(()=>{if(undo())flash('O set voltou.','ok')}); // «Anular o "Eliminar"»
  if(kept)flash(`Set apagado. ${kept} minifigura${kept>1?'s ficaram soltas':' ficou solta'}. Se ${kept>1?'as':'a'} puseres à venda, dá-lhe${kept>1?'s':''} um nº M.`,'ok');
 };
 
@@ -1829,7 +1835,7 @@ function vibe(){try{if(navigator.vibrate&&navigator.vibrate(45))return}catch(e){
  try{if(!buzzSw){buzzSw=document.createElement('label');buzzSw.setAttribute('aria-hidden','true');buzzSw.style.cssText='position:fixed;left:-99px;top:0;width:1px;height:1px;overflow:hidden;opacity:0';
   const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;buzzSw.appendChild(i);document.body.appendChild(buzzSw)}buzzSw.click()}catch(e){}}
 function buzz(kind){if(buzzOn)vibe();beep(kind)}
-/* V8.4.4: idioma da app (o idiomas.js traduz os textos) */
+/* V8.4.5: idioma da app (o idiomas.js traduz os textos) */
 $$('#langs [data-lang]').forEach(b=>{b.classList.toggle('on',b.dataset.lang===(window.OFF_LANG||'pt'));b.onclick=()=>{if(b.dataset.lang!==(window.OFF_LANG||'pt'))window.OFF_setLang(b.dataset.lang)}});
 $('#iBuzz').addEventListener('change',e=>{buzzOn=e.target.checked;store.set(KBZ,buzzOn)});
 $('#iSnd').addEventListener('change',e=>{sndN=+e.target.value||0;store.set(KSN,sndN);beep('plus')});
@@ -2361,7 +2367,7 @@ let skId=null;
 function openPart(id){skId=id;const x=CAT.byId.get(String(id).toLowerCase())||[id,'',null],g=drawerOf(id);
  $('#spTitle').textContent=id;$('#spHead').innerHTML=`<div class="fph big">${skImg(id)}</div><div style="min-width:0"><b>${esc(id)}</b><small>${esc(x[1]||'')}</small>${x[2]!=null?`<small>${esc(catName(x[2]))}</small>`:''}<div style="margin-top:6px">${gBadge(g)}</div></div>`;
  spRender();show('#ovSp')}
-/* V8.4.4: escolher a cor numa lista própria (as cores do OFFcolours, se já foi aberto; senão as mais comuns), com procura */
+/* V8.4.5: escolher a cor numa lista própria (as cores do OFFcolours, se já foi aberto; senão as mais comuns), com procura */
 const SK_COLS0=[['Black','05131D'],['White','FFFFFF'],['Light Bluish Gray','A0A5A9'],['Dark Bluish Gray','6C6E68'],['Light Gray','9BA19D'],['Dark Gray','6D6E5C'],['Red','C91A09'],['Dark Red','720E0F'],
  ['Blue','0055BF'],['Dark Blue','0A3463'],['Medium Blue','5A93DB'],['Bright Light Blue','9FC3E9'],['Medium Azure','36AEBF'],['Dark Azure','078BC9'],['Yellow','F2CD37'],['Bright Light Yellow','FFF03A'],
  ['Orange','FE8A18'],['Bright Light Orange','F8BB3D'],['Dark Orange','A95500'],['Green','237841'],['Bright Green','4B9F4A'],['Dark Green','184632'],['Lime','BBE90B'],['Olive Green','9B9A5A'],['Sand Green','A0BCAC'],
@@ -2386,7 +2392,7 @@ function colRender(cur){const q=$('#colQ').value.trim().toLowerCase(),ws=q.split
 $('#colQ').addEventListener('input',()=>colRender(null));
 $('#colQ').addEventListener('keydown',e=>{if(e.key==='Enter'){const f=$('#colList .colrow');if(f)f.click()}});
 $('#colList').addEventListener('click',e=>{const b=e.target.closest('[data-col]');if(!b)return;const v=b.dataset.col;hide('#ovCol');if(colCb)colCb(v);colCb=null});
-// V8.4.4: cada linha = uma cor e um estado: {cor, q, e:'novo'|'usado'|'mau'|'', pc: compra €/peça, pv: venda €/peça, nota} (tudo opcional)
+// V8.4.5: cada linha = uma cor e um estado: {cor, q, e:'novo'|'usado'|'mau'|'', pc: compra €/peça, pv: venda €/peça, nota} (tudo opcional)
 const SK_EST={novo:'Novo',usado:'Usado',mau:'Mau estado'};
 const skNum=v=>{v=String(v??'').trim().replace(',','.');if(v==='')return '';const n=parseFloat(v);return isNaN(n)||n<0?'':Math.round(n*1000)/1000};
 const skPriceTxt=v=>v===''||v==null?'':String(v).replace('.',',');
@@ -2437,7 +2443,7 @@ $('#spCols').addEventListener('click',e=>{const r=e.target.closest('.skcol'),h=s
 // lista de cores para escolher (a do OFFcolours, se já foi aberta); também se pode escrever à mão
 (()=>{const c=store.get('cores.list2',null),L=c&&Array.isArray(c.v)?c.v:[];$('#dlSkCores').innerHTML=[...new Set(L.map(x=>x.bl||x.name).filter(Boolean))].sort().map(n=>`<option value="${esc(n)}">`).join('')})();
 
-/* V8.4.4: juntar ao Armazém as peças de um set desmontado (inventário do Rebrickable, sem as peças em falta do set) */
+/* V8.4.5: juntar ao Armazém as peças de um set desmontado (inventário do Rebrickable, sem as peças em falta do set) */
 let lotList=null,lotUndo=null,lotSeq=0;
 // número da peça no Armazém (lista do BrickLink): o mesmo, um número alternativo conhecido, ou o que o Rebrickable diz ser o do BrickLink
 const skKeyFor=rb=>{const k=String(rb).toLowerCase();let x=CAT&&CAT.byId.get(k);if(x)return String(x[0]);
@@ -2473,14 +2479,17 @@ $('#lotNum').addEventListener('input',()=>lotFind(false));$('#lotNum').addEventL
 $('#lotNum').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();lotFind(true)}});
 $('#lotPick').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b||b.dataset.id===lotSid)return;const prev=lotSid;lotSid=b.dataset.id;lotFind(true,prev)});$('#lotSp').addEventListener('change',lotPreview);
 $('#skLotBtn').onclick=openLot;
-$('#lotGo').onclick=()=>{if(!lotList||!lotList.length)return;const e=$('#lotE').value;store.set('offsets.lotE',e);
- lotUndo=JSON.stringify(stock.p);let n=0;
+$('#lotGo').onclick=()=>{if(!lotList||!lotList.length)return;const s=sets.find(x=>x.id===lotSid);if(!s)return;const e=$('#lotE').value;store.set('offsets.lotE',e);
+ const stockBefore=JSON.stringify(stock.p);let n=0;
  lotList.forEach(p=>{const id=skKeyFor(p.part),h=stock.p[id]||(stock.p[id]={t:today(),c:[]});h.c=h.c||[];
   const c=h.c.find(x=>String(x.cor||'').toLowerCase()===String(p.color||'').toLowerCase()&&(x.e||'')===e);
   if(c){const a=c.q===''||c.q==null?0:+c.q;c.q=a>=999?999:Math.min(999,a+p.q)}else{const o={cor:p.color||'',q:Math.min(999,p.q)};if(e)o.e=e;h.c.push(o)}n+=p.q});
- saveStock();render();lotList=null;$('#lotGo').disabled=true;
- $('#lotMsg').className='msg ok';$('#lotMsg').textContent=`✓ Entraram ${n} peça${n!==1?'s':''} no Armazém.`;$('#lotUndo').classList.remove('hide')};
-$('#lotUndo').onclick=()=>{if(!lotUndo)return;stock.p=JSON.parse(lotUndo);lotUndo=null;saveStock();render();$('#lotUndo').classList.add('hide');$('#lotMsg').className='msg';$('#lotMsg').textContent='Desfeito: o Armazém voltou a ficar como estava.'};
+ saveStock();
+ const sn=String(s.num||'').replace(/-1$/,'')+(s.int?' - nº'+s.int:''),{kept,undo}=removeSet(s,true); // o set desmontado deixa de existir
+ lotUndo=()=>{stock.p=JSON.parse(stockBefore);saveStock();undo();render()};
+ render();lotList=null;lotSid='';$('#lotGo').disabled=true;$('#lotPick').innerHTML='';
+ $('#lotMsg').className='msg ok';$('#lotMsg').textContent=T(`✓ Entraram ${n} peça${n!==1?'s':''} no Armazém.`)+` ${T('O set')} ${sn} ${T('saiu da lista.')}`+(kept?` ${T(`${kept} minifigura${kept>1?'s passaram':' passou'} a solta${kept>1?'s':''}.`)}`:'');$('#lotUndo').classList.remove('hide')};
+$('#lotUndo').onclick=()=>{if(!lotUndo)return;lotUndo();lotUndo=null;$('#lotUndo').classList.add('hide');$('#lotMsg').className='msg';$('#lotMsg').textContent='Desfeito: o set voltou e o Armazém ficou como estava.'};
 /* gaveta: nome, categorias que lá estão, peças que tens nela */
 let skG=null;
 function sgCatsOpen(on){$('#sgCatsBox').classList.toggle('hide',!on);$('#sgCatsBtn').setAttribute('aria-expanded',on);$('#sgCatsBtn .arr').textContent=on?'▾':'▸'}

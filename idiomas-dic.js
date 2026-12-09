@@ -959,6 +959,7 @@ window.OFF_DIC={"(LEGO Alemanha). Mantive o valor que já estava escrito.":["(LE
 "Juntar as peças de um set desmontado":["Add the parts of a dismantled set","Tilføj klodserne fra et adskilt sæt"],
 "Escolhe um set teu. As peças dele entram no Armazém, já com cor e quantidade, sem as que lhe faltam. As minifiguras não entram. O set continua na tua lista.":["Choose one of your sets. Its parts go into Storage with colour and quantity, without the ones it's missing. Minifigures are not included. The set stays in your list.","Vælg et af dine sæt. Dets klodser kommer på Lager med farve og antal, uden dem der mangler. Minifigurer kommer ikke med. Sættet bliver på din liste."],
 "Escreve o número do set. Se tiveres mais do que um, escolhe qual. As peças dele entram no Armazém, já com cor e quantidade, sem as que lhe faltam. As minifiguras não entram. O set continua na tua lista.":["Type the set number. If you have more than one, choose which. Its parts go into Storage with colour and quantity, without the ones it's missing. Minifigures are not included. The set stays in your list.","Skriv sætnummeret. Har du mere end ét, vælger du hvilket. Dets klodser kommer på Lager med farve og antal, uden dem der mangler. Minifigurer kommer ikke med. Sættet bliver på din liste."],
+"Escreve o número do set. Se tiveres mais do que um, escolhe qual. As peças dele entram no Armazém, já com cor e quantidade, sem as que lhe faltam. O set sai da tua lista e as minifiguras passam a soltas.":["Type the set number. If you have more than one, choose which. Its parts go into Storage with colour and quantity, without the ones it's missing. The set leaves your list and its minifigures become loose ones.","Skriv sætnummeret. Har du mere end ét, vælger du hvilket. Dets klodser kommer på Lager med farve og antal, uden dem der mangler. Sættet forsvinder fra din liste, og minifigurerne bliver løse."],
 "Escolhe o set…":["Choose the set…","Vælg sættet…"],
 "Estado das peças":["Condition of the parts","Klodsernes stand"],
 "Incluir as peças extra":["Include the extra parts","Medtag ekstraklodserne"],
@@ -990,4 +991,8 @@ window.OFF_DIC={"(LEGO Alemanha). Mantive o valor que já estava escrito.":["(LE
 "ex.: {n}":["e.g. {n}","fx {n}"],
 "{n} sets com este número. Escolhe qual:":["{n} sets with this number. Choose which:","{n} sæt med dette nummer. Vælg hvilket:"],
 "Não tens nenhum set com este número (os vendidos não contam).":["You have no set with this number (sold ones don't count).","Du har intet sæt med dette nummer (solgte tæller ikke)."],
-"tem peças em falta":["has missing parts","mangler klodser"]};
+"tem peças em falta":["has missing parts","mangler klodser"],
+"saiu da lista.":["left the list.","er fjernet fra listen."],
+"{n} minifigura passou a solta.":["{n} minifigure became loose.","{n} minifigur blev løs."],
+"{n} minifiguras passaram a soltas.":["{n} minifigures became loose.","{n} minifigurer blev løse."],
+"Desfeito: o set voltou e o Armazém ficou como estava.":["Undone: the set is back and Storage is as it was.","Fortrudt: sættet er tilbage, og Lager er som før."]};

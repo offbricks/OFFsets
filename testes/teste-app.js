@@ -75,7 +75,14 @@ const INV_FIG=[row('3626c','Minifig Head',14,'Yellow',1),row('973c01','Torso',4,
   await p.fill('#lotNum',num);await p.waitForTimeout(300);const opts=await p.$$('#lotPick button[data-id]');
   console.log('Set desmontado: número',num,'→',opts.length,'set(s) para escolher');if(!opts.length)erros.push('['+passo+'] o número '+num+' não mostrou nenhum set');
   if(opts.length){await opts[opts.length-1].click();await p.waitForTimeout(1500)}
-  console.log('Set desmontado:',await txt('#lotMsg'));await fechar()}else erros.push('['+passo+'] falta o botão');
+  console.log('Set desmontado:',await txt('#lotMsg'));
+  // juntar: o set sai da lista e as minifiguras ficam soltas; Desfazer põe tudo como estava
+  const conta=()=>p.evaluate(()=>[JSON.parse(localStorage.getItem('offsets.sets')).length,localStorage.getItem('offsets.figs').length,JSON.stringify(JSON.parse(localStorage.getItem('offsets.stock')).p).length].join('/'));
+  const c0=await conta();
+  if(!(await p.$eval('#lotGo',e=>e.disabled))){await p.click('#lotGo');await p.waitForTimeout(400);const c1=await conta();console.log('Set desmontado, juntar:',await txt('#lotMsg'));
+   if(c1===c0)erros.push('['+passo+'] juntar não mudou nada');
+   await p.click('#lotUndo');await p.waitForTimeout(400);const c2=await conta();if(c2!==c0)erros.push('['+passo+'] Desfazer não pôs tudo como estava ('+c0+' → '+c2+')')}
+  await fechar()}else erros.push('['+passo+'] falta o botão');
  // definições
  passo='definições';const cfg=await p.$('#btnCfg,#btnSettings,[aria-label*="Defini"]');if(cfg){await cfg.click().catch(()=>{});await p.waitForTimeout(300);await fechar()}
  // voltar a abrir a app (os dados gravados continuam a abrir?)
