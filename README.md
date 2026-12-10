@@ -608,3 +608,6 @@ As escolhas ficam guardadas para a vez seguinte.
 
 ## V8.5.7
 - OFFspares: na lista "Sets com estas peças", tocar num set (fora dos botões Rebrickable/BrickLink/Brickset) mostra a imagem do set em grande, com o número e o nome. Tocar em qualquer sítio fecha.
+
+## V8.5.8
+- Fundo de todas as páginas: nova linha em letra pequena, entre a versão e o logótipo OFFbricks: "© 2026 Brickognize" e "LEGO is a trademark of the LEGO Group, which does not sponsor, authorize, or endorse this web site" (não é traduzida). Também no catálogo partilhado, nas Instruções e na lista de peças.
