@@ -54,9 +54,9 @@ for(let i=0;i<120;i++){const id=chance(.8)?'fig-'+String(int(1,4000)).padStart(6
 const someSetFig=sets.find(s=>s.minifigs&&s.minifigs.length&&s.dest!=='vend');
 if(someSetFig){const m=someSetFig.minifigs[0];figs[m.id]={name:'ficha antiga',int:'M900',notes:'antiga'}}
 // stock de peças
-const stock={g:{},n:{},p:{},size:120}; // número de gavetas mudado (V7.8.5)
+const stock={g:{},n:{},p:{},size:120,k:[{t:'',n:100},{t:'Caixa',n:15},{t:'Prateleira',n:3},{t:'Saco',n:2}]}; // número de gavetas mudado (V7.8.5); tipos de arrumação (V8.5.4)
 const CATS=JSON.parse(fs.readFileSync(path.join(__dirname,'..','pecas.json'))).c;
-CATS.forEach((c,i)=>{if(chance(.6))stock.g[c[0]+'|'+c[1]]=Math.min(100,i%90+1)}); // categoria -> gaveta (as que faltam a app arruma)
+CATS.forEach((c,i)=>{if(chance(.6))stock.g[c[0]+'|'+c[1]]=Math.min(120,i%118+1)}); // categoria -> gaveta (as que faltam a app arruma)
 for(let g=1;g<=10;g++)if(chance(.5))stock.n[g]='Gaveta '+g;
 ['3001','3004','3020','3023','3069b','4073','3005','3010'].forEach(id=>{stock.p[id]=chance(.5)?{c:[{cor:pick(COLORS)[1],q:pick([5,'',999])}]}:{}});
 // V8.4.0: linhas com estado, preços por peça e nota (todos opcionais; às vezes só alguns, às vezes com texto nos preços antigos)

@@ -191,7 +191,7 @@ footer .pw{margin-left:auto!important;margin-right:0!important}
 </main>
 
 <footer>
-  <span class="ver" id="ver">Versão V8.5.3</span>
+  <span class="ver" id="ver">Versão V8.5.4</span>
   <span class="pw">Powered by: <picture><source srcset="logo-offbricks-claro.png" media="(prefers-color-scheme: dark)"><img src="logo-offbricks.png" alt="OFFbricks"></picture></span>
 </footer>
 
@@ -215,7 +215,7 @@ footer .pw{margin-left:auto!important;margin-right:0!important}
 
 <script>
 {
-const VER='V8.5.3';
+const VER='V8.5.4';
 const TEST=!!window.OFF_TEST; // versão de teste: reconhecimento simulado
 const BG='https://api.brickognize.com/predict/parts/';
 const $=id=>document.getElementById(id);
@@ -252,6 +252,9 @@ const catOfPart=id=>{const k=String(id).toLowerCase();let x=CAT.byId.get(k);if(x
  x=catBase(k.replace(/c\d+$/,''));
  return x&&x[0].toLowerCase()!==k?x[2]:null};
 const drawerOf=id=>{const ci=catOfPart(id);if(ci==null)return null;const g=stock.g[catKey(ci)];return g?+g:null};
+// V8.5.4: gavetas, caixas, prateleiras… (como no OFFsets): cada tipo tem a sua numeração
+const gInfo=g=>{const K=Array.isArray(stock.k)&&stock.k.length?stock.k:[{t:'',n:+stock.size||100}],c={};let at=0;for(const r of K){const t=(r.t||'').trim(),key=t.toLowerCase();for(let j=0;j<(+r.n||0);j++){at++;c[key]=(c[key]||0)+1;if(at===+g)return {t,i:c[key]}}}return {t:'',i:+g}};
+const gLbl=g=>{const x=gInfo(g);return x.t?x.t+' '+x.i:T('Gaveta')+' '+x.i};
 // guardar no Armazém: mesma forma que o OFFsets ({t:data, c:[{cor,q}]})
 const today=()=>new Date().toISOString().slice(0,10);
 function haveTxt(h){const c=h.c||[];if(!c.length)return T('Tens esta peça (sem cores registadas).');
@@ -290,7 +293,7 @@ $('hvCancel').addEventListener('click',()=>$('dlgHave').close());
 $('hvOk').addEventListener('click',()=>{const p=haveP;if(!p)return;const id=p.cands[p.pick].id;ls.set('parts.estado',$('hvE').value);
   const ok=saveHave(id,{cor:$('hvCor').value,q:$('hvQ').value,e:$('hvE').value,pc:num($('hvPc').value),pv:num($('hvPv').value),nota:$('hvNota').value.trim()});
   $('dlgHave').close();
-  if(ok){const g=drawerOf(id);status('✓ '+esc(id)+' '+esc(T('guardada no Armazém'))+(g?' ('+esc(T('gaveta'))+' '+g+')':'')+'.');draw()}
+  if(ok){const g=drawerOf(id);status('✓ '+esc(id)+' '+esc(T('guardada no Armazém'))+(g?' ('+esc(gLbl(g))+')':'')+'.');draw()}
   else status(esc(T('Não foi possível guardar: a memória do navegador está cheia.')),true)});
 
 /* ---------- cores conhecidas (do OFFcolours ou do OFFspares, se já foram abertos) ---------- */
@@ -423,7 +426,7 @@ function drawerBox(id){
   if(ci==null)return `<div class="gbox none"><b>${esc(T('Sem gaveta'))}</b><small>${esc(T('Esta peça não tem categoria no Armazém (por exemplo pernas e torsos de minifiguras).'))}</small></div>`;
   const g=drawerOf(id),h=stock.p[id]||stock.p[String(id).toLowerCase()],cn=`<small class="cat">${esc(catName(ci))}</small>`;
   if(!g)return `<div class="gbox none"><b>${esc(T('Sem gaveta'))}</b>${cn}<small>${esc(Object.keys(stock.g).length?T('Esta categoria ainda não tem gaveta. Escolhe uma no Armazém do OFFsets.'):T('Abre uma vez o Armazém no OFFsets para preparar as gavetas.'))}</small></div>`;
-  const gn=`<span class="gno"><small>${esc(T('Gaveta'))}</small>${g}</span>`,nm=stock.n[g]?`<b>${esc(stock.n[g])}</b>`:'';
+  const gx=gInfo(g),gn=`<span class="gno"><small>${esc(gx.t||T('Gaveta'))}</small>${gx.i}</span>`,nm=stock.n[g]?`<b>${esc(stock.n[g])}</b>`:'';
   return h?`<div class="gbox have">${gn}<div>${nm}${cn}<small class="ok">✓ ${esc(T('Está nesta gaveta.'))} ${esc(haveTxt(h))}</small></div></div>`
           :`<div class="gbox">${gn}<div>${nm}${cn}<small>${esc(T('Ainda não tens esta peça. Se a tivesses, guardava-se nesta gaveta.'))}</small></div></div>`;
 }
@@ -456,7 +459,7 @@ $('pieces').addEventListener('click',e=>{
 });
 $('clear').addEventListener('click',()=>{pieces.forEach(p=>p.url&&URL.revokeObjectURL(p.url));pieces=[];tagN=0;$('shot').hidden=true;status('');draw()});
 
-/* ---------- Set montado: identificar o set por uma foto (veio do OFFspares na V8.5.3) ---------- */
+/* ---------- Set montado: identificar o set por uma foto (veio do OFFspares na V8.5.4) ---------- */
 const mySets=(()=>{try{return (ls.get('offsets.sets',[])||[]).filter(s=>s&&s.dest!=='vend')}catch(e){return []}})();
 const normN=v=>{v=String(v||'').trim();return v&&!/-\d+$/.test(v)?v+'-1':v};
 const mineBadge=num=>{const n=mySets.filter(s=>normN(s.num)===normN(num)).length;return n?`<span class="mine">${n>1?'Tens '+n+' exemplares!':'Tens este set!'}</span>`:''};

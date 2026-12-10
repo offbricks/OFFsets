@@ -596,3 +596,6 @@ As escolhas ficam guardadas para a vez seguinte.
 
 ## V8.5.3
 - Armazém: cartões das peças mais simples. A descrição tem no máximo 2 linhas (o resto fica em "…"), o "✓ Tenho" aparece em cima só se houver stock dessa peça, e saem o botão "Detalhes"/"Tenho" e a lista de cores. Tudo isso está na ficha da peça (tocar no cartão).
+
+## V8.5.4
+- Armazém: além das gavetas, podem criar-se outros tipos de arrumação (caixas, prateleiras, sacos…). O botão "Número de gavetas" passa a "Gavetas, caixas…": cada linha é um tipo (nome no singular + quantas), com − e +, 🗑 para apagar e "+ Juntar outro tipo". Cada tipo tem a sua numeração (Caixa 1, Caixa 2…) e funciona como uma gaveta (nome, categorias, peças), também no OFFparts. Ao diminuir ou apagar um tipo, as categorias e os nomes das outras acompanham; se as que saem tiverem categorias, escolhe-se para onde passam. Janela com Sair / Gravar. Os nomes escritos pelo dono não são traduzidos.
