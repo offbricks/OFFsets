@@ -602,3 +602,6 @@ As escolhas ficam guardadas para a vez seguinte.
 
 ## V8.5.5
 - Armazém: os cartões das peças ficam todos da mesma altura e alinhados. Cada parte tem sempre o mesmo espaço: número (1 linha), descrição (2 linhas), categoria (1 linha) e gaveta (1 linha; um nome comprido acaba em "…").
+
+## V8.5.6
+- Armazém: no balão da gaveta, o nome dado à gaveta passa para uma segunda linha, por baixo de "📦 Gaveta 12", e nunca fica mais largo do que essa linha (um nome comprido acaba em "…"). Os cartões continuam todos da mesma altura.
