@@ -18,7 +18,7 @@ Cada set tem uma ficha com os dados do set e os dados do teu exemplar. Para junt
 
 1. Toca em **+ Adicionar set**.
 2. Escreve o **Número do set** (por exemplo 10497). A app vai buscar ao Rebrickable o nome, o tema, o ano, o número de peças, a imagem e as minifiguras.
-3. Preenche **O meu exemplar** e toca em **Guardar**.
+3. Confirma o **Nome** (num set novo é obrigatório: se a app não o encontrou, escreve-o tu). Preenche **O meu exemplar** e toca em **Guardar**.
 
 | Campo | O que significa |
 | --- | --- |

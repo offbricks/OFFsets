@@ -1024,4 +1024,5 @@ window.OFF_DIC={"(LEGO Alemanha). Mantive o valor que já estava escrito.":["(LE
 "sai e tem categorias":["is removed and has categories","fjernes og har kategorier"],
 "Escolhe para onde passam:":["Choose where they go:","Vælg, hvor de skal hen:"],
 "passaram para":["moved to","blev flyttet til"],
-"Imagem do set":["Set image","Sætbillede"]};
+"Imagem do set":["Set image","Sætbillede"],
+"Escreve o nome do set (ou usa \"Procurar na NET\").":["Write the set name (or use \"Search online\").","Skriv sættets navn (eller brug \"Søg online\")."]};

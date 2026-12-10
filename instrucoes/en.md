@@ -18,7 +18,7 @@ Each set has a record with the set's details and the details of your copy. To ad
 
 1. Tap **+ Add set**.
 2. Type the **Set number** (for example 10497). The app fetches the name, theme, year, number of parts, image and minifigures from Rebrickable.
-3. Fill in **My copy** and tap **Save**.
+3. Check the **Name** (it is required for a new set: if the app did not find it, type it yourself). Fill in **My copy** and tap **Save**.
 
 | Field | What it means |
 | --- | --- |

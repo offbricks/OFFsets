@@ -617,3 +617,6 @@ As escolhas ficam guardadas para a vez seguinte.
 
 ## V8.6.0
 - Fundo das páginas: sai a linha "© 2026 Brickognize"; fica só "LEGO is a trademark of the LEGO Group…".
+
+## V8.6.1
+- Ficha de um set novo: não deixa guardar sem o **Nome** do set (aparece um aviso por baixo do campo). Os sets antigos sem nome continuam a poder ser editados.

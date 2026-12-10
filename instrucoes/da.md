@@ -18,7 +18,7 @@ Hvert sæt har et kort med sættets oplysninger og oplysningerne om dit eksempla
 
 1. Tryk på **+ Tilføj sæt**.
 2. Skriv **Sætnummer** (for eksempel 10497). Appen henter navn, tema, år, antal klodser, billede og minifigurer fra Rebrickable.
-3. Udfyld **Mit eksemplar** og tryk på **Gem**.
+3. Tjek **Navn** (det er påkrævet for et nyt sæt: hvis appen ikke fandt det, så skriv det selv). Udfyld **Mit eksemplar** og tryk på **Gem**.
 
 | Felt | Hvad det betyder |
 | --- | --- |
