@@ -191,7 +191,7 @@ footer .pw{margin-left:auto!important;margin-right:0!important}
 </main>
 
 <footer>
-  <span class="ver" id="ver">Versão V8.5.4</span>
+  <span class="ver" id="ver">Versão V8.5.5</span>
   <span class="pw">Powered by: <picture><source srcset="logo-offbricks-claro.png" media="(prefers-color-scheme: dark)"><img src="logo-offbricks.png" alt="OFFbricks"></picture></span>
 </footer>
 
@@ -215,7 +215,7 @@ footer .pw{margin-left:auto!important;margin-right:0!important}
 
 <script>
 {
-const VER='V8.5.4';
+const VER='V8.5.5';
 const TEST=!!window.OFF_TEST; // versão de teste: reconhecimento simulado
 const BG='https://api.brickognize.com/predict/parts/';
 const $=id=>document.getElementById(id);
@@ -252,7 +252,7 @@ const catOfPart=id=>{const k=String(id).toLowerCase();let x=CAT.byId.get(k);if(x
  x=catBase(k.replace(/c\d+$/,''));
  return x&&x[0].toLowerCase()!==k?x[2]:null};
 const drawerOf=id=>{const ci=catOfPart(id);if(ci==null)return null;const g=stock.g[catKey(ci)];return g?+g:null};
-// V8.5.4: gavetas, caixas, prateleiras… (como no OFFsets): cada tipo tem a sua numeração
+// V8.5.5: gavetas, caixas, prateleiras… (como no OFFsets): cada tipo tem a sua numeração
 const gInfo=g=>{const K=Array.isArray(stock.k)&&stock.k.length?stock.k:[{t:'',n:+stock.size||100}],c={};let at=0;for(const r of K){const t=(r.t||'').trim(),key=t.toLowerCase();for(let j=0;j<(+r.n||0);j++){at++;c[key]=(c[key]||0)+1;if(at===+g)return {t,i:c[key]}}}return {t:'',i:+g}};
 const gLbl=g=>{const x=gInfo(g);return x.t?x.t+' '+x.i:T('Gaveta')+' '+x.i};
 // guardar no Armazém: mesma forma que o OFFsets ({t:data, c:[{cor,q}]})
@@ -459,7 +459,7 @@ $('pieces').addEventListener('click',e=>{
 });
 $('clear').addEventListener('click',()=>{pieces.forEach(p=>p.url&&URL.revokeObjectURL(p.url));pieces=[];tagN=0;$('shot').hidden=true;status('');draw()});
 
-/* ---------- Set montado: identificar o set por uma foto (veio do OFFspares na V8.5.4) ---------- */
+/* ---------- Set montado: identificar o set por uma foto (veio do OFFspares na V8.5.5) ---------- */
 const mySets=(()=>{try{return (ls.get('offsets.sets',[])||[]).filter(s=>s&&s.dest!=='vend')}catch(e){return []}})();
 const normN=v=>{v=String(v||'').trim();return v&&!/-\d+$/.test(v)?v+'-1':v};
 const mineBadge=num=>{const n=mySets.filter(s=>normN(s.num)===normN(num)).length;return n?`<span class="mine">${n>1?'Tens '+n+' exemplares!':'Tens este set!'}</span>`:''};
