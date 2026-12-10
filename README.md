@@ -605,3 +605,6 @@ As escolhas ficam guardadas para a vez seguinte.
 
 ## V8.5.6
 - Armazém: no balão da gaveta, o nome dado à gaveta passa para uma segunda linha, por baixo de "📦 Gaveta 12", e nunca fica mais largo do que essa linha (um nome comprido acaba em "…"). Os cartões continuam todos da mesma altura.
+
+## V8.5.7
+- OFFspares: na lista "Sets com estas peças", tocar num set (fora dos botões Rebrickable/BrickLink/Brickset) mostra a imagem do set em grande, com o número e o nome. Tocar em qualquer sítio fecha.

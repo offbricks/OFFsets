@@ -102,7 +102,7 @@ I en skuffes vindue og på en klods' kort bliver intet gemt, før du trykker på
 2. Tryk på **Del** eller **Kopiér link** og send det via WhatsApp, Messenger eller et andet netværk. Er linket for langt, så vælg et tema eller brug **Download HTML-fil**.
 3. Den, der åbner linket, ser kun de sæt, på telefonens sprog, og kan trykke på **Jeg er interesseret** for at skrive til dig på WhatsApp.
 
-**OFFspares** er sæt-detektiven: tag et billede af de klodser, der blev tilovers, og find ud af, hvilket sæt de kom fra. Den viser også et sæts ekstraklodser.
+**OFFspares** er sæt-detektiven: tag et billede af de klodser, der blev tilovers, og find ud af, hvilket sæt de kom fra. Den viser også et sæts ekstraklodser. I listen over fundne sæt kan du trykke på et sæt for at se billedet i stort format.
 
 **OFFparts** genkender en klods ud fra et billede, ligesom Brickognize. Tag et billede af en klods (eller flere, med **Flere klodser på samme billede**) eller skriv nummeret. Appen viser BrickLink-referencen, navnet, farven og skuffen på Lager: har du allerede klodsen, står der, at den ligger i den skuffe, og hvilke farver du har registreret; har du den ikke, står der, hvilken skuffe den skulle ligge i. Hvis klodsen mangler i dine sæt eller minifigurer, vises **Mangler i** med det samme, med sætnummer og internt nummer: først dem i den valgte farve og, lukket, dem i andre farver. **＋ Gem på Lager** åbner et lille vindue, allerede med den genkendte farve og antal 1, hvor du kan angive antal, stand, priser pr. klods og en note. På fanen **Samlet sæt** tager du et billede af et samlet sæt (der må mangle nogle klodser), og appen foreslår op til 5 lignende sæt med, hvor sikker den er, og om du allerede har det.
 

@@ -102,7 +102,7 @@ Na janela de uma gaveta e na ficha de uma peça, nada fica guardado até tocares
 2. Toca em **Partilhar** ou **Copiar link** e envia por WhatsApp, Messenger ou outra rede. Se o link for muito grande, escolhe um tema ou usa **Descarregar ficheiro HTML**.
 3. Quem abre o link vê só esses sets, no idioma do telefone dele, e pode tocar em **Tenho interesse** para te escrever no WhatsApp.
 
-**OFFspares** é o detetive de sets: tira uma foto às peças que sobraram e descobre de que set vieram. Também mostra as peças extra de um set.
+**OFFspares** é o detetive de sets: tira uma foto às peças que sobraram e descobre de que set vieram. Também mostra as peças extra de um set. Na lista de sets encontrados, toca num set para ver a imagem em grande.
 
 **OFFparts** identifica uma peça pela foto, como o Brickognize. Fotografa uma peça (ou várias, com **Várias peças na mesma foto**) ou escreve o número. A app diz a referência BrickLink, o nome, a cor e a gaveta do Armazém: se já tens a peça, diz que está nessa gaveta e as cores que registaste; se não tens, diz em que gaveta se guardaria. Se a peça faz falta em sets ou minifiguras teus, mostra logo **Faz falta em**, com o número do set e o número interno: primeiro os da cor escolhida e, fechados, os das outras cores. Com **＋ Guardar no Armazém** abre-se uma pequena janela, já com a cor reconhecida e quantidade 1, onde podes acertar a quantidade, o estado, os preços por peça e uma nota. No separador **Set montado**, fotografa um set montado (pode ter algumas peças em falta) e a app sugere até 5 sets parecidos, com a certeza e se já o tens.
 

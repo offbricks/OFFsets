@@ -85,6 +85,7 @@ input,select{width:100%;font:16px Nunito,sans-serif;padding:10px 12px;border:2px
 @media(max-width:520px){.set{grid-template-columns:84px minmax(0,1fr)}.set img,.set .noimg{width:84px;height:66px}.pc{grid-template-columns:72px minmax(0,1fr)}.pc>img,.pc .ph{width:72px;height:72px}}
 dialog{border:0;border-radius:16px;padding:20px;max-width:min(520px,92vw);background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:rgba(0,0,0,.5)}
+/* V8.5.7: imagem do set em grande */.set.zoomable{cursor:zoom-in}.set.zoomable img{cursor:zoom-in}#dlgImg{max-width:min(1100px,96vw);width:96vw;padding:14px}#dlgImg img{display:block;width:100%;max-height:78vh;object-fit:contain;background:#fff;border-radius:12px}#dlgImg h3{margin:12px 4px 0;font-size:18px}
 dialog label{display:block;font-weight:700;margin:12px 0 4px}
 .dact{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
 .upd{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;background:#1b1d21;color:#fff;border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 8px 24px rgba(0,0,0,.3)}
@@ -165,10 +166,17 @@ footer .pw{margin-left:auto!important;margin-right:0!important}
 </main>
 
 <footer>
-  <span class="ver" id="ver">Versão V8.5.6</span>
+  <span class="ver" id="ver">Versão V8.5.7</span>
   <span class="pw">Powered by: <picture><source srcset="logo-offbricks-claro.png" media="(prefers-color-scheme: dark)"><img src="logo-offbricks.png" alt="OFFbricks"></picture></span>
 </footer>
 
+
+<!-- V8.5.7: imagem do set em grande (tocar num set da lista) -->
+<dialog id="dlgImg" aria-label="Imagem do set">
+  <img id="imgBig" alt="">
+  <h3 id="imgCap" translate="no"></h3>
+  <div class="dact"><button class="ghost" id="imgClose">Fechar</button></div>
+</dialog>
 
 <dialog id="dlgNum">
   <h2 style="font-size:22px">Adicionar peça pelo número</h2>
@@ -180,7 +188,11 @@ footer .pw{margin-left:auto!important;margin-right:0!important}
 
 <script>
 {
-const TEST=!!window.OFF_TEST; // versão de teste no Claude: peças e sets simulados
+const TEST=!!window.OFF_TEST;
+// V8.5.7: tocar num set da lista (fora dos botões) mostra a imagem em grande; tocar em qualquer sítio fecha
+document.addEventListener('click',e=>{const a=e.target.closest('.set.zoomable');if(!a||e.target.closest('a,button'))return;
+  const d=document.getElementById('dlgImg');document.getElementById('imgBig').src=a.dataset.img;document.getElementById('imgCap').textContent=a.dataset.cap||'';d.showModal()});
+document.getElementById('dlgImg').addEventListener('click',()=>document.getElementById('dlgImg').close()); // versão de teste no Claude: peças e sets simulados
 const DEMO_PARTS=[['3023','Plate 1 x 2'],['3024','Plate 1 x 1'],['4073','Plate Round 1 x 1'],['3069b','Tile 1 x 2'],['98138','Tile Round 1 x 1'],['85861','Plate Round 1 x 1 with Open Stud'],['2412b','Grille 1 x 2'],['15712','Tile 1 x 1 with Clip']];
 const DEMO_COLORS=[{id:4,name:'Red',n:3120},{id:14,name:'Yellow',n:2210},{id:15,name:'White',n:4012},{id:0,name:'Black',n:5230},{id:72,name:'Dark Bluish Gray',n:3890},{id:71,name:'Light Bluish Gray',n:4410}];
 const DEMO_SETS=[['60337-1','Express Passenger Train',2022,764],['76240-1','Batmobile Tumbler',2021,2049],['42141-1','McLaren Formula 1 Race Car',2022,1432],['10297-1','Boutique Hotel',2022,3066],['75313-1','AT-AT',2021,6785],['31120-1','Medieval Castle',2021,1426]];
@@ -422,7 +434,7 @@ function showMore(total){
   const next=ranked.slice(shown,shown+10);shown+=next.length;
   $('sets').insertAdjacentHTML('beforeend',next.map(r=>{
     const s=r.set,n=esc(s.set_num);
-    return `<article class="set">${s.set_img_url?`<img src="${esc(s.set_img_url)}" alt="" loading="lazy">`:'<div class="noimg"><svg viewBox="0 0 60 40" width="56"><rect x="4" y="12" width="52" height="24" rx="3" fill="#d01012"/><rect x="12" y="6" width="12" height="8" fill="#d01012"/><rect x="36" y="6" width="12" height="8" fill="#d01012"/></svg></div>'}<div>
+    return `<article class="set${s.set_img_url?' zoomable':''}"${s.set_img_url?` data-img="${esc(s.set_img_url)}" data-cap="${n} · ${esc(s.name)}"`:''}>${s.set_img_url?`<img src="${esc(s.set_img_url)}" alt="" loading="lazy">`:'<div class="noimg"><svg viewBox="0 0 60 40" width="56"><rect x="4" y="12" width="52" height="24" rx="3" fill="#d01012"/><rect x="12" y="6" width="12" height="8" fill="#d01012"/><rect x="36" y="6" width="12" height="8" fill="#d01012"/></svg></div>'}<div>
       <h3>${n} · ${esc(s.name)}</h3>${mineBadge(s.set_num)}
       <div class="meta">${esc(s.year)} · ${esc(s.num_parts)} peças</div>
       <span class="match${r.hits===total?' all':''}">${r.hits} de ${total} peças</span>

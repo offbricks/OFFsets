@@ -102,7 +102,7 @@ In a drawer's window and in a part's record, nothing is kept until you tap **Sav
 2. Tap **Share** or **Copy link** and send it by WhatsApp, Messenger or another network. If the link is too long, pick a theme or use **Download HTML file**.
 3. Whoever opens the link sees only those sets, in their phone's language, and can tap **I'm interested** to message you on WhatsApp.
 
-**OFFspares** is the set detective: take a photo of leftover parts and find out which set they came from. It also shows a set's extra parts.
+**OFFspares** is the set detective: take a photo of leftover parts and find out which set they came from. It also shows a set's extra parts. In the list of sets found, tap a set to see its picture in large size.
 
 **OFFparts** identifies a part from a photo, like Brickognize. Take a photo of a part (or several, with **Several parts in the same photo**) or type the number. The app shows the BrickLink reference, the name, the colour and the Storage drawer: if you already have the part, it says it is in that drawer and the colours you recorded; if not, it says which drawer it would go in. If the part is missing from your sets or minifigures, it shows **Missing in** straight away, with the set number and internal number: first those in the chosen colour and, collapsed, those in other colours. **＋ Save to Storage** opens a small window, already with the recognised colour and quantity 1, where you can set the quantity, condition, prices per part and a note. In the **Built set** tab, take a photo of a built set (it can have a few parts missing) and the app suggests up to 5 similar sets, with how certain it is and whether you already have it.
 
