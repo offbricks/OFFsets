@@ -593,3 +593,6 @@ As escolhas ficam guardadas para a vez seguinte.
 
 ## V8.5.2
 - Armazém: a janela da gaveta e a ficha da peça deixam de ter o ✕ no cimo (fazia o mesmo que "Sair").
+
+## V8.5.3
+- Armazém: cartões das peças mais simples. A descrição tem no máximo 2 linhas (o resto fica em "…"), o "✓ Tenho" aparece em cima só se houver stock dessa peça, e saem o botão "Detalhes"/"Tenho" e a lista de cores. Tudo isso está na ficha da peça (tocar no cartão).
