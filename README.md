@@ -590,3 +590,6 @@ As escolhas ficam guardadas para a vez seguinte.
 
 ## V8.5.1
 - Armazém: a janela da gaveta e a ficha da peça passam a ter os botões **Sair** e **Gravar** no fundo (sempre à vista). Nada fica guardado até tocar em Gravar; Sair, o ✕, Esc ou tocar fora da janela fecham sem gravar e, se houve alterações, a app pergunta primeiro "Sair sem gravar?".
+
+## V8.5.2
+- Armazém: a janela da gaveta e a ficha da peça deixam de ter o ✕ no cimo (fazia o mesmo que "Sair").
