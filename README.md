@@ -581,3 +581,6 @@ As escolhas ficam guardadas para a vez seguinte.
 
 ## V8.4.8
 - Armazém: na ficha da peça, o botão "+ Juntar cor ou estado" passa a chamar-se "+ Adicionar stock".
+
+## V8.4.9
+- Armazém: na ficha da peça, o botão "🗑 Tirar" de cada linha passa a chamar-se "🗑 Apagar" e pede sempre confirmação antes de apagar.

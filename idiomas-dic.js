@@ -996,4 +996,8 @@ window.OFF_DIC={"(LEGO Alemanha). Mantive o valor que já estava escrito.":["(LE
 "{n} minifigura passou a solta.":["{n} minifigure became loose.","{n} minifigur blev løs."],
 "{n} minifiguras passaram a soltas.":["{n} minifigures became loose.","{n} minifigurer blev løse."],
 "Desfeito: o set voltou e o Armazém ficou como estava.":["Undone: the set is back and Storage is as it was.","Fortrudt: sættet er tilbage, og Lager er som før."],
-"+ Adicionar stock":["+ Add stock","+ Tilføj lager"]};
+"+ Adicionar stock":["+ Add stock","+ Tilføj lager"],
+"🗑 Apagar":["🗑 Delete","🗑 Slet"],
+"Apagar esta linha":["Delete this line","Slet denne linje"],
+"Apagar esta linha?":["Delete this line?","Slet denne linje?"],
+"A cor, o estado, a quantidade, os preços e a nota desta linha vão ser apagados do stock.":["The colour, condition, quantity, prices and note on this line will be deleted from stock.","Farven, standen, antallet, priserne og noten på denne linje bliver slettet fra lageret."]};

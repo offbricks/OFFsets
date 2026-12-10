@@ -208,7 +208,7 @@ label.f .mpre input{border:0;border-radius:0;flex:1;min-width:0}
 #grid .mpc:not(.skc):not(.open) .mnm{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
 .mset{display:inline-flex;align-items:stretch;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--field)}
 .mset .fset{border:0;border-radius:0;background:transparent}
-/* V8.4.8: na lista "Faz falta em", a etiqueta vem preenchida: verde suave = set para venda, vermelho suave = coleção */
+/* V8.4.9: na lista "Faz falta em", a etiqueta vem preenchida: verde suave = set para venda, vermelho suave = coleção */
 .mset.col{background:rgba(208,16,18,.22);border-color:rgba(208,16,18,.55)}.mset.ven{background:rgba(35,140,70,.28);border-color:rgba(35,140,70,.65)}
 .mset .ok{background:var(--field)!important;border-left-color:inherit!important}
 .mleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mute);margin-top:6px}.mleg i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}.mleg .lv{background:rgba(35,140,70,.5)}.mleg .lc{background:rgba(208,16,18,.42)}
@@ -694,7 +694,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V8.4.8';
+const VERSION='V8.4.9';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -1836,7 +1836,7 @@ function vibe(){try{if(navigator.vibrate&&navigator.vibrate(45))return}catch(e){
  try{if(!buzzSw){buzzSw=document.createElement('label');buzzSw.setAttribute('aria-hidden','true');buzzSw.style.cssText='position:fixed;left:-99px;top:0;width:1px;height:1px;overflow:hidden;opacity:0';
   const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;buzzSw.appendChild(i);document.body.appendChild(buzzSw)}buzzSw.click()}catch(e){}}
 function buzz(kind){if(buzzOn)vibe();beep(kind)}
-/* V8.4.8: idioma da app (o idiomas.js traduz os textos) */
+/* V8.4.9: idioma da app (o idiomas.js traduz os textos) */
 $$('#langs [data-lang]').forEach(b=>{b.classList.toggle('on',b.dataset.lang===(window.OFF_LANG||'pt'));b.onclick=()=>{if(b.dataset.lang!==(window.OFF_LANG||'pt'))window.OFF_setLang(b.dataset.lang)}});
 $('#iBuzz').addEventListener('change',e=>{buzzOn=e.target.checked;store.set(KBZ,buzzOn)});
 $('#iSnd').addEventListener('change',e=>{sndN=+e.target.value||0;store.set(KSN,sndN);beep('plus')});
@@ -2368,7 +2368,7 @@ let skId=null;
 function openPart(id){skId=id;const x=CAT.byId.get(String(id).toLowerCase())||[id,'',null],g=drawerOf(id);
  $('#spTitle').textContent=id;$('#spHead').innerHTML=`<div class="fph big">${skImg(id)}</div><div style="min-width:0"><b>${esc(id)}</b><small>${esc(x[1]||'')}</small>${x[2]!=null?`<small>${esc(catName(x[2]))}</small>`:''}<div style="margin-top:6px">${gBadge(g)}</div></div>`;
  spRender();show('#ovSp')}
-/* V8.4.8: escolher a cor numa lista própria (as cores do OFFcolours, se já foi aberto; senão as mais comuns), com procura */
+/* V8.4.9: escolher a cor numa lista própria (as cores do OFFcolours, se já foi aberto; senão as mais comuns), com procura */
 const SK_COLS0=[['Black','05131D'],['White','FFFFFF'],['Light Bluish Gray','A0A5A9'],['Dark Bluish Gray','6C6E68'],['Light Gray','9BA19D'],['Dark Gray','6D6E5C'],['Red','C91A09'],['Dark Red','720E0F'],
  ['Blue','0055BF'],['Dark Blue','0A3463'],['Medium Blue','5A93DB'],['Bright Light Blue','9FC3E9'],['Medium Azure','36AEBF'],['Dark Azure','078BC9'],['Yellow','F2CD37'],['Bright Light Yellow','FFF03A'],
  ['Orange','FE8A18'],['Bright Light Orange','F8BB3D'],['Dark Orange','A95500'],['Green','237841'],['Bright Green','4B9F4A'],['Dark Green','184632'],['Lime','BBE90B'],['Olive Green','9B9A5A'],['Sand Green','A0BCAC'],
@@ -2393,7 +2393,7 @@ function colRender(cur){const q=$('#colQ').value.trim().toLowerCase(),ws=q.split
 $('#colQ').addEventListener('input',()=>colRender(null));
 $('#colQ').addEventListener('keydown',e=>{if(e.key==='Enter'){const f=$('#colList .colrow');if(f)f.click()}});
 $('#colList').addEventListener('click',e=>{const b=e.target.closest('[data-col]');if(!b)return;const v=b.dataset.col;hide('#ovCol');if(colCb)colCb(v);colCb=null});
-// V8.4.8: cada linha = uma cor e um estado: {cor, q, e:'novo'|'usado'|'mau'|'', pc: compra €/peça, pv: venda €/peça, nota} (tudo opcional)
+// V8.4.9: cada linha = uma cor e um estado: {cor, q, e:'novo'|'usado'|'mau'|'', pc: compra €/peça, pv: venda €/peça, nota} (tudo opcional)
 const SK_EST={novo:'Novo',usado:'Usado',mau:'Mau estado'};
 const skNum=v=>{v=String(v??'').trim().replace(',','.');if(v==='')return '';const n=parseFloat(v);return isNaN(n)||n<0?'':Math.round(n*1000)/1000};
 const skPriceTxt=v=>v===''||v==null?'':String(v).replace('.',',');
@@ -2419,7 +2419,7 @@ function spRender(){const h=stock.p[skId];
    <div class="row"><label class="f">Compra (€ por peça)<input inputmode="decimal" value="${esc(skPriceTxt(c.pc))}" data-k="pc" placeholder="—" autocomplete="off"></label>
     <label class="f">Venda (€ por peça)<input inputmode="decimal" value="${esc(skPriceTxt(c.pv))}" data-k="pv" placeholder="—" autocomplete="off"></label></div>
    <label class="f">Nota<input value="${esc(c.nota||'')}" data-k="nota" placeholder="opcional" autocomplete="off"></label>
-   <div class="sktl"><span class="meta">${esc(skTotTxt(skTotals([c])))}</span><button type="button" class="btn" data-del aria-label="Tirar esta linha">🗑 Tirar</button></div>
+   <div class="sktl"><span class="meta">${esc(skTotTxt(skTotals([c])))}</span><button type="button" class="btn" data-del aria-label="Apagar esta linha">🗑 Apagar</button></div>
   </div>`}).join('');
  $('#spTot').innerHTML=L.length>1?`<b>Total:</b> ${esc(skTotTxt(skTotals(L)))}`:'';$('#spTot').classList.toggle('hide',L.length<2)}
 $('#spToggle').onclick=async()=>{if(stock.p[skId]){if((stock.p[skId].c||[]).length&&!await ask('Já não tens esta peça?','As cores e quantidades registadas para esta peça também saem.','Tirar do stock'))return;delete stock.p[skId]}else stock.p[skId]={t:today(),c:[]};
@@ -2437,14 +2437,16 @@ $('#spCols').addEventListener('change',e=>{const r=e.target.closest('.skcol'),h=
  r.querySelector('.sktl .meta').textContent=skTotTxt(skTotals([c]));
  const L=h.c;$('#spTot').innerHTML=L.length>1?`<b>Total:</b> ${esc(skTotTxt(skTotals(L)))}`:'';
  render()});
-$('#spCols').addEventListener('click',e=>{const r=e.target.closest('.skcol'),h=stock.p[skId];if(!r||!h)return;
+$('#spCols').addEventListener('click',async e=>{const r=e.target.closest('.skcol'),h=stock.p[skId];if(!r||!h)return;
  const pk=e.target.closest('[data-pick]');if(pk){const c=h.c[+r.dataset.i];if(!c)return;pickColor(c.cor,v=>{c.cor=v;saveStock();spRender();render()});return}
  const qb=e.target.closest('[data-q]');if(qb){const c=h.c[+r.dataset.i];if(!c)return;const q=c.q===''||c.q==null?0:+c.q;if(q>=999)return;c.q=Math.max(0,q+(+qb.dataset.q));saveStock();spRender();render();return}
- if(!e.target.closest('[data-del]'))return;h.c.splice(+r.dataset.i,1);saveStock();spRender();render()});
+ if(!e.target.closest('[data-del]'))return;const i=+r.dataset.i,c=h.c[i];if(!c)return;
+ if(!await ask('Apagar esta linha?','A cor, o estado, a quantidade, os preços e a nota desta linha vão ser apagados do stock.','🗑 Apagar'))return;
+ if(h.c[i]!==c)return;h.c.splice(i,1);saveStock();spRender();render()});
 // lista de cores para escolher (a do OFFcolours, se já foi aberta); também se pode escrever à mão
 (()=>{const c=store.get('cores.list2',null),L=c&&Array.isArray(c.v)?c.v:[];$('#dlSkCores').innerHTML=[...new Set(L.map(x=>x.bl||x.name).filter(Boolean))].sort().map(n=>`<option value="${esc(n)}">`).join('')})();
 
-/* V8.4.8: juntar ao Armazém as peças de um set desmontado (inventário do Rebrickable, sem as peças em falta do set) */
+/* V8.4.9: juntar ao Armazém as peças de um set desmontado (inventário do Rebrickable, sem as peças em falta do set) */
 let lotList=null,lotUndo=null,lotSeq=0;
 // número da peça no Armazém (lista do BrickLink): o mesmo, um número alternativo conhecido, ou o que o Rebrickable diz ser o do BrickLink
 const skKeyFor=rb=>{const k=String(rb).toLowerCase();let x=CAT&&CAT.byId.get(k);if(x)return String(x[0]);
