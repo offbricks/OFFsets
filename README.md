@@ -587,3 +587,6 @@ As escolhas ficam guardadas para a vez seguinte.
 
 ## V8.5.0
 - Armazém: "muitas" deixa de ser a quantidade 999 e passa a ser uma caixa **Muitas** ao lado da quantidade. Com a caixa marcada, essa cor/estado continua no stock (e a peça é sugerida quando faz falta num set), mas não entra nos totais de peças nem nos valores. As linhas antigas com 999 passam sozinhas a "Muitas".
+
+## V8.5.1
+- Armazém: a janela da gaveta e a ficha da peça passam a ter os botões **Sair** e **Gravar** no fundo (sempre à vista). Nada fica guardado até tocar em Gravar; Sair, o ✕, Esc ou tocar fora da janela fecham sem gravar e, se houve alterações, a app pergunta primeiro "Sair sem gravar?".
