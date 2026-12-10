@@ -61,7 +61,7 @@ for(let g=1;g<=10;g++)if(chance(.5))stock.n[g]='Gaveta '+g;
 ['3001','3004','3020','3023','3069b','4073','3005','3010'].forEach(id=>{stock.p[id]=chance(.5)?{c:[{cor:pick(COLORS)[1],q:pick([5,'',999])}]}:{}});
 // V8.4.0: linhas com estado, preços por peça e nota (todos opcionais; às vezes só alguns, às vezes com texto nos preços antigos)
 ['3022','3666','3710','2780','6558','3623'].forEach(id=>{const c=[];const n=1+Math.floor(rnd()*3);
- for(let i=0;i<n;i++){const o={cor:pick(COLORS)[1],q:pick([1,12,'',999,40])};if(chance(.7))o.e=pick(['novo','usado','mau']);if(chance(.6))o.pc=pick([0.03,0.1,0.25]);if(chance(.5))o.pv=pick([0.05,0.2,0.5]);if(chance(.3))o.nota=pick(['lote da feira','do set 6020','limpas']);c.push(o)}
+ for(let i=0;i<n;i++){const o={cor:pick(COLORS)[1],q:pick([1,12,'',999,40])};if(chance(.7))o.e=pick(['novo','usado','mau']);if(chance(.6))o.pc=pick([0.03,0.1,0.25]);if(chance(.5))o.pv=pick([0.05,0.2,0.5]);if(chance(.3))o.nota=pick(['lote da feira','do set 6020','limpas']);if(chance(.15)){o.m=true;if(chance(.5))o.q=''}c.push(o)}
  stock.p[id]={t:'2026-11-0'+(1+Math.floor(rnd()*9)),c}});
 const backup={app:'OFFsets',version:'teste',exported:new Date(now).toISOString(),cfg:{rbKey:'chave-falsa',bsUrl:''},sets,figs,stock};
 fs.writeFileSync(path.join(__dirname,'dados-exemplo.json'),JSON.stringify(backup));

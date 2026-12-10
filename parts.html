@@ -191,7 +191,7 @@ footer .pw{margin-left:auto!important;margin-right:0!important}
 </main>
 
 <footer>
-  <span class="ver" id="ver">Versão V8.4.9</span>
+  <span class="ver" id="ver">Versão V8.5.0</span>
   <span class="pw">Powered by: <picture><source srcset="logo-offbricks-claro.png" media="(prefers-color-scheme: dark)"><img src="logo-offbricks.png" alt="OFFbricks"></picture></span>
 </footer>
 
@@ -215,7 +215,7 @@ footer .pw{margin-left:auto!important;margin-right:0!important}
 
 <script>
 {
-const VER='V8.4.9';
+const VER='V8.5.0';
 const TEST=!!window.OFF_TEST; // versão de teste: reconhecimento simulado
 const BG='https://api.brickognize.com/predict/parts/';
 const $=id=>document.getElementById(id);
@@ -256,15 +256,15 @@ const drawerOf=id=>{const ci=catOfPart(id);if(ci==null)return null;const g=stock
 const today=()=>new Date().toISOString().slice(0,10);
 function haveTxt(h){const c=h.c||[];if(!c.length)return T('Tens esta peça (sem cores registadas).');
   const E={novo:T('novo'),usado:T('usado'),mau:T('mau estado')};
-  return T('Tens:')+' '+c.map(x=>[x.cor,x.q!==''&&x.q!=null?(+x.q>=999?T('muitas'):x.q):'',E[x.e]?'('+E[x.e]+')':''].filter(Boolean).join(' ')||T('sem cor')).join(' · ')}
+  return T('Tens:')+' '+c.map(x=>[x.cor,x.m||(x.q!==''&&x.q!=null&&+x.q>=999)?T('muitas'):x.q!==''&&x.q!=null?x.q:'',E[x.e]?'('+E[x.e]+')':''].filter(Boolean).join(' ')||T('sem cor')).join(' · ')}
 // junta à linha com a mesma cor e o mesmo estado (soma a quantidade); senão cria uma linha nova. Tudo opcional.
 function saveHave(id,o){
   const fresh=ls.get('offsets.stock',null);if(fresh&&typeof fresh==='object'){stock=fresh;stock.g=stock.g||{};stock.n=stock.n||{};stock.p=stock.p||{}}
   const h=stock.p[id]||(stock.p[id]={t:today(),c:[]});h.c=h.c||[];
-  const cor=(o.cor||'').trim(),e=o.e||'',q=o.q===''||o.q==null?'':Math.max(0,Math.min(999,+o.q||0));
+  const cor=(o.cor||'').trim(),e=o.e||'',q=o.q===''||o.q==null?'':Math.max(0,Math.min(99999,+o.q||0));
   if(cor||q!==''||e||o.pc!==''||o.pv!==''||o.nota){
     const c=h.c.find(x=>String(x.cor||'').toLowerCase()===cor.toLowerCase()&&(x.e||'')===e);
-    if(c){if(q!==''){const a=c.q===''||c.q==null?0:+c.q;c.q=a>=999?999:Math.min(999,a+q)}
+    if(c){if(q!==''&&!c.m&&!(+c.q>=999)){const a=c.q===''||c.q==null?0:+c.q;c.q=Math.min(99999,a+q)}
       if(o.pc!=='')c.pc=o.pc;if(o.pv!=='')c.pv=o.pv;if(o.nota)c.nota=c.nota&&c.nota!==o.nota?c.nota+' · '+o.nota:o.nota}
     else{const n={cor,q};if(e)n.e=e;if(o.pc!=='')n.pc=o.pc;if(o.pv!=='')n.pv=o.pv;if(o.nota)n.nota=o.nota;h.c.push(n)}}
   return ls.set('offsets.stock',stock);
@@ -285,7 +285,7 @@ function openHave(p){haveP=p;const c=p.cands[p.pick];
   $('hvCor').value=p.col||'';
   $('dlgHave').showModal()}
 $('hvMinus').addEventListener('click',()=>{$('hvQ').value=Math.max(0,(+$('hvQ').value||0)-1)});
-$('hvPlus').addEventListener('click',()=>{$('hvQ').value=Math.min(999,(+$('hvQ').value||0)+1)});
+$('hvPlus').addEventListener('click',()=>{$('hvQ').value=Math.min(99999,(+$('hvQ').value||0)+1)});
 $('hvCancel').addEventListener('click',()=>$('dlgHave').close());
 $('hvOk').addEventListener('click',()=>{const p=haveP;if(!p)return;const id=p.cands[p.pick].id;ls.set('parts.estado',$('hvE').value);
   const ok=saveHave(id,{cor:$('hvCor').value,q:$('hvQ').value,e:$('hvE').value,pc:num($('hvPc').value),pv:num($('hvPv').value),nota:$('hvNota').value.trim()});
@@ -456,7 +456,7 @@ $('pieces').addEventListener('click',e=>{
 });
 $('clear').addEventListener('click',()=>{pieces.forEach(p=>p.url&&URL.revokeObjectURL(p.url));pieces=[];tagN=0;$('shot').hidden=true;status('');draw()});
 
-/* ---------- Set montado: identificar o set por uma foto (veio do OFFspares na V8.4.9) ---------- */
+/* ---------- Set montado: identificar o set por uma foto (veio do OFFspares na V8.5.0) ---------- */
 const mySets=(()=>{try{return (ls.get('offsets.sets',[])||[]).filter(s=>s&&s.dest!=='vend')}catch(e){return []}})();
 const normN=v=>{v=String(v||'').trim();return v&&!/-\d+$/.test(v)?v+'-1':v};
 const mineBadge=num=>{const n=mySets.filter(s=>normN(s.num)===normN(num)).length;return n?`<span class="mine">${n>1?'Tens '+n+' exemplares!':'Tens este set!'}</span>`:''};

@@ -584,3 +584,6 @@ As escolhas ficam guardadas para a vez seguinte.
 
 ## V8.4.9
 - Armazém: na ficha da peça, o botão "🗑 Tirar" de cada linha passa a chamar-se "🗑 Apagar" e pede sempre confirmação antes de apagar.
+
+## V8.5.0
+- Armazém: "muitas" deixa de ser a quantidade 999 e passa a ser uma caixa **Muitas** ao lado da quantidade. Com a caixa marcada, essa cor/estado continua no stock (e a peça é sugerida quando faz falta num set), mas não entra nos totais de peças nem nos valores. As linhas antigas com 999 passam sozinhas a "Muitas".

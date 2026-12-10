@@ -208,7 +208,8 @@ label.f .mpre input{border:0;border-radius:0;flex:1;min-width:0}
 #grid .mpc:not(.skc):not(.open) .mnm{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
 .mset{display:inline-flex;align-items:stretch;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--field)}
 .mset .fset{border:0;border-radius:0;background:transparent}
-/* V8.4.9: na lista "Faz falta em", a etiqueta vem preenchida: verde suave = set para venda, vermelho suave = coleção */
+/* V8.5.0: caixa "Muitas" ao lado da quantidade */.skm{display:inline-flex;align-items:center;gap:6px;font-weight:700;margin-left:10px;min-height:44px;cursor:pointer;white-space:nowrap}.skm input{width:22px;height:22px;min-height:0;accent-color:var(--red)}.skqf{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:800;color:var(--mute)}.skqf input[type=number]{border:2px solid var(--line);background:var(--field);border-radius:10px;padding:9px 11px;font-size:16px;min-height:44px;color:var(--ink);font-weight:600}.skm span{color:var(--ink);font-size:15px}.skq input:disabled,.skq .btn:disabled{opacity:.4}
+/* V8.5.0: na lista "Faz falta em", a etiqueta vem preenchida: verde suave = set para venda, vermelho suave = coleção */
 .mset.col{background:rgba(208,16,18,.22);border-color:rgba(208,16,18,.55)}.mset.ven{background:rgba(35,140,70,.28);border-color:rgba(35,140,70,.65)}
 .mset .ok{background:var(--field)!important;border-left-color:inherit!important}
 .mleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mute);margin-top:6px}.mleg i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}.mleg .lv{background:rgba(35,140,70,.5)}.mleg .lc{background:rgba(208,16,18,.42)}
@@ -614,7 +615,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
   <div class="acts" style="margin-top:12px"><span class="btn" id="spHave" style="pointer-events:none"></span><span class="sp"></span><button type="button" class="btn" id="spToggle">Tenho</button></div>
   <div id="spColsBox" class="sec hide">
    <h4>Cores, quantidades, estado e preços <small style="font-weight:400">(tudo opcional)</small></h4>
-   <p class="hint" style="margin-top:0">Uma linha por cor e estado. Deixa a quantidade vazia se não estiver contada; 999 = muitas. Os preços são por peça.</p>
+   <p class="hint" style="margin-top:0">Uma linha por cor e estado. Deixa a quantidade vazia se não estiver contada. Marca «Muitas» quando há tantas que não vale a pena contar: a peça continua no stock (e é sugerida quando faz falta num set), mas não entra nos totais. Os preços são por peça.</p>
    <div id="spCols" class="flist" style="margin-top:8px"></div>
    <div id="spTot" class="sktot hide"></div>
    <div class="acts" style="margin-top:10px"><button type="button" class="btn y" id="spAddCol">+ Adicionar stock</button></div>
@@ -694,7 +695,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V8.4.9';
+const VERSION='V8.5.0';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -1836,7 +1837,7 @@ function vibe(){try{if(navigator.vibrate&&navigator.vibrate(45))return}catch(e){
  try{if(!buzzSw){buzzSw=document.createElement('label');buzzSw.setAttribute('aria-hidden','true');buzzSw.style.cssText='position:fixed;left:-99px;top:0;width:1px;height:1px;overflow:hidden;opacity:0';
   const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;buzzSw.appendChild(i);document.body.appendChild(buzzSw)}buzzSw.click()}catch(e){}}
 function buzz(kind){if(buzzOn)vibe();beep(kind)}
-/* V8.4.9: idioma da app (o idiomas.js traduz os textos) */
+/* V8.5.0: idioma da app (o idiomas.js traduz os textos) */
 $$('#langs [data-lang]').forEach(b=>{b.classList.toggle('on',b.dataset.lang===(window.OFF_LANG||'pt'));b.onclick=()=>{if(b.dataset.lang!==(window.OFF_LANG||'pt'))window.OFF_setLang(b.dataset.lang)}});
 $('#iBuzz').addEventListener('change',e=>{buzzOn=e.target.checked;store.set(KBZ,buzzOn)});
 $('#iSnd').addEventListener('change',e=>{sndN=+e.target.value||0;store.set(KSN,sndN);beep('plus')});
@@ -2234,7 +2235,7 @@ $('#fileImp').onchange=async e=>{
   const nf=d&&d.figs&&typeof d.figs==='object'?Object.keys(d.figs).length:null;
   if(!await ask('Importar cópia?',`O ficheiro tem ${arr.length} set${arr.length!==1?'s':''}${nf!=null?' e '+nf+' ficha'+(nf!==1?'s':'')+' de minifiguras':''}. Os dados atuais (${sets.length} set${sets.length!==1?'s':''}${nf!=null?' e '+Object.keys(figData).length+' ficha'+(Object.keys(figData).length!==1?'s':'')+' de minifiguras':''}) vão ser substituídos.`,'Continuar'))return;
   if(await ask('Substituir mesmo tudo?',`Todos os dados atuais vão ser trocados pelos do ficheiro. Isto não se pode desfazer (se tiveres dúvidas, exporta primeiro uma cópia dos dados atuais). Para confirmar, escreve IMPORTAR.`,'Importar',null,'IMPORTAR')){sets=arr;save();if(d&&d.figs&&typeof d.figs==='object'){figData=d.figs;saveFigs()}
-   if(d&&d.stock&&typeof d.stock==='object'&&d.stock.p){stock=d.stock;stock.g=stock.g||{};stock.n=stock.n||{};saveStock()}
+   if(d&&d.stock&&typeof d.stock==='object'&&d.stock.p){stock=skMig(d.stock);stock.g=stock.g||{};stock.n=stock.n||{};saveStock()}
    const c=d&&d.cfg&&typeof d.cfg==='object'?d.cfg:{},cfgOk=[]; // repõe a chave do Rebrickable e o endereço do Cloudflare, se vierem no ficheiro
    if(typeof c.rbKey==='string'&&c.rbKey.trim()){key=c.rbKey.trim();store.set(KK,key);$('#iKey').value=key;cfgOk.push('a chave do Rebrickable')}
    if(typeof c.bsUrl==='string'&&/^https:\/\/[^\s/]+/i.test(c.bsUrl.trim())){bsurl=c.bsUrl.trim();store.set(KB,bsurl);$('#iBsKey').value=bsurl;cfgOk.push('o endereço do Cloudflare')}
@@ -2249,6 +2250,9 @@ $('#fileImp').onchange=async e=>{
 const KSK='offsets.stock',skN=()=>Math.max(1,Math.min(500,+stock.size||100)); // número de gavetas (100 de início; muda-se em "Número de gavetas")
 let stock=store.get(KSK,null);if(!stock||typeof stock!=='object')stock={};
 stock.g=stock.g||{};stock.n=stock.n||{};stock.p=stock.p||{};
+// V8.5.0: "muitas" passa a ser uma caixa própria (m:true); antes era a quantidade 999
+const skMig=st=>{Object.values(st.p||{}).forEach(h=>(h&&h.c||[]).forEach(c=>{if(c&&c.q!==''&&c.q!=null&&+c.q>=999){c.m=true;c.q=''}}));return st};
+skMig(stock);
 const saveStock=()=>{if(!store.set(KSK,stock))saveFail();else memCheck()};
 let CAT=null,catLoading=null,catErr=false; // CAT = {c:[[top,sub]], p:[[id,nome,ci]], byId:Map}
 function loadCat(){if(CAT)return Promise.resolve(CAT);if(catLoading)return catLoading;
@@ -2321,7 +2325,7 @@ const skImg=id=>`<img src="${esc(blImg(id))}" alt="" loading="lazy" data-fb="par
 document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.dataset.fb==='part'){t.removeAttribute('data-fb');t.outerHTML=PART}},true);
 const gBadge=g=>g?`<span class="gbig">📦 Gaveta ${g}${stock.n[g]?' <small>· '+esc(stock.n[g])+'</small>':''}</span>`:'<span class="gbig none">Sem gaveta</span>';
 const haveTxt=h=>{if(!h)return '';const c=h.c||[];if(!c.length)return 'Tenho';
- return 'Tenho: '+c.map(x=>[x.cor,x.q!=null&&x.q!==''?(+x.q>=999?'muitas':x.q):'',({novo:'(novo)',usado:'(usado)',mau:'(mau estado)'})[x.e]||''].filter(Boolean).join(' ')||'sem cor').join(' · ')};
+ return 'Tenho: '+c.map(x=>[x.cor,x.m?'muitas':x.q!=null&&x.q!==''?x.q:'',({novo:'(novo)',usado:'(usado)',mau:'(mau estado)'})[x.e]||''].filter(Boolean).join(' ')||'sem cor').join(' · ')};
 const drawerCats=g=>CAT.c.map((c,i)=>i).filter(i=>+stock.g[catKey(i)]===g);
 const havePartsIn=g=>Object.keys(stock.p).filter(id=>drawerOf(id)===g);
 
@@ -2368,7 +2372,7 @@ let skId=null;
 function openPart(id){skId=id;const x=CAT.byId.get(String(id).toLowerCase())||[id,'',null],g=drawerOf(id);
  $('#spTitle').textContent=id;$('#spHead').innerHTML=`<div class="fph big">${skImg(id)}</div><div style="min-width:0"><b>${esc(id)}</b><small>${esc(x[1]||'')}</small>${x[2]!=null?`<small>${esc(catName(x[2]))}</small>`:''}<div style="margin-top:6px">${gBadge(g)}</div></div>`;
  spRender();show('#ovSp')}
-/* V8.4.9: escolher a cor numa lista própria (as cores do OFFcolours, se já foi aberto; senão as mais comuns), com procura */
+/* V8.5.0: escolher a cor numa lista própria (as cores do OFFcolours, se já foi aberto; senão as mais comuns), com procura */
 const SK_COLS0=[['Black','05131D'],['White','FFFFFF'],['Light Bluish Gray','A0A5A9'],['Dark Bluish Gray','6C6E68'],['Light Gray','9BA19D'],['Dark Gray','6D6E5C'],['Red','C91A09'],['Dark Red','720E0F'],
  ['Blue','0055BF'],['Dark Blue','0A3463'],['Medium Blue','5A93DB'],['Bright Light Blue','9FC3E9'],['Medium Azure','36AEBF'],['Dark Azure','078BC9'],['Yellow','F2CD37'],['Bright Light Yellow','FFF03A'],
  ['Orange','FE8A18'],['Bright Light Orange','F8BB3D'],['Dark Orange','A95500'],['Green','237841'],['Bright Green','4B9F4A'],['Dark Green','184632'],['Lime','BBE90B'],['Olive Green','9B9A5A'],['Sand Green','A0BCAC'],
@@ -2393,7 +2397,7 @@ function colRender(cur){const q=$('#colQ').value.trim().toLowerCase(),ws=q.split
 $('#colQ').addEventListener('input',()=>colRender(null));
 $('#colQ').addEventListener('keydown',e=>{if(e.key==='Enter'){const f=$('#colList .colrow');if(f)f.click()}});
 $('#colList').addEventListener('click',e=>{const b=e.target.closest('[data-col]');if(!b)return;const v=b.dataset.col;hide('#ovCol');if(colCb)colCb(v);colCb=null});
-// V8.4.9: cada linha = uma cor e um estado: {cor, q, e:'novo'|'usado'|'mau'|'', pc: compra €/peça, pv: venda €/peça, nota} (tudo opcional)
+// V8.5.0: cada linha = uma cor e um estado: {cor, q, e:'novo'|'usado'|'mau'|'', pc: compra €/peça, pv: venda €/peça, nota} (tudo opcional)
 const SK_EST={novo:'Novo',usado:'Usado',mau:'Mau estado'};
 const skNum=v=>{v=String(v??'').trim().replace(',','.');if(v==='')return '';const n=parseFloat(v);return isNaN(n)||n<0?'':Math.round(n*1000)/1000};
 const skPriceTxt=v=>v===''||v==null?'':String(v).replace('.',',');
@@ -2402,10 +2406,10 @@ const skColorRgb=(()=>{let M=null;return n=>{if(!M){M=new Map();const c=store.ge
  const r=M.get(String(n||'').toLowerCase());return /^[0-9a-f]{6}$/i.test(r||'')?'#'+r:''}})();
 // totais de uma peça (ou de várias linhas): peças contadas, se há "muitas", valor de compra e de venda
 function skTotals(lines){let n=0,many=false,buy=0,sell=0,hb=false,hs=false;
- (lines||[]).forEach(c=>{const q=c.q===''||c.q==null?null:+c.q;if(q==null)return;if(q>=999){many=true;return}n+=q;
+ (lines||[]).forEach(c=>{if(c.m){many=true;return}const q=c.q===''||c.q==null?null:+c.q;if(q==null)return;n+=q;
   if(c.pc!==''&&c.pc!=null){buy+=q*c.pc;hb=true}if(c.pv!==''&&c.pv!=null){sell+=q*c.pv;hs=true}});
  return {n,many,buy:hb?buy:null,sell:hs?sell:null}}
-function skTotTxt(t){const p=[];if(t.n||!t.many)p.push(t.n+' peça'+(t.n!==1?'s':''));if(t.many)p.push('muitas');
+function skTotTxt(t){const p=[];if(t.n||!t.many)p.push(t.n+' peça'+(t.n!==1?'s':''));if(t.many)p.push('muitas (não contam)');
  if(t.buy!=null)p.push('compra '+eur(t.buy));if(t.sell!=null)p.push('venda '+eur(t.sell));return p.join(' · ')}
 function spRender(){const h=stock.p[skId];
  $('#spHave').textContent=h?'✓ Tenho esta peça':'Ainda não tenho';$('#spHave').className='btn '+(h?'ok':'p');$('#spToggle').textContent=h?'Já não tenho':'Tenho';
@@ -2415,7 +2419,7 @@ function spRender(){const h=stock.p[skId];
   return `<div class="skcol" data-i="${i}">
    <div class="row"><label class="f">Cor<button type="button" class="skcor" data-pick><i${rgb?` style="background:${rgb}"`:' class="none"'}></i><span translate="no">${c.cor?esc(c.cor):'<em>Escolher cor…</em>'}</span><b>▾</b></button></label>
     <label class="f">Estado<select data-k="e"><option value="">—</option>${Object.entries(SK_EST).map(([k,v])=>`<option value="${k}"${c.e===k?' selected':''}>${v}</option>`).join('')}</select></label></div>
-   <label class="f">Quantidade<span class="skq"><button type="button" class="btn" data-q="-1" aria-label="Menos uma">−</button><input type="number" inputmode="numeric" min="0" value="${c.q??''}" data-k="q" placeholder="—" autocomplete="off"><button type="button" class="btn" data-q="1" aria-label="Mais uma">+</button></span></label>
+   <div class="f skqf"><span>Quantidade</span><span class="skq"><button type="button" class="btn" data-q="-1" aria-label="Menos uma"${c.m?' disabled':''}>−</button><input type="number" inputmode="numeric" min="0" value="${c.m?'':c.q??''}" data-k="q" placeholder="${c.m?'muitas':'—'}" autocomplete="off" aria-label="Quantidade"${c.m?' disabled':''}><button type="button" class="btn" data-q="1" aria-label="Mais uma"${c.m?' disabled':''}>+</button><label class="skm"><input type="checkbox" data-k="m"${c.m?' checked':''}> <span>Muitas</span></label></span></div>
    <div class="row"><label class="f">Compra (€ por peça)<input inputmode="decimal" value="${esc(skPriceTxt(c.pc))}" data-k="pc" placeholder="—" autocomplete="off"></label>
     <label class="f">Venda (€ por peça)<input inputmode="decimal" value="${esc(skPriceTxt(c.pv))}" data-k="pv" placeholder="—" autocomplete="off"></label></div>
    <label class="f">Nota<input value="${esc(c.nota||'')}" data-k="nota" placeholder="opcional" autocomplete="off"></label>
@@ -2427,7 +2431,8 @@ $('#spToggle').onclick=async()=>{if(stock.p[skId]){if((stock.p[skId].c||[]).leng
 $('#spAddCol').onclick=()=>{const h=stock.p[skId];if(!h)return;h.c=h.c||[];h.c.push({cor:'',q:'',e:''});saveStock();spRender();const i=h.c.length-1;pickColor('',v=>{const c=h.c[i];if(!c)return;c.cor=v;saveStock();spRender();render()})};
 $('#spCols').addEventListener('change',e=>{const r=e.target.closest('.skcol'),h=stock.p[skId];if(!r||!h)return;const c=h.c[+r.dataset.i];if(!c)return;const k=e.target.dataset.k;if(!k)return;
  if(k==='cor')c.cor=e.target.value.trim();
- if(k==='q')c.q=e.target.value===''?'':Math.max(0,Math.min(999,parseInt(e.target.value)||0));
+ if(k==='m'){if(e.target.checked)c.m=true;else delete c.m;saveStock();spRender();render();return}
+ if(k==='q')c.q=e.target.value===''?'':Math.max(0,Math.min(99999,parseInt(e.target.value)||0));
  if(k==='e')c.e=e.target.value;
  if(k==='nota')c.nota=e.target.value.trim();
  if(k==='pc'||k==='pv'){c[k]=skNum(e.target.value);e.target.value=skPriceTxt(c[k])}
@@ -2439,14 +2444,14 @@ $('#spCols').addEventListener('change',e=>{const r=e.target.closest('.skcol'),h=
  render()});
 $('#spCols').addEventListener('click',async e=>{const r=e.target.closest('.skcol'),h=stock.p[skId];if(!r||!h)return;
  const pk=e.target.closest('[data-pick]');if(pk){const c=h.c[+r.dataset.i];if(!c)return;pickColor(c.cor,v=>{c.cor=v;saveStock();spRender();render()});return}
- const qb=e.target.closest('[data-q]');if(qb){const c=h.c[+r.dataset.i];if(!c)return;const q=c.q===''||c.q==null?0:+c.q;if(q>=999)return;c.q=Math.max(0,q+(+qb.dataset.q));saveStock();spRender();render();return}
+ const qb=e.target.closest('[data-q]');if(qb){const c=h.c[+r.dataset.i];if(!c)return;if(c.m)return;const q=c.q===''||c.q==null?0:+c.q;c.q=Math.min(99999,Math.max(0,q+(+qb.dataset.q)));saveStock();spRender();render();return}
  if(!e.target.closest('[data-del]'))return;const i=+r.dataset.i,c=h.c[i];if(!c)return;
  if(!await ask('Apagar esta linha?','A cor, o estado, a quantidade, os preços e a nota desta linha vão ser apagados do stock.','🗑 Apagar'))return;
  if(h.c[i]!==c)return;h.c.splice(i,1);saveStock();spRender();render()});
 // lista de cores para escolher (a do OFFcolours, se já foi aberta); também se pode escrever à mão
 (()=>{const c=store.get('cores.list2',null),L=c&&Array.isArray(c.v)?c.v:[];$('#dlSkCores').innerHTML=[...new Set(L.map(x=>x.bl||x.name).filter(Boolean))].sort().map(n=>`<option value="${esc(n)}">`).join('')})();
 
-/* V8.4.9: juntar ao Armazém as peças de um set desmontado (inventário do Rebrickable, sem as peças em falta do set) */
+/* V8.5.0: juntar ao Armazém as peças de um set desmontado (inventário do Rebrickable, sem as peças em falta do set) */
 let lotList=null,lotUndo=null,lotSeq=0;
 // número da peça no Armazém (lista do BrickLink): o mesmo, um número alternativo conhecido, ou o que o Rebrickable diz ser o do BrickLink
 const skKeyFor=rb=>{const k=String(rb).toLowerCase();let x=CAT&&CAT.byId.get(k);if(x)return String(x[0]);
@@ -2486,7 +2491,7 @@ $('#lotGo').onclick=()=>{if(!lotList||!lotList.length)return;const s=sets.find(x
  const stockBefore=JSON.stringify(stock.p);let n=0;
  lotList.forEach(p=>{const id=skKeyFor(p.part),h=stock.p[id]||(stock.p[id]={t:today(),c:[]});h.c=h.c||[];
   const c=h.c.find(x=>String(x.cor||'').toLowerCase()===String(p.color||'').toLowerCase()&&(x.e||'')===e);
-  if(c){const a=c.q===''||c.q==null?0:+c.q;c.q=a>=999?999:Math.min(999,a+p.q)}else{const o={cor:p.color||'',q:Math.min(999,p.q)};if(e)o.e=e;h.c.push(o)}n+=p.q});
+  if(c){if(!c.m){const a=c.q===''||c.q==null?0:+c.q;c.q=Math.min(99999,a+p.q)}}else{const o={cor:p.color||'',q:Math.min(99999,p.q)};if(e)o.e=e;h.c.push(o)}n+=p.q});
  saveStock();
  const sn=String(s.num||'').replace(/-1$/,'')+(s.int?' - nº'+s.int:''),{kept,undo}=removeSet(s,true); // o set desmontado deixa de existir
  lotUndo=()=>{stock.p=JSON.parse(stockBefore);saveStock();undo();render()};
