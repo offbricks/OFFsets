@@ -119,11 +119,11 @@ button{cursor:pointer}
 footer{max-width:1240px;margin:20px auto 0;padding:12px max(4vw,14px);display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute)}
 footer .pw{margin-left:auto;margin-right:0;display:flex;align-items:center;gap:6px}
 footer .pw img{height:25px;width:auto;display:block}
-/* V8.5.9: "© 2026 OFFbricks" por baixo da versão */footer .verbox{display:flex;flex-direction:column;flex:none;white-space:nowrap;line-height:1.35}footer .copy{font-size:11px;opacity:.85}/* V8.5.9: linha legal no fundo */footer .legal{flex:1 1 0;text-align:center;font-size:10px;line-height:1.35;opacity:.85;min-width:0}footer .ver,footer .pw{white-space:nowrap;flex:none}footer .ver{font-size:12px}
+/* V8.6.0: "© 2026 OFFbricks" por baixo da versão */footer .verbox{display:flex;flex-direction:column;flex:none;white-space:nowrap;line-height:1.35}footer .copy{font-size:11px;opacity:.85}/* V8.6.0: linha legal no fundo */footer .legal{flex:1 1 0;text-align:center;font-size:10px;line-height:1.35;opacity:.85;min-width:0}footer .ver,footer .pw{white-space:nowrap;flex:none}footer .ver{font-size:12px}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-start;justify-content:center;z-index:20;overflow-y:auto;padding:20px 10px}
 .ov.on{display:flex}
 .dlg{background:var(--card);border-radius:18px;width:min(640px,100%);padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
-/* V8.5.9: barra "Sair / Gravar" sempre à vista no fundo das janelas de edição */.sticky-acts{position:sticky;bottom:-20px;box-shadow:0 -6px 12px rgba(0,0,0,.06);background:var(--card);margin:14px -18px -18px!important;padding:12px 18px;border-top:2px solid var(--line);border-radius:0 0 18px 18px;z-index:3}
+/* V8.6.0: barra "Sair / Gravar" sempre à vista no fundo das janelas de edição */.sticky-acts{position:sticky;bottom:-20px;box-shadow:0 -6px 12px rgba(0,0,0,.06);background:var(--card);margin:14px -18px -18px!important;padding:12px 18px;border-top:2px solid var(--line);border-radius:0 0 18px 18px;z-index:3}
 .dlg h2{font-size:24px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
 .dlg h2 .x{margin-left:auto}
 .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -200,7 +200,7 @@ label.f .mpre input{border:0;border-radius:0;flex:1;min-width:0}
 .fph.big{width:96px;height:120px;background:#fff;border-radius:10px;border:1px solid var(--line)}
 .fvals input,#fFig input{text-align:center}#fFig #fcLoc,#fFig #fcTheme,#fFig #fcSub{text-align:center}
 .fstate{font-size:12px;font-weight:800;margin-top:4px;color:var(--mute)}
-.mpc .fph{width:74px;height:74px}#grid .mpc:not(.skc){cursor:pointer}#grid .mpc:not(.skc) .mopen{display:none}#grid .mpc.open .mopen{display:block}#grid .mpc.open{border-color:var(--b)}/* V8.5.9: linhas dos tipos de arrumação */.sntype{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 0;border-bottom:2px dashed var(--line)}.sntype input[data-k=t]{flex:1 1 160px;min-width:0;min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink);padding:8px 12px;font-size:17px;font-weight:700}.sntype .snq{display:flex;gap:6px;align-items:center}.sntype .snq .btn{min-width:48px;font-size:22px;padding:0}.sntype input[data-k=n]{width:84px;text-align:center;font-size:20px;font-weight:800;min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink)}
+.mpc .fph{width:74px;height:74px}#grid .mpc:not(.skc){cursor:pointer}#grid .mpc:not(.skc) .mopen{display:none}#grid .mpc.open .mopen{display:block}#grid .mpc.open{border-color:var(--b)}/* V8.6.0: linhas dos tipos de arrumação */.sntype{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 0;border-bottom:2px dashed var(--line)}.sntype input[data-k=t]{flex:1 1 160px;min-width:0;min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink);padding:8px 12px;font-size:17px;font-weight:700}.sntype .snq{display:flex;gap:6px;align-items:center}.sntype .snq .btn{min-width:48px;font-size:22px;padding:0}.sntype input[data-k=n]{width:84px;text-align:center;font-size:20px;font-weight:800;min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink)}
 .snrow{display:flex;gap:10px;align-items:center;justify-content:center;margin:6px 0 12px}.snrow .btn{min-width:56px;font-size:22px}.snrow input{width:110px;text-align:center;font-size:22px;font-weight:800;min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink)}
 .mdt{font-size:12px;font-weight:800;color:var(--mute);margin-top:8px}.mdon{margin-top:4px;border-top:1px dashed var(--line);padding-top:2px}.fset.don.sug{border-width:2px;border-color:light-dark(#237841,#5fbf7c)}.fset.don{background:light-dark(#e3f4e8,#1e3a28);border-color:light-dark(#9fd3ad,#2f6b43);color:light-dark(#1d5e33,#b9e6c6)}
 .mimg{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px}.mgav{font-size:13px;font-weight:800;color:var(--b);white-space:nowrap}.mpc h3{color:var(--ink)}
@@ -210,8 +210,8 @@ label.f .mpre input{border:0;border-radius:0;flex:1;min-width:0}
 #grid .mpc:not(.skc):not(.open) .mnm{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
 .mset{display:inline-flex;align-items:stretch;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--field)}
 .mset .fset{border:0;border-radius:0;background:transparent}
-/* V8.5.9: caixa "Muitas" ao lado da quantidade */.skm{display:inline-flex;align-items:center;gap:6px;font-weight:700;margin-left:10px;min-height:44px;cursor:pointer;white-space:nowrap}.skm input{width:22px;height:22px;min-height:0;accent-color:var(--red)}.skqf{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:800;color:var(--mute)}.skqf input[type=number]{border:2px solid var(--line);background:var(--field);border-radius:10px;padding:9px 11px;font-size:16px;min-height:44px;color:var(--ink);font-weight:600}.skm span{color:var(--ink);font-size:15px}.skq input:disabled,.skq .btn:disabled{opacity:.4}
-/* V8.5.9: na lista "Faz falta em", a etiqueta vem preenchida: verde suave = set para venda, vermelho suave = coleção */
+/* V8.6.0: caixa "Muitas" ao lado da quantidade */.skm{display:inline-flex;align-items:center;gap:6px;font-weight:700;margin-left:10px;min-height:44px;cursor:pointer;white-space:nowrap}.skm input{width:22px;height:22px;min-height:0;accent-color:var(--red)}.skqf{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:800;color:var(--mute)}.skqf input[type=number]{border:2px solid var(--line);background:var(--field);border-radius:10px;padding:9px 11px;font-size:16px;min-height:44px;color:var(--ink);font-weight:600}.skm span{color:var(--ink);font-size:15px}.skq input:disabled,.skq .btn:disabled{opacity:.4}
+/* V8.6.0: na lista "Faz falta em", a etiqueta vem preenchida: verde suave = set para venda, vermelho suave = coleção */
 .mset.col{background:rgba(208,16,18,.22);border-color:rgba(208,16,18,.55)}.mset.ven{background:rgba(35,140,70,.28);border-color:rgba(35,140,70,.65)}
 .mset .ok{background:var(--field)!important;border-left-color:inherit!important}
 .mleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mute);margin-top:6px}.mleg i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}.mleg .lv{background:rgba(35,140,70,.5)}.mleg .lc{background:rgba(208,16,18,.42)}
@@ -274,10 +274,10 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 .gcard{min-height:100px}.gcard .gt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;overflow-wrap:anywhere}.gcard .meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.skc{cursor:pointer}
 .gno{flex:none;width:72px;height:72px;border-radius:14px;background:var(--y);color:#1b1b1b;display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 30px Fredoka,sans-serif;line-height:1}.gno small{font:800 11px system-ui,sans-serif;text-transform:uppercase;margin-bottom:2px}
 .gbig{display:inline-block;background:var(--y);color:#1b1b1b;border-radius:8px;padding:3px 9px;font:600 17px Fredoka,sans-serif}.gbig small{font:700 12px system-ui,sans-serif}.gbig.none{background:var(--field);color:var(--mute);border:1px solid var(--line);font-size:14px}
-/* V8.5.9: descrição da peça no máximo 2 linhas (…), categoria numa linha */.skc .skd{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}.skc .skcat{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* V8.5.9: balão da gaveta com o nome por baixo, nunca mais largo do que "📦 Gaveta 12" */.gbig.g2{display:inline-flex;flex-direction:column;align-items:stretch;line-height:1.2;padding:4px 10px 5px}.gbig .gl1{white-space:nowrap}.gbig .gl2{display:block;width:0;min-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:700 13px system-ui,sans-serif;margin-top:1px}
+/* V8.6.0: descrição da peça no máximo 2 linhas (…), categoria numa linha */.skc .skd{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}.skc .skcat{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* V8.6.0: balão da gaveta com o nome por baixo, nunca mais largo do que "📦 Gaveta 12" */.gbig.g2{display:inline-flex;flex-direction:column;align-items:stretch;line-height:1.2;padding:4px 10px 5px}.gbig .gl1{white-space:nowrap}.gbig .gl2{display:block;width:0;min-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:700 13px system-ui,sans-serif;margin-top:1px}
 .skc .skrow{min-height:50px;align-items:flex-start}
-/* V8.5.9: cartões das peças todos da mesma altura: cada parte tem sempre o mesmo espaço (número 1 linha, descrição 2, categoria 1, gaveta 1) */#grid .skc{align-self:stretch;height:100%}.skc .gt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:28px}.skc .chip{flex:none}.skc .skd{line-height:1.35;height:2.7em}.skc .skcat{line-height:1.35;height:1.35em}.skc .skrow{flex-wrap:nowrap;min-width:0}.skc .gbig{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;line-height:1.4}
+/* V8.6.0: cartões das peças todos da mesma altura: cada parte tem sempre o mesmo espaço (número 1 linha, descrição 2, categoria 1, gaveta 1) */#grid .skc{align-self:stretch;height:100%}.skc .gt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:28px}.skc .chip{flex:none}.skc .skd{line-height:1.35;height:2.7em}.skc .skcat{line-height:1.35;height:1.35em}.skc .skrow{flex-wrap:nowrap;min-width:0}.skc .gbig{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;line-height:1.4}
 .skrow{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:6px}.skrow .btn{min-height:38px;padding:6px 14px}
 .chip.ok{color:var(--g);border-color:#8fc7a0}.btn.ok{background:light-dark(#e3f3e8,#18301f);color:var(--g);border-color:#8fc7a0}
 .ghit{border:0;background:var(--y);color:#1b1b1b;border-radius:8px;padding:4px 9px;font-size:12px;font-weight:800;min-height:32px;cursor:pointer;margin-top:6px}
@@ -356,7 +356,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <footer>
  <span class="verbox"><span class="ver" id="ver"></span><span class="copy" translate="no">© 2026 OFFbricks</span></span>
-  <span class="legal" translate="no">© 2026 Brickognize<br>LEGO is a trademark of the LEGO Group, which does not sponsor, authorize, or endorse this web site</span>
+  <span class="legal" translate="no">LEGO is a trademark of the LEGO Group, which does not sponsor, authorize, or endorse this web site</span>
  <span class="pw">Powered by: <picture><source srcset="logo-offbricks-claro.png" media="(prefers-color-scheme: dark)"><img src="logo-offbricks.png" alt="OFFbricks"></picture></span>
 </footer>
 
@@ -650,7 +650,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
  </div>
 </div>
 
-<!-- Armazém: gavetas, caixas, prateleiras… (V8.5.9) -->
+<!-- Armazém: gavetas, caixas, prateleiras… (V8.6.0) -->
 <div class="ov" id="ovSn" role="dialog" aria-modal="true" aria-labelledby="snTitle">
  <div class="dlg">
   <h2><span id="snTitle">Gavetas, caixas, prateleiras…</span></h2>
@@ -705,7 +705,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V8.5.9';
+const VERSION='V8.6.0';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -1847,7 +1847,7 @@ function vibe(){try{if(navigator.vibrate&&navigator.vibrate(45))return}catch(e){
  try{if(!buzzSw){buzzSw=document.createElement('label');buzzSw.setAttribute('aria-hidden','true');buzzSw.style.cssText='position:fixed;left:-99px;top:0;width:1px;height:1px;overflow:hidden;opacity:0';
   const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;buzzSw.appendChild(i);document.body.appendChild(buzzSw)}buzzSw.click()}catch(e){}}
 function buzz(kind){if(buzzOn)vibe();beep(kind)}
-/* V8.5.9: idioma da app (o idiomas.js traduz os textos) */
+/* V8.6.0: idioma da app (o idiomas.js traduz os textos) */
 $$('#langs [data-lang]').forEach(b=>{b.classList.toggle('on',b.dataset.lang===(window.OFF_LANG||'pt'));b.onclick=()=>{if(b.dataset.lang!==(window.OFF_LANG||'pt'))window.OFF_setLang(b.dataset.lang)}});
 $('#iBuzz').addEventListener('change',e=>{buzzOn=e.target.checked;store.set(KBZ,buzzOn)});
 $('#iSnd').addEventListener('change',e=>{sndN=+e.target.value||0;store.set(KSN,sndN);beep('plus')});
@@ -2258,7 +2258,7 @@ $('#fileImp').onchange=async e=>{
 // offsets.stock: g = gaveta de cada categoria {"Top|Sub":nº}; n = nome dado a cada gaveta {nº:"…"};
 // p = peças que tens {id:{t:data, c:[{cor,q}]}}  (c vazio = tens, sem cor nem quantidade registadas)
 const KSK='offsets.stock';
-// V8.5.9: tipos de arrumação. stock.k=[{t:'',n:100},{t:'Caixa',n:15},…] (t vazio = "Gaveta"). Por dentro continuam numeradas 1…N seguidas
+// V8.6.0: tipos de arrumação. stock.k=[{t:'',n:100},{t:'Caixa',n:15},…] (t vazio = "Gaveta"). Por dentro continuam numeradas 1…N seguidas
 // (stock.g e stock.n usam esse número); no ecrã cada tipo tem a sua numeração: Gaveta 1…100, Caixa 1…15…
 const SK_MAX=1000,skK=()=>Array.isArray(stock.k)&&stock.k.length?stock.k:[{t:'',n:Math.max(1,Math.min(SK_MAX,+stock.size||100))}];
 const skN=()=>Math.max(1,Math.min(SK_MAX,skK().reduce((a,r)=>a+(+r.n||0),0)));
@@ -2271,7 +2271,7 @@ const gNa=g=>{const x=gInfo(g);return x.t?'em '+x.t+' '+x.i:'na gaveta '+x.i}; /
 let stock=store.get(KSK,null);if(!stock||typeof stock!=='object')stock={};
 stock.g=stock.g||{};stock.n=stock.n||{};stock.p=stock.p||{};
 if(!Array.isArray(stock.k)||!stock.k.length)stock.k=[{t:'',n:Math.max(1,Math.min(SK_MAX,+stock.size||100))}];stock.size=skN();
-// V8.5.9: "muitas" passa a ser uma caixa própria (m:true); antes era a quantidade 999
+// V8.6.0: "muitas" passa a ser uma caixa própria (m:true); antes era a quantidade 999
 const skMig=st=>{Object.values(st.p||{}).forEach(h=>(h&&h.c||[]).forEach(c=>{if(c&&c.q!==''&&c.q!=null&&+c.q>=999){c.m=true;c.q=''}}));return st};
 skMig(stock);
 const saveStock=()=>{if(!store.set(KSK,stock))saveFail();else memCheck()};
@@ -2344,7 +2344,7 @@ const drawerOf=id=>{const ci=catOfPart(id);if(ci==null)return null;const g=stock
 const blImg=id=>`https://img.bricklink.com/ItemImage/PL/${encodeURIComponent(id)}.png`;
 const skImg=id=>`<img src="${esc(blImg(id))}" alt="" loading="lazy" data-fb="part">`;
 document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.dataset.fb==='part'){t.removeAttribute('data-fb');t.outerHTML=PART}},true);
-// V8.5.9: o nome dado à gaveta vai por baixo, no mesmo balão, cortado à largura da linha de cima
+// V8.6.0: o nome dado à gaveta vai por baixo, no mesmo balão, cortado à largura da linha de cima
 const gBadge=g=>g?`<span class="gbig${stock.n[g]?' g2':''}"><span class="gl1">📦 ${gLblH(g)}</span>${stock.n[g]?`<small class="gl2" translate="no">${esc(stock.n[g])}</small>`:''}</span>`:'<span class="gbig none">Sem gaveta</span>';
 const haveTxt=h=>{if(!h)return '';const c=h.c||[];if(!c.length)return 'Tenho';
  return 'Tenho: '+c.map(x=>[x.cor,x.m?'muitas':x.q!=null&&x.q!==''?x.q:'',({novo:'(novo)',usado:'(usado)',mau:'(mau estado)'})[x.e]||''].filter(Boolean).join(' ')||'sem cor').join(' · ')};
@@ -2385,7 +2385,7 @@ function skCard(x){const id=x[0],h=stock.p[id],g=drawerOf(id);
  return `<div class="fcard mpc skc" data-part="${esc(id)}"><div class="fph">${skImg(id)}</div><div style="flex:1;min-width:0">
   <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><b class="gt">${esc(id)}</b>${h?'<span class="chip ok">✓ Tenho</span>':''}</div>
   <div class="meta skd">${esc(x[1]||'')}</div><div class="meta skcat">${x[2]!=null?esc(catName(x[2])):'&nbsp;'}</div>
-  <div class="skrow">${gBadge(g)}</div></div></div>`} // V8.5.9: cartão simples; os pormenores estão na ficha da peça (tocar no cartão)
+  <div class="skrow">${gBadge(g)}</div></div></div>`} // V8.6.0: cartão simples; os pormenores estão na ficha da peça (tocar no cartão)
 $('#qs').addEventListener('input',render);$('#skView').addEventListener('input',render);
 
 /* ficha da peça no stock: tenho / não tenho, cores e quantidades (opcionais) */
@@ -2393,7 +2393,7 @@ let skId=null;
 function openPart(id){skId=id;const x=CAT.byId.get(String(id).toLowerCase())||[id,'',null],g=drawerOf(id);
  $('#spTitle').textContent=id;$('#spHead').innerHTML=`<div class="fph big">${skImg(id)}</div><div style="min-width:0"><b>${esc(id)}</b><small>${esc(x[1]||'')}</small>${x[2]!=null?`<small>${esc(catName(x[2]))}</small>`:''}<div style="margin-top:6px">${gBadge(g)}</div></div>`;
  spSnap=JSON.stringify(stock.p[skId]??null);spRender();show('#ovSp')}
-/* V8.5.9: escolher a cor numa lista própria (as cores do OFFcolours, se já foi aberto; senão as mais comuns), com procura */
+/* V8.6.0: escolher a cor numa lista própria (as cores do OFFcolours, se já foi aberto; senão as mais comuns), com procura */
 const SK_COLS0=[['Black','05131D'],['White','FFFFFF'],['Light Bluish Gray','A0A5A9'],['Dark Bluish Gray','6C6E68'],['Light Gray','9BA19D'],['Dark Gray','6D6E5C'],['Red','C91A09'],['Dark Red','720E0F'],
  ['Blue','0055BF'],['Dark Blue','0A3463'],['Medium Blue','5A93DB'],['Bright Light Blue','9FC3E9'],['Medium Azure','36AEBF'],['Dark Azure','078BC9'],['Yellow','F2CD37'],['Bright Light Yellow','FFF03A'],
  ['Orange','FE8A18'],['Bright Light Orange','F8BB3D'],['Dark Orange','A95500'],['Green','237841'],['Bright Green','4B9F4A'],['Dark Green','184632'],['Lime','BBE90B'],['Olive Green','9B9A5A'],['Sand Green','A0BCAC'],
@@ -2418,7 +2418,7 @@ function colRender(cur){const q=$('#colQ').value.trim().toLowerCase(),ws=q.split
 $('#colQ').addEventListener('input',()=>colRender(null));
 $('#colQ').addEventListener('keydown',e=>{if(e.key==='Enter'){const f=$('#colList .colrow');if(f)f.click()}});
 $('#colList').addEventListener('click',e=>{const b=e.target.closest('[data-col]');if(!b)return;const v=b.dataset.col;hide('#ovCol');if(colCb)colCb(v);colCb=null});
-// V8.5.9: cada linha = uma cor e um estado: {cor, q, e:'novo'|'usado'|'mau'|'', pc: compra €/peça, pv: venda €/peça, nota} (tudo opcional)
+// V8.6.0: cada linha = uma cor e um estado: {cor, q, e:'novo'|'usado'|'mau'|'', pc: compra €/peça, pv: venda €/peça, nota} (tudo opcional)
 const SK_EST={novo:'Novo',usado:'Usado',mau:'Mau estado'};
 const skNum=v=>{v=String(v??'').trim().replace(',','.');if(v==='')return '';const n=parseFloat(v);return isNaN(n)||n<0?'':Math.round(n*1000)/1000};
 const skPriceTxt=v=>v===''||v==null?'':String(v).replace('.',',');
@@ -2472,7 +2472,7 @@ $('#spCols').addEventListener('click',async e=>{const r=e.target.closest('.skcol
 // lista de cores para escolher (a do OFFcolours, se já foi aberta); também se pode escrever à mão
 (()=>{const c=store.get('cores.list2',null),L=c&&Array.isArray(c.v)?c.v:[];$('#dlSkCores').innerHTML=[...new Set(L.map(x=>x.bl||x.name).filter(Boolean))].sort().map(n=>`<option value="${esc(n)}">`).join('')})();
 
-/* V8.5.9: juntar ao Armazém as peças de um set desmontado (inventário do Rebrickable, sem as peças em falta do set) */
+/* V8.6.0: juntar ao Armazém as peças de um set desmontado (inventário do Rebrickable, sem as peças em falta do set) */
 let lotList=null,lotUndo=null,lotSeq=0;
 // número da peça no Armazém (lista do BrickLink): o mesmo, um número alternativo conhecido, ou o que o Rebrickable diz ser o do BrickLink
 const skKeyFor=rb=>{const k=String(rb).toLowerCase();let x=CAT&&CAT.byId.get(k);if(x)return String(x[0]);
@@ -2531,7 +2531,7 @@ function sgRender(){const cs=drawerCats(skG);$('#sgCatsN').textContent=` (${cs.l
  const P=havePartsIn(skG).sort((a,b)=>a.localeCompare(b,'pt',{numeric:true}));
  $('#sgParts').innerHTML=P.map(id=>{const x=CAT.byId.get(id.toLowerCase())||[id,''];return `<button type="button" class="frow" data-part="${esc(id)}"><span class="fph">${skImg(id)}</span><span style="min-width:0;text-align:left"><b>${esc(id)}</b><small>${esc(x[1])}</small><small style="display:block">${esc(haveTxt(stock.p[id]))}</small></span><span></span></button>`}).join('')||'<p class="hint">Ainda não registaste peças desta gaveta.</p>';
  $('#sgPartsN').textContent=P.length?` (${P.length})`:''}
-// V8.5.9: o nome da gaveta só fica guardado ao tocar em "Gravar"
+// V8.6.0: o nome da gaveta só fica guardado ao tocar em "Gravar"
 $('#sgAddSel').addEventListener('change',e=>{const i=e.target.value;if(i==='')return;stock.g[catKey(+i)]=skG;saveStock();sgRender();render()});
 $('#sgCats').addEventListener('click',e=>{const b=e.target.closest('[data-out]');if(!b)return;delete stock.g[catKey(+b.dataset.out)];saveStock();sgRender();render()});
 /* todas as categorias de uma vez: escolher a gaveta de cada uma */
@@ -2542,7 +2542,7 @@ function openCatList(onlyFree){const L=CAT.c.map((c,i)=>i).filter(i=>!onlyFree||
  show('#ovSc')}
 $('#scList').addEventListener('change',e=>{const s=e.target.closest('select[data-ci]');if(!s)return;const k=catKey(+s.dataset.ci);if(s.value)stock.g[k]=+s.value;else delete stock.g[k];saveStock();render()});
 $('#skCatsBtn').onclick=()=>{if(CAT)openCatList(false)};
-// V8.5.9: tipos de arrumação (gavetas, caixas, prateleiras, sacos…). Cada linha: nome no singular + quantas.
+// V8.6.0: tipos de arrumação (gavetas, caixas, prateleiras, sacos…). Cada linha: nome no singular + quantas.
 // Ao mudar, o número de cada uma por dentro é refeito; as categorias e os nomes acompanham. As que saem são as últimas de cada tipo.
 let snRows=[];
 const snT=t=>{t=(t||'').trim();return t.toLowerCase()==='gaveta'||t.toLowerCase()===String(T('Gaveta')).toLowerCase()?'':t}; // "Gaveta" escrito à mão = o tipo normal
@@ -2593,7 +2593,7 @@ function stockHit(p){if(!CAT)return '';const h=stock.p[p.part];if(!h)return '';c
 // O telemóvel trata a página como um login quando há um campo de palavra-passe, e passa a sugerir palavras-passe
 // em todas as caixas de texto. Por isso o campo da palavra-passe do Rebrickable só existe como tal com a janela aberta.
 function pwField(on){const i=$('#iRbPass'),u=$('#iRbUser');if(!i)return;i.type=on?'password':'text';i.autocomplete=on?'current-password':'off';if(u)u.autocomplete=on?'username':'off'}
-/* V8.5.9: janelas de edição com "Gravar" e "Sair". Sair (ou ✕, Esc, tocar fora) não grava: volta ao que estava quando a janela abriu.
+/* V8.6.0: janelas de edição com "Gravar" e "Sair". Sair (ou ✕, Esc, tocar fora) não grava: volta ao que estava quando a janela abriu.
    Se houver alterações, pergunta antes de as deitar fora. */
 let spSnap=null,sgSnap=null;
 const sgName=()=>{const v=$('#sgName').value.trim();if(v)stock.n[skG]=v;else delete stock.n[skG]};

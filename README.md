@@ -614,3 +614,6 @@ As escolhas ficam guardadas para a vez seguinte.
 
 ## V8.5.9
 - Fundo das páginas: "© 2026 OFFbricks" por baixo da versão, em letra pequena (OFFsets, OFFspares, OFFparts, OFFcolours).
+
+## V8.6.0
+- Fundo das páginas: sai a linha "© 2026 Brickognize"; fica só "LEGO is a trademark of the LEGO Group…".
