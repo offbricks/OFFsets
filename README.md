@@ -629,3 +629,6 @@ As escolhas ficam guardadas para a vez seguinte.
 - As gavetas a que a app tinha dado nome em português passam ao nome do BrickLink: Armas -> Minifigure, Weapon; Utensílios -> Minifigure, Utensil.
 - Só ocupa essas gavetas para as categorias novas e só dá nome à gaveta se ela ainda não tiver um. O OFFparts mostra as mesmas gavetas.
 - Variantes de troncos e pernas que não estão na lista (ex.: números do Rebrickable) vão para a gaveta dos troncos ou das pernas.
+
+## V8.6.3
+- OFFparts, "# Escrever número": a peça aparece com uma lista para escolher a cor (primeiro as cores em que faz falta nos teus sets, depois as que já tens no Armazém, depois todas). Só depois de escolher a cor é que a app diz se a peça faz falta em algum set.

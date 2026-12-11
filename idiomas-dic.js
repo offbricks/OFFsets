@@ -1025,4 +1025,8 @@ window.OFF_DIC={"(LEGO Alemanha). Mantive o valor que já estava escrito.":["(LE
 "Escolhe para onde passam:":["Choose where they go:","Vælg, hvor de skal hen:"],
 "passaram para":["moved to","blev flyttet til"],
 "Imagem do set":["Set image","Sætbillede"],
-"Escreve o nome do set (ou usa \"Procurar na NET\").":["Write the set name (or use \"Search online\").","Skriv sættets navn (eller brug \"Søg online\")."]};
+"Escreve o nome do set (ou usa \"Procurar na NET\").":["Write the set name (or use \"Search online\").","Skriv sættets navn (eller brug \"Søg online\")."],
+"— Escolhe a cor —":["— Choose the colour —","— Vælg farven —"],
+"Em falta nos teus sets":["Missing in your sets","Mangler i dine sæt"],
+"Já tens no Armazém":["Already in your Storage","Allerede på dit Lager"],
+"Escolhe a cor para ver se esta peça faz falta em algum set.":["Choose the colour to see whether this part is missing in any set.","Vælg farven for at se, om klodsen mangler i et sæt."]};
