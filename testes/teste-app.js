@@ -65,7 +65,7 @@ const INV_FIG=[row('3626c','Minifig Head',14,'Yellow',1),row('973c01','Torso',4,
  // V8.4.0: ficha de uma peça com estado e preços (+ e −) e "Set desmontado"
  passo='stock: ficha da peça';await p.fill('#qs','3710');await p.waitForTimeout(500);
  const pc=await p.$('#grid [data-part="3710"] .gt');if(pc){await pc.click();await p.waitForTimeout(300);
-  const plus=await p.$('#spCols [data-q="1"]');if(plus){await plus.click();await p.waitForTimeout(150)}
+  const plus=await p.$('#spCols [data-q="1"]:not([disabled])');if(plus){await plus.click();await p.waitForTimeout(150)}
   console.log('Ficha da peça 3710:',await txt('#spCols .sktl .meta').catch(()=>''),'| total:',await txt('#spTot').catch(()=>''));await fechar()}
  else erros.push('['+passo+'] a peça 3710 não aparece na procura');
  await p.fill('#qs','');passo='stock: set desmontado';

@@ -63,6 +63,8 @@ for(let g=1;g<=10;g++)if(chance(.5))stock.n[g]='Gaveta '+g;
 ['3022','3666','3710','2780','6558','3623'].forEach(id=>{const c=[];const n=1+Math.floor(rnd()*3);
  for(let i=0;i<n;i++){const o={cor:pick(COLORS)[1],q:pick([1,12,'',999,40])};if(chance(.7))o.e=pick(['novo','usado','mau']);if(chance(.6))o.pc=pick([0.03,0.1,0.25]);if(chance(.5))o.pv=pick([0.05,0.2,0.5]);if(chance(.3))o.nota=pick(['lote da feira','do set 6020','limpas']);if(chance(.15)){o.m=true;if(chance(.5))o.q=''}c.push(o)}
  stock.p[id]={t:'2026-11-0'+(1+Math.floor(rnd()*9)),c}});
+// V8.6.2: peças de minifiguras com gaveta própria (cabeças, troncos, pernas, chapéus, escudos, Body Wear) e variantes que não estão na lista
+['3626bpb0001','973pb0012c01','970c00','3624','3846','2524','973pr9999c01','970c00pr9999'].forEach(id=>{stock.p[id]=chance(.5)?{t:'2026-12-01',c:[{cor:pick(COLORS)[1],q:pick([1,3,''])}]}:{}});
 const backup={app:'OFFsets',version:'teste',exported:new Date(now).toISOString(),cfg:{rbKey:'chave-falsa',bsUrl:''},sets,figs,stock};
 fs.writeFileSync(path.join(__dirname,'dados-exemplo.json'),JSON.stringify(backup));
 console.log('sets',sets.length,'fichas de minifiguras',Object.keys(figs).length,'tamanho',Math.round(JSON.stringify(backup).length/1024)+' KB');

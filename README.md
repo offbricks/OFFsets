@@ -620,3 +620,10 @@ As escolhas ficam guardadas para a vez seguinte.
 
 ## V8.6.1
 - Ficha de um set novo: não deixa guardar sem o **Nome** do set (aparece um aviso por baixo do campo). Os sets antigos sem nome continuam a poder ser editados.
+
+## V8.6.2
+- Armazém: as peças das minifiguras que estavam de fora passam a ter gaveta (lista do BrickLink, mais 26 233 tipos de peça):
+  90 Cabeças (Head, Head Modified), 91 Troncos (Torso, Torso Assembly), 92 Pernas (Legs, normais, decoradas e modificadas),
+  93 Chapéus e cabelos (Headgear, Headgear Accessory, Hair), 94 Escudos (Shield), 95 Pescoço e costas (Body Wear).
+- Só ocupa essas gavetas para as categorias novas e só dá nome à gaveta se ela ainda não tiver um. O OFFparts mostra as mesmas gavetas.
+- Variantes de troncos e pernas que não estão na lista (ex.: números do Rebrickable) vão para a gaveta dos troncos ou das pernas.

@@ -90,7 +90,7 @@ dialog label{display:block;font-weight:700;margin:12px 0 4px}
 .upd{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;background:#1b1d21;color:#fff;border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 8px 24px rgba(0,0,0,.3)}
 .upd button{background:var(--yel);color:#1b1d21}
 footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:2px solid var(--line);padding:12px max(4vw,16px);max-width:780px;margin:0 auto}
-/* V8.6.1: "© 2026 OFFbricks" por baixo da versão */footer .verbox{display:flex;flex-direction:column;flex:none;white-space:nowrap;line-height:1.35}footer .copy{font-size:11px;opacity:.85;color:var(--mut)}/* V8.6.1: linha legal no fundo */footer .legal{flex:1 1 0;text-align:center;font-size:10px;line-height:1.35;opacity:.85;min-width:0}footer .ver,footer .pw{white-space:nowrap;flex:none}footer .ver{font-size:12px;color:var(--mut)}
+/* V8.6.2: "© 2026 OFFbricks" por baixo da versão */footer .verbox{display:flex;flex-direction:column;flex:none;white-space:nowrap;line-height:1.35}footer .copy{font-size:11px;opacity:.85;color:var(--mut)}/* V8.6.2: linha legal no fundo */footer .legal{flex:1 1 0;text-align:center;font-size:10px;line-height:1.35;opacity:.85;min-width:0}footer .ver,footer .pw{white-space:nowrap;flex:none}footer .ver{font-size:12px;color:var(--mut)}
 footer .pw{font-size:14px;display:flex;align-items:center;gap:8px}
 footer .pw img{height:25px;width:auto}
 [hidden]{display:none!important}
@@ -191,7 +191,7 @@ footer .pw{margin-left:auto!important;margin-right:0!important}
 </main>
 
 <footer>
-  <span class="verbox"><span class="ver" id="ver">Versão V8.6.1</span><span class="copy" translate="no">© 2026 OFFbricks</span></span>
+  <span class="verbox"><span class="ver" id="ver">Versão V8.6.2</span><span class="copy" translate="no">© 2026 OFFbricks</span></span>
   <span class="legal" translate="no">LEGO is a trademark of the LEGO Group, which does not sponsor, authorize, or endorse this web site</span>
   <span class="pw">Powered by: <picture><source srcset="logo-offbricks-claro.png" media="(prefers-color-scheme: dark)"><img src="logo-offbricks.png" alt="OFFbricks"></picture></span>
 </footer>
@@ -216,7 +216,7 @@ footer .pw{margin-left:auto!important;margin-right:0!important}
 
 <script>
 {
-const VER='V8.6.1';
+const VER='V8.6.2';
 const TEST=!!window.OFF_TEST; // versão de teste: reconhecimento simulado
 const BG='https://api.brickognize.com/predict/parts/';
 const $=id=>document.getElementById(id);
@@ -240,7 +240,14 @@ async function loadCat(){
   j.stem=new Map();j.p.forEach(x=>{const st=(String(x[0]).match(/^\d{4,}/)||[])[0];if(!st)return;const o=j.stem.get(st);if(o===undefined)j.stem.set(st,x);else if(o&&o[2]!==x[2])j.stem.set(st,null)});
   j.dec=new Map();j.c.forEach((c,i)=>{if(c[0]==='Decorated')j.dec.set(c[1],i)});
   j.decX=new Map();j.c.forEach((c,i)=>{if(c[0]!=='Decorated'&&/, Decorated$/.test(c[1]))j.decX.set(c[0]+', '+c[1].replace(/, Decorated$/,''),i)});
-  CAT=j;return j;
+  CAT=j;
+  // V8.6.2: as mesmas gavetas 90 a 95 que o OFFsets dá às cabeças, troncos, pernas, chapéus/cabelos, escudos e "Body Wear" das minifiguras
+  if(stock.init&&!stock.mig862&&j.c.some(c=>c[0]==='Minifigure'&&c[1]==='Head')){
+   [[90,'Cabeças',['Head','Head, Modified']],[91,'Troncos',['Torso','Torso Assembly','Torso Assembly, Decorated']],[92,'Pernas',['Legs','Legs, Decorated','Legs, Modified','Legs, Modified, Decorated']],
+    [93,'Chapéus e cabelos',['Headgear','Headgear Accessory','Hair']],[94,'Escudos',['Shield']],[95,'Pescoço e costas',['Body Wear']]].forEach(([g,n,subs])=>{
+    subs.forEach(sb=>{const k='Minifigure|'+sb;if(stock.g[k]==null)stock.g[k]=g});if(!stock.n[g])stock.n[g]=n});
+   stock.mig862=1;ls.set('offsets.stock',stock)}
+  return j;
 }
 const catKey=ci=>CAT.c[ci][0]+'|'+CAT.c[ci][1];
 const catName=ci=>CAT.c[ci][0]==='Decorated'?CAT.c[ci][1]+', Decorated':CAT.c[ci][1]?CAT.c[ci][0]+', '+CAT.c[ci][1]:CAT.c[ci][0];
@@ -248,12 +255,12 @@ const catBase=b=>{const B=CAT.byId;let x=B.get(b);if(!x)x=B.get(b.replace(/c\d+$
  if(!x){const st=(b.match(/^\d{4,}/)||[])[0];if(st)x=CAT.stem.get(st)||null}
  return x||null};
 const catOfPart=id=>{const k=String(id).toLowerCase();let x=CAT.byId.get(k);if(x)return x[2];
- if(CAT.nx.has((k.match(/^\d+/)||[])[0]))return null;
+ {const fm=(k.match(/^\d+/)||[])[0];if(CAT.nx.has(fm))return CAT.xc&&CAT.xc[fm]!=null?+CAT.xc[fm]:null} // V8.6.2: pernas e troncos têm gaveta
  const m=/^(.+?)(?:pr|pb|px|pat|p)\d+.*$/.exec(k);if(m){const bx=catBase(m[1]);if(bx){const nm=catName(bx[2]),di=CAT.dec.get(nm)??CAT.decX.get(nm);return di!=null?di:bx[2]}}
  x=catBase(k.replace(/c\d+$/,''));
  return x&&x[0].toLowerCase()!==k?x[2]:null};
 const drawerOf=id=>{const ci=catOfPart(id);if(ci==null)return null;const g=stock.g[catKey(ci)];return g?+g:null};
-// V8.6.1: gavetas, caixas, prateleiras… (como no OFFsets): cada tipo tem a sua numeração
+// V8.6.2: gavetas, caixas, prateleiras… (como no OFFsets): cada tipo tem a sua numeração
 const gInfo=g=>{const K=Array.isArray(stock.k)&&stock.k.length?stock.k:[{t:'',n:+stock.size||100}],c={};let at=0;for(const r of K){const t=(r.t||'').trim(),key=t.toLowerCase();for(let j=0;j<(+r.n||0);j++){at++;c[key]=(c[key]||0)+1;if(at===+g)return {t,i:c[key]}}}return {t:'',i:+g}};
 const gLbl=g=>{const x=gInfo(g);return x.t?x.t+' '+x.i:T('Gaveta')+' '+x.i};
 // guardar no Armazém: mesma forma que o OFFsets ({t:data, c:[{cor,q}]})
@@ -460,7 +467,7 @@ $('pieces').addEventListener('click',e=>{
 });
 $('clear').addEventListener('click',()=>{pieces.forEach(p=>p.url&&URL.revokeObjectURL(p.url));pieces=[];tagN=0;$('shot').hidden=true;status('');draw()});
 
-/* ---------- Set montado: identificar o set por uma foto (veio do OFFspares na V8.6.1) ---------- */
+/* ---------- Set montado: identificar o set por uma foto (veio do OFFspares na V8.6.2) ---------- */
 const mySets=(()=>{try{return (ls.get('offsets.sets',[])||[]).filter(s=>s&&s.dest!=='vend')}catch(e){return []}})();
 const normN=v=>{v=String(v||'').trim();return v&&!/-\d+$/.test(v)?v+'-1':v};
 const mineBadge=num=>{const n=mySets.filter(s=>normN(s.num)===normN(num)).length;return n?`<span class="mine">${n>1?'Tens '+n+' exemplares!':'Tens este set!'}</span>`:''};

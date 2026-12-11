@@ -82,7 +82,7 @@ Fanen **Manglende klodser** samler alle de klodser, der mangler i dine sæt og m
 
 I en skuffes vindue og på en klods' kort bliver intet gemt, før du trykker på **Gem**. **Afslut** lukker uden at gemme: hvis du har ændret noget, spørger appen først, om du virkelig vil afslutte uden at gemme.
 - **📦 Adskil sæt** tilføjer alle klodserne fra et af dine sæt til Lager på én gang, med farve og antal og uden dem, der mangler. Du vælger klodsernes stand, og om ekstraklodserne skal med. Sættet forsvinder fra din liste, og minifigurerne bliver løse (med pris, stjerner og placering). Skriv sætnummeret; har du mere end ét eksemplar, viser appen dem alle (med det interne nummer), og du vælger hvilket. Hvis du tager fejl, så tryk på **↩ Fortryd**: sættet kommer tilbage, minifigurerne kommer tilbage i det, og klodserne forlader Lager.
-- Ben, torsoer og Body Wear til minifigurer har ingen skuffe.
+- Minifigurernes dele har deres egne skuffer, som tabellen viser. Hoveder og kroppe til babyer og børn ligger i Hoveder (90) og Body Parts (98).
 
 | Skuffe | Indhold |
 | --- | --- |
@@ -91,6 +91,12 @@ I en skuffes vindue og på en klods' kort bliver intet gemt, før du trykker på
 | 98 | Body Parts |
 | 97 | Friends (tilbehør) |
 | 96 | Våben |
+| 95 | Hals og ryg (Body Wear: rygsække, kraver, iltflasker…) |
+| 94 | Skjolde |
+| 93 | Hatte og hår (med hjelme og tilbehør) |
+| 92 | Ben |
+| 91 | Torsoer |
+| 90 | Hoveder |
 
 ## Udstilling, katalog og andre apps
 

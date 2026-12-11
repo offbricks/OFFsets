@@ -82,7 +82,7 @@ O **Armazém** é o teu stock de peças soltas, arrumado em gavetas numeradas.
 
 Na janela de uma gaveta e na ficha de uma peça, nada fica guardado até tocares em **Gravar**. **Sair** fecha sem gravar: se mudaste alguma coisa, a app pergunta primeiro se queres mesmo sair sem gravar.
 - **📦 Desmontar set** junta ao Armazém, de uma vez, as peças de um set teu, já com cor e quantidade e sem as que lhe faltam. Escolhes o estado das peças e se entram as peças extra. O set sai da tua lista e as minifiguras dele passam a soltas (com preço, estrelas e localização). Escreve o número do set; se tiveres mais do que um exemplar, a app mostra-os todos (com o número interno) e escolhes qual. Se te enganares, toca em **↩ Desfazer**: o set volta, as minifiguras voltam para dentro dele e as peças saem do Armazém.
-- Pernas, torsos e Body Wear de minifiguras não têm gaveta.
+- As peças das minifiguras têm gavetas próprias, como mostra a tabela. Cabeças e corpos de bebés e crianças estão nas Cabeças (90) e nas Body Parts (98).
 
 | Gaveta | Conteúdo |
 | --- | --- |
@@ -91,6 +91,12 @@ Na janela de uma gaveta e na ficha de uma peça, nada fica guardado até tocares
 | 98 | Body Parts |
 | 97 | Friends (acessórios) |
 | 96 | Armas |
+| 95 | Pescoço e costas (Body Wear: mochilas, golas, garrafas de mergulho…) |
+| 94 | Escudos |
+| 93 | Chapéus e cabelos (com capacetes e acessórios) |
+| 92 | Pernas |
+| 91 | Troncos |
+| 90 | Cabeças |
 
 ## Montra, catálogo e outras apps
 

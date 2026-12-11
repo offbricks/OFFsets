@@ -82,7 +82,7 @@ The **Missing parts** tab gathers in one list all the parts missing from your se
 
 In a drawer's window and in a part's record, nothing is kept until you tap **Save**. **Exit** closes without saving: if you changed something, the app first asks whether you really want to exit without saving.
 - **📦 Dismantle set** adds all the parts of one of your sets to Storage at once, with colour and quantity and without the ones it's missing. You choose the condition of the parts and whether the extra parts are included. The set leaves your list and its minifigures become loose ones (with price, stars and location). Type the set number; if you have more than one copy, the app shows them all (with the internal number) and you choose which. If you make a mistake, tap **↩ Undo**: the set comes back, the minifigures go back into it and the parts leave Storage.
-- Minifigure legs, torsos and Body Wear have no drawer.
+- Minifigure parts have their own drawers, as the table shows. Heads and bodies of babies and children are in Heads (90) and Body Parts (98).
 
 | Drawer | Contents |
 | --- | --- |
@@ -91,6 +91,12 @@ In a drawer's window and in a part's record, nothing is kept until you tap **Sav
 | 98 | Body Parts |
 | 97 | Friends (accessories) |
 | 96 | Weapons |
+| 95 | Neck and back (Body Wear: backpacks, collars, air tanks…) |
+| 94 | Shields |
+| 93 | Hats and hair (with helmets and accessories) |
+| 92 | Legs |
+| 91 | Torsos |
+| 90 | Heads |
 
 ## Showcase, catalogue and other apps
 
