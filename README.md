@@ -623,7 +623,9 @@ As escolhas ficam guardadas para a vez seguinte.
 
 ## V8.6.2
 - Armazém: as peças das minifiguras que estavam de fora passam a ter gaveta (lista do BrickLink, mais 26 233 tipos de peça):
-  90 Cabeças (Head, Head Modified), 91 Troncos (Torso, Torso Assembly), 92 Pernas (Legs, normais, decoradas e modificadas),
-  93 Chapéus e cabelos (Headgear, Headgear Accessory, Hair), 94 Escudos (Shield), 95 Pescoço e costas (Body Wear).
+  90 Minifigure, Head (com Head, Modified), 91 Minifigure, Torso (com Torso Assembly e Torso Assembly, Decor.),
+  92 Minifigure, Legs (com Legs, Decorated / Modified / Modified, Decorated), 93 Minifigure, Headgear (com Headgear Accessory e Hair),
+  94 Minifigure, Shield, 95 Minifigure, Body Wear. As gavetas ficam com o nome da categoria principal, como no BrickLink.
+- As gavetas a que a app tinha dado nome em português passam ao nome do BrickLink: Armas -> Minifigure, Weapon; Utensílios -> Minifigure, Utensil.
 - Só ocupa essas gavetas para as categorias novas e só dá nome à gaveta se ela ainda não tiver um. O OFFparts mostra as mesmas gavetas.
 - Variantes de troncos e pernas que não estão na lista (ex.: números do Rebrickable) vão para a gaveta dos troncos ou das pernas.

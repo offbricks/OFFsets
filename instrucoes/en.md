@@ -82,21 +82,21 @@ The **Missing parts** tab gathers in one list all the parts missing from your se
 
 In a drawer's window and in a part's record, nothing is kept until you tap **Save**. **Exit** closes without saving: if you changed something, the app first asks whether you really want to exit without saving.
 - **📦 Dismantle set** adds all the parts of one of your sets to Storage at once, with colour and quantity and without the ones it's missing. You choose the condition of the parts and whether the extra parts are included. The set leaves your list and its minifigures become loose ones (with price, stars and location). Type the set number; if you have more than one copy, the app shows them all (with the internal number) and you choose which. If you make a mistake, tap **↩ Undo**: the set comes back, the minifigures go back into it and the parts leave Storage.
-- Minifigure parts have their own drawers, as the table shows. Heads and bodies of babies and children are in Heads (90) and Body Parts (98).
+- Minifigure parts have their own drawers, as the table shows. Heads and bodies of babies and children are in drawers 90 (Minifigure, Head) and 98 (Body Parts).
 
 | Drawer | Contents |
 | --- | --- |
 | 100 | Decorated (all parts with a printed pattern) |
-| 99 | Utensils (minifigures and mini dolls) |
+| 99 | Minifigure, Utensil (minifigure and mini doll utensils) |
 | 98 | Body Parts |
 | 97 | Friends (accessories) |
-| 96 | Weapons |
-| 95 | Neck and back (Body Wear: backpacks, collars, air tanks…) |
-| 94 | Shields |
-| 93 | Hats and hair (with helmets and accessories) |
-| 92 | Legs |
-| 91 | Torsos |
-| 90 | Heads |
+| 96 | Minifigure, Weapon |
+| 95 | Minifigure, Body Wear (backpacks, collars, air tanks…) |
+| 94 | Minifigure, Shield |
+| 93 | Minifigure, Headgear (hats, helmets, hair and accessories) |
+| 92 | Minifigure, Legs |
+| 91 | Minifigure, Torso |
+| 90 | Minifigure, Head |
 
 ## Showcase, catalogue and other apps
 

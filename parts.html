@@ -243,8 +243,8 @@ async function loadCat(){
   CAT=j;
   // V8.6.2: as mesmas gavetas 90 a 95 que o OFFsets dá às cabeças, troncos, pernas, chapéus/cabelos, escudos e "Body Wear" das minifiguras
   if(stock.init&&!stock.mig862&&j.c.some(c=>c[0]==='Minifigure'&&c[1]==='Head')){
-   [[90,'Cabeças',['Head','Head, Modified']],[91,'Troncos',['Torso','Torso Assembly','Torso Assembly, Decorated']],[92,'Pernas',['Legs','Legs, Decorated','Legs, Modified','Legs, Modified, Decorated']],
-    [93,'Chapéus e cabelos',['Headgear','Headgear Accessory','Hair']],[94,'Escudos',['Shield']],[95,'Pescoço e costas',['Body Wear']]].forEach(([g,n,subs])=>{
+   [[90,'Minifigure, Head',['Head','Head, Modified']],[91,'Minifigure, Torso',['Torso','Torso Assembly','Torso Assembly, Decor.']],[92,'Minifigure, Legs',['Legs','Legs, Decorated','Legs, Modified','Legs, Modified, Decorated']],
+    [93,'Minifigure, Headgear',['Headgear','Headgear Accessory','Hair']],[94,'Minifigure, Shield',['Shield']],[95,'Minifigure, Body Wear',['Body Wear']]].forEach(([g,n,subs])=>{
     subs.forEach(sb=>{const k='Minifigure|'+sb;if(stock.g[k]==null)stock.g[k]=g});if(!stock.n[g])stock.n[g]=n});
    stock.mig862=1;ls.set('offsets.stock',stock)}
   return j;

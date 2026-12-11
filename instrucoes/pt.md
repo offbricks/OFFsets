@@ -82,21 +82,21 @@ O **Armazém** é o teu stock de peças soltas, arrumado em gavetas numeradas.
 
 Na janela de uma gaveta e na ficha de uma peça, nada fica guardado até tocares em **Gravar**. **Sair** fecha sem gravar: se mudaste alguma coisa, a app pergunta primeiro se queres mesmo sair sem gravar.
 - **📦 Desmontar set** junta ao Armazém, de uma vez, as peças de um set teu, já com cor e quantidade e sem as que lhe faltam. Escolhes o estado das peças e se entram as peças extra. O set sai da tua lista e as minifiguras dele passam a soltas (com preço, estrelas e localização). Escreve o número do set; se tiveres mais do que um exemplar, a app mostra-os todos (com o número interno) e escolhes qual. Se te enganares, toca em **↩ Desfazer**: o set volta, as minifiguras voltam para dentro dele e as peças saem do Armazém.
-- As peças das minifiguras têm gavetas próprias, como mostra a tabela. Cabeças e corpos de bebés e crianças estão nas Cabeças (90) e nas Body Parts (98).
+- As peças das minifiguras têm gavetas próprias, como mostra a tabela. Cabeças e corpos de bebés e crianças estão nas gavetas 90 (Minifigure, Head) e 98 (Body Parts).
 
 | Gaveta | Conteúdo |
 | --- | --- |
 | 100 | Decorated (todas as peças com padrão impresso) |
-| 99 | Utensílios (minifiguras e mini dolls) |
+| 99 | Minifigure, Utensil (utensílios das minifiguras e mini dolls) |
 | 98 | Body Parts |
 | 97 | Friends (acessórios) |
-| 96 | Armas |
-| 95 | Pescoço e costas (Body Wear: mochilas, golas, garrafas de mergulho…) |
-| 94 | Escudos |
-| 93 | Chapéus e cabelos (com capacetes e acessórios) |
-| 92 | Pernas |
-| 91 | Troncos |
-| 90 | Cabeças |
+| 96 | Minifigure, Weapon (armas) |
+| 95 | Minifigure, Body Wear (mochilas, golas, garrafas de mergulho…) |
+| 94 | Minifigure, Shield (escudos) |
+| 93 | Minifigure, Headgear (chapéus, capacetes, cabelos e acessórios) |
+| 92 | Minifigure, Legs (pernas) |
+| 91 | Minifigure, Torso (troncos) |
+| 90 | Minifigure, Head (cabeças) |
 
 ## Montra, catálogo e outras apps
 

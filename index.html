@@ -2289,8 +2289,8 @@ function loadCat(){if(CAT)return Promise.resolve(CAT);if(catLoading)return catLo
   // sugestão inicial (só na primeira vez): uma gaveta por categoria principal, com as subcategorias juntas
   // V8.6.2: cabeças, troncos, pernas, chapéus/capacetes/cabelos, escudos e "Body Wear" das minifiguras, cada grupo na sua gaveta (90 a 95); antes da sugestão inicial, para valer também num início novo
   if(!stock.mig862&&j.c.some(c=>c[0]==='Minifigure'&&c[1]==='Head')){
-   [[90,'Cabeças',['Head','Head, Modified']],[91,'Troncos',['Torso','Torso Assembly','Torso Assembly, Decorated']],[92,'Pernas',['Legs','Legs, Decorated','Legs, Modified','Legs, Modified, Decorated']],
-    [93,'Chapéus e cabelos',['Headgear','Headgear Accessory','Hair']],[94,'Escudos',['Shield']],[95,'Pescoço e costas',['Body Wear']]].forEach(([g,n,subs])=>{
+   [[90,'Minifigure, Head',['Head','Head, Modified']],[91,'Minifigure, Torso',['Torso','Torso Assembly','Torso Assembly, Decor.']],[92,'Minifigure, Legs',['Legs','Legs, Decorated','Legs, Modified','Legs, Modified, Decorated']],
+    [93,'Minifigure, Headgear',['Headgear','Headgear Accessory','Hair']],[94,'Minifigure, Shield',['Shield']],[95,'Minifigure, Body Wear',['Body Wear']]].forEach(([g,n,subs])=>{
     subs.forEach(sb=>{const k='Minifigure|'+sb;if(stock.g[k]==null)stock.g[k]=g});if(!stock.n[g])stock.n[g]=n});
    stock.mig862=1;saveStock()}
   if(!stock.init){const tops=[...new Set(j.c.map(c=>c[0]))];j.c.forEach(c=>{const k=c[0]+'|'+c[1];if(stock.g[k]==null)stock.g[k]=tops.indexOf(c[0])+1});stock.init=1;saveStock()}
@@ -2316,6 +2316,8 @@ function loadCat(){if(CAT)return Promise.resolve(CAT);if(catLoading)return catLo
   // V8.0.7: armas das minifiguras na gaveta 96, chamada "Armas"
   if(!stock.mig807&&j.c.some(c=>c[0]==='Minifigure'&&c[1]==='Weapon')){stock.g['Minifigure|Weapon']=96;stock.n[96]='Armas';stock.mig807=1;saveStock()}
   if(!stock.mig801&&j.c.some(c=>c[0]==='Minifigure')){const g=Math.min(99,+stock.size||100);['Minifigure|Utensil','Minifigure|Utensil, Decorated','Mini Doll|Utensil'].forEach(k=>{stock.g[k]=g});stock.n[g]='Utensílios';stock.mig801=1;saveStock()}
+  // V8.6.2: as gavetas com nome dado pela app passam a ter o nome da categoria do BrickLink (96 Armas -> Minifigure, Weapon; Utensílios -> Minifigure, Utensil)
+  if(!stock.mig862n){Object.keys(stock.n).forEach(g=>{if(stock.n[g]==='Armas')stock.n[g]='Minifigure, Weapon';else if(stock.n[g]==='Utensílios')stock.n[g]='Minifigure, Utensil'});stock.mig862n=1;saveStock()}
   render();return j}).catch(()=>{catErr=true;catLoading=null;render()});
  return catLoading}
 const catKey=ci=>CAT.c[ci][0]+'|'+CAT.c[ci][1];
