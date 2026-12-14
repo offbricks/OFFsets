@@ -2180,7 +2180,7 @@ $('#blFigMsg').addEventListener('click',e=>{const u=e.target.closest('[data-blu]
 /* ---------- V8.7.1: atualizar os preços de todos pelo BrickLink + lista de preços a rever ----------
    Cada linha da lista: {k, t:'s'|'f'|'p', id, cor, e, lab, w:motivo, x:letra, v:preço que tinha, d:data}.
    Sai da lista sozinha quando o preço desse item muda (ou o item deixa de existir). */
-const KBLR='offsets.blrev';let blRev=store.get(KBLR,[]);blRev=Array.isArray(blRev)?blRev.filter(r=>r&&r.k&&r.t&&typeof r.lab==='string'):[];
+const KBLR='offsets.blrev';let blRev=store.get(KBLR,[]);blRev=Array.isArray(blRev)?blRev.filter(r=>r&&r.k&&r.t&&typeof r.lab==='string'&&r.w!=='nobl'):[];
 const blRevSave=()=>{store.set(KBLR,blRev);blRevCount()};
 const blNum=v=>v===''||v==null||isNaN(+v)?null:+v;
 const blLine=(id,cor,e)=>{const h=stock.p[id];return h&&Array.isArray(h.c)?h.c.find(c=>(c.cor||'')===(cor||'')&&(c.e||'')===(e||'')):null};
@@ -2196,17 +2196,18 @@ const blWhy=r=>esc(T(BL_W[r.w]||BL_W.bad))+(r.w==='miss'&&r.x?` <b translate="no
 function blRevCount(){const n=blRev.length;$('#blRevN0').textContent=n?'('+n+')':'';$('#blRevN').textContent=n?'('+n+')':''}
 // itens de cada tipo (o que a atualização percorre)
 const blSetLab=x=>String(x.num||'').replace(/-1$/,'')+(x.int?' - nº'+x.int:'')+(x.name?' · '+x.name:'');
-function blJobs(o){const J=[];
+function blJobs(o){const J=[];let nobl=0;
  if(o.s)sets.filter(owned).forEach(x=>{if(!x.num)return;J.push({k:'s|'+x.id,t:'s',id:x.id,type:'SET',no:normNum(x.num),cur:x.val,lab:blSetLab(x)})});
  if(o.f){const seen=new Set();figInstances().forEach(fi=>{const d=figData[fi.id];if(!d||seen.has(fi.id)||!fi.have||(fi.dest!=='col'&&fi.dest!=='ven'))return;seen.add(fi.id);
   const lab=(d.bl||fi.ref)+(fi.name?' · '+fi.name:'')+(fi.no?' ('+fi.no+')':'');
-  J.push({k:'f|'+fi.id,t:'f',id:fi.id,type:'MINIFIG',no:String(d.bl||'').trim().toLowerCase(),cur:d.val,lab,nobl:!d.bl})})}
+  if(!String(d.bl||'').trim()){if(!o.e||blNum(d.val)==null)nobl++;return} // V8.7.1: sem Ref. BrickLink ficam de fora (só se contam)
+  J.push({k:'f|'+fi.id,t:'f',id:fi.id,type:'MINIFIG',no:String(d.bl).trim().toLowerCase(),cur:d.val,lab})})}
  if(o.p)Object.entries(stock.p||{}).forEach(([id,h])=>(h&&Array.isArray(h.c)?h.c:[]).forEach(c=>{if(c.q!=null&&c.q!==""&&+c.q<=0&&!c.m)return;
   J.push({k:'p|'+id+'|'+(c.cor||'')+'|'+(c.e||''),t:'p',id,cor:c.cor||'',e:c.e||'',type:'PART',no:id,cur:c.pv,lab:id+(c.cor?' · '+c.cor:'')+(c.e?' · '+T(c.e==='novo'?'Novo':'Usado'):''),nocor:!c.cor})}));
- return o.e?J.filter(j=>blNum(j.cur)==null):J}
+ const R=o.e?J.filter(j=>blNum(j.cur)==null):J;R.nobl=nobl;return R}
 const blOpts=()=>({s:$('#blAllS').checked,f:$('#blAllM').checked,p:$('#blAllP').checked,e:$('#blAllE').checked});
 function blEst(){const J=blJobs(blOpts()),n=BL.need(BL.getF()).length||1,u=new Set(J.filter(j=>!j.nobl&&!j.nocor).map(j=>j.type+'|'+j.no+'|'+(j.cor||''))).size;
- $('#blAllEst').textContent=`${J.length} ${T('itens')} · ${T('cerca de')} ${u*n} ${T('pedidos ao BrickLink (o limite é 5000 por dia).')}`;return J}
+ $('#blAllEst').textContent=`${J.length} ${T('itens')} · ${T('cerca de')} ${u*n} ${T('pedidos ao BrickLink (o limite é 5000 por dia).')}`+(J.nobl?` ${J.nobl} ${T('minifiguras sem Ref. BrickLink ficam de fora.')}`:'');return J}
 function blRevRender(){blRevClean();const L=[...blRev].sort((a,b)=>a.t.localeCompare(b.t)||a.lab.localeCompare(b.lab,'pt'));const TY={s:'Set',f:'Minifigura',p:'Peça'};
  $('#blRevList').innerHTML=L.length?L.map(r=>`<div class="blrv"><div style="min-width:0;flex:1"><small>${esc(T(TY[r.t]))}</small> <b translate="no">${esc(r.lab)}</b><br><span class="hint">${blWhy(r)}</span></div><button type="button" class="btn" data-rvo="${esc(r.k)}">${esc(T('Abrir'))}</button><button type="button" class="ibtn" data-rvx="${esc(r.k)}" aria-label="${esc(T('Tirar da lista'))}">✕</button></div>`).join(''):`<p class="hint">${esc(T('Nada para rever.'))}</p>`;blRevCount()}
 $('#btnBlOpen').onclick=()=>{blRevRender();show('#ovBlAll')};
@@ -2250,7 +2251,7 @@ $('#btnBlAll').onclick=async()=>{if(blRun)return;const o=blOpts(),m=$('#blAllMsg
  await Promise.all([worker(),worker(),worker()]);flush();render();blRevRender();
  $('#btnBlStop').classList.add('hide');$('#btnBlAll').disabled=false;blRun=null;blEst();
  if(fatal){m.className='msg err';m.innerHTML=blErrHTML(fatal)+`<small style="display:block">${esc(T('Parei'))}: ${done} / ${J.length} · ${esc(T('com preço'))}: ${ok} · ${esc(T('a rever'))}: ${rev}</small>`;return}
- m.className='msg ok';m.textContent=`${T(R.stop?'Parei':'Feito')}: ${ok} ${T('com preço novo')} · ${rev} ${T('para rever')}.`};
+ m.className='msg ok';m.textContent=`${T(R.stop?'Parei':'Feito')}: ${ok} ${T('com preço novo')} · ${rev} ${T('para rever')}.`+(J.nobl?` ${J.nobl} ${T('minifiguras sem Ref. BrickLink ficam de fora.')}`:'')};
 // ao tocar no botão € BrickLink de um item: se a fórmula não der preço, vai para a lista a rever
 function blRevTapForm(key,sm){
  if(key==='set'&&editId){const x=sets.find(z=>z.id===editId);if(x)blRevFromTap({k:'s|'+x.id,t:'s',id:x.id,cur:x.val,lab:blSetLab(x)},sm)}

@@ -1144,4 +1144,5 @@ window.OFF_DIC={"(LEGO Alemanha). Mantive o valor que já estava escrito.":["(LE
 "À venda: usado":["For sale: used","Til salg: brugt"],
 "Vendidos: novo":["Sold: new","Solgt: ny"],
 "Vendidos: usado":["Sold: used","Solgt: brugt"],
-"Um valor vazio ou a zero conta como em falta: nesse caso não se usa nada e o item vai para os preços a rever.":["An empty or zero value counts as missing: then nothing is used and the item goes to the prices to review.","En tom værdi eller nul tæller som manglende: så bruges intet, og emnet kommer på priser til gennemsyn."]};
+"Um valor vazio ou a zero conta como em falta: nesse caso não se usa nada e o item vai para os preços a rever.":["An empty or zero value counts as missing: then nothing is used and the item goes to the prices to review.","En tom værdi eller nul tæller som manglende: så bruges intet, og emnet kommer på priser til gennemsyn."],
+"minifiguras sem Ref. BrickLink ficam de fora.":["minifigures without a BrickLink ref. are left out.","minifigurer uden BrickLink-ref. udelades."]};
