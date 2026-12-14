@@ -1146,4 +1146,8 @@ window.OFF_DIC={"(LEGO Alemanha). Mantive o valor que já estava escrito.":["(LE
 "Vendidos: usado":["Sold: used","Solgt: brugt"],
 "Um valor vazio ou a zero conta como em falta: nesse caso não se usa nada e o item vai para os preços a rever.":["An empty or zero value counts as missing: then nothing is used and the item goes to the prices to review.","En tom værdi eller nul tæller som manglende: så bruges intet, og emnet kommer på priser til gennemsyn."],
 "minifiguras sem Ref. BrickLink ficam de fora.":["minifigures without a BrickLink ref. are left out.","minifigurer uden BrickLink-ref. udelades."],
-"Sets para venda: Valor atual":["Sets for sale: Current value","Sæt til salg: Nuværende værdi"]};
+"Sets para venda: Valor atual":["Sets for sale: Current value","Sæt til salg: Nuværende værdi"],
+"Ref. BrickLink encontrada":["BrickLink ref. found","BrickLink-ref. fundet"],
+"minifiguras sem Ref. BrickLink: a app tenta encontrá-la pelo set.":["minifigures without a BrickLink ref.: the app tries to find it through the set.","minifigurer uden BrickLink-ref.: appen prøver at finde den via sættet."],
+"Ref. BrickLink de minifiguras encontradas.":["minifigure BrickLink refs. found.","BrickLink-ref. for minifigurer fundet."],
+"A procurar a Ref. BrickLink…":["Looking for the BrickLink ref.…","Leder efter BrickLink-ref.…"]};
