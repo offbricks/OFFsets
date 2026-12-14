@@ -651,3 +651,11 @@ As escolhas ficam guardadas para a vez seguinte.
 
 ## V8.6.6
 - Preços do BrickLink: caixa "Mostrar os códigos" para ver o que foi escrito; ao gravar, a app tira espaços, passa a maiúsculas e troca O por 0; se o teste falhar, avisa qual dos 4 códigos não tem 32 caracteres (0–9 e A–F).
+
+## V8.6.7
+- Botões de preço do BrickLink (só aparecem com os 4 códigos nas Definições):
+  - Armazém, ficha da peça: "€ BrickLink" em cada linha preenche a venda por peça (cor e estado da linha; Novo = novo, o resto = usado).
+  - Ficha do set e da minifigura: "€ Preço BrickLink" preenche o Valor atual (e a data, no set). A minifigura precisa da Ref. BrickLink.
+  - OFFparts: depois de escolher a cor, "€ Preço BrickLink" mostra o preço da peça nova e usada.
+- Preço = média ponderada das vendas dos últimos 6 meses, em euros; sem vendas, a média do que está à venda agora. As cores do BrickLink ficam guardadas 30 dias.
+- A assinatura e os pedidos ao BrickLink passam para o ficheiro `bricklink.js` (usado pelo OFFsets e pelo OFFparts).

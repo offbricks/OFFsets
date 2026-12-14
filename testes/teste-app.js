@@ -19,7 +19,7 @@ const INV_FIG=[row('3626c','Minifig Head',14,'Yellow',1),row('973c01','Torso',4,
   if(/\/sets\/[^/]+\/parts/.test(u))return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({next:null,results:INV_SET})});
   if(/\/minifigs\/[^/]+\/parts/.test(u))return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({next:null,results:INV_FIG})});
   return r.fulfill({status:404,contentType:'application/json',body:'{}'})});
- await p.route(/bricklink|brickset|workers\.dev|cdn\.rebrickable/,r=>r.fulfill({status:404,body:''}));
+ await p.route(/bricklink\.com|brickset|workers\.dev|cdn\.rebrickable/,r=>r.fulfill({status:404,body:''}));
  await p.goto(URL);
  await p.evaluate(d=>{localStorage.clear();localStorage.setItem('offsets.sets',JSON.stringify(d.sets));localStorage.setItem('offsets.figs',JSON.stringify(d.figs));
   localStorage.setItem('offsets.stock',JSON.stringify(d.stock));localStorage.setItem('offsets.key',JSON.stringify(d.cfg.rbKey));if(d.lg)localStorage.setItem('offsets.lang',JSON.stringify(d.lg))},{...dados,lg:process.env.APP_LANG||''}); // APP_LANG=en ou da para testar noutro idioma

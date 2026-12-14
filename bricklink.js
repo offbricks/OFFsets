@@ -1,0 +1,47 @@
+/* OFFsets – ligação à API do BrickLink (V8.6.7), usada pelo OFFsets e pelo OFFparts.
+   As 4 chaves ficam só no dispositivo (localStorage offsets.blkeys). Cada pedido é assinado aqui (OAuth 1.0, HMAC-SHA1)
+   e vai pelo intermediário da Cloudflare (o mesmo do Brickset, offsets.bsurl), porque o BrickLink não aceita pedidos diretos do navegador. */
+(()=>{
+const ls=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const oEnc=v=>encodeURIComponent(v).replace(/[!'()*]/g,c=>'%'+c.charCodeAt(0).toString(16).toUpperCase());
+async function sign(method,url,K,ts,nonce){ // devolve o cabeçalho Authorization
+ const u=new URL(url),base=u.origin+u.pathname,o={oauth_consumer_key:K.ck,oauth_token:K.tv,oauth_signature_method:'HMAC-SHA1',oauth_timestamp:String(ts),oauth_nonce:nonce,oauth_version:'1.0'};
+ const ps=[...u.searchParams.entries(),...Object.entries(o)].map(([k,v])=>[oEnc(k),oEnc(v)]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:a[1]<b[1]?-1:a[1]>b[1]?1:0);
+ const bstr=method+'&'+oEnc(base)+'&'+oEnc(ps.map(p=>p[0]+'='+p[1]).join('&'));
+ const ck=await crypto.subtle.importKey('raw',new TextEncoder().encode(oEnc(K.cs)+'&'+oEnc(K.ts)),{name:'HMAC',hash:'SHA-1'},false,['sign']);
+ const sig=btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.sign('HMAC',ck,new TextEncoder().encode(bstr)))));
+ return 'OAuth realm="", '+Object.entries({...o,oauth_signature:sig}).map(([k,v])=>k+'="'+oEnc(v)+'"').join(', ')}
+const keys=()=>ls('offsets.blkeys')||{};
+const url=()=>String(ls('offsets.bsurl')||'');
+const has=()=>{const K=keys();return !!(url()&&K.ck&&K.cs&&K.tv&&K.ts)};
+// pedido de leitura; erros: nourl, nokeys, net, oldworker, origin, ip, keys, notfound, api, http (e.raw = texto do BrickLink)
+async function api(path,K){K=K||keys();const bs=url();
+ if(!bs)throw new Error('nourl');if(!(K.ck&&K.cs&&K.tv&&K.ts))throw new Error('nokeys');
+ const nonce=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join('');
+ const auth=await sign('GET','https://api.bricklink.com/api/store/v1'+path,K,Math.floor(Date.now()/1000),nonce);
+ let r;try{r=await fetch(`${bs.replace(/\/+$/,'')}/?method=bl&path=${encodeURIComponent(path)}`,{headers:{Authorization:auth}})}catch(e){throw new Error('net')}
+ let d=null;try{d=await r.json()}catch(e){}
+ if(d&&d.meta&&d.meta.code===200)return d.data;
+ const m=d?String((d.meta&&((d.meta.description||'')+' '+(d.meta.message||'')))||d.message||''):'',code=d&&d.meta&&d.meta.code;
+ const er=new Error(d&&d.status==='error'&&/método/i.test(m)?'oldworker':/origem/i.test(m)?'origin':/IP_MISMATCH|\bIP\b/.test(m)?'ip':code===404||/NOT_FOUND|RESOURCE_NOT/i.test(m)?'notfound':/CONSUMER|TOKEN|SIGNATURE|OAUTH/i.test(m)||code===401?'keys':r.ok?'api':'http');
+ er.raw=m.trim();throw er}
+// cores do BrickLink (id e nome), guardadas 30 dias
+async function colors(){const c=ls('offsets.blcolors');if(c&&Array.isArray(c.v)&&c.v.length&&Date.now()-c.t<30*864e5)return c.v;
+ const d=await api('/colors');const v=(d||[]).map(x=>[x.color_id,String(x.color_name||'')]);
+ try{localStorage.setItem('offsets.blcolors',JSON.stringify({t:Date.now(),v}))}catch(e){}return v}
+const cNorm=s=>String(s||'').toLowerCase().replace(/grey/g,'gray').replace(/[^a-z0-9]/g,'');
+async function colorId(name){if(!name)return null;const n=cNorm(name),L=await colors();const x=L.find(c=>cNorm(c[1])===n);return x?x[0]:null}
+// guia de preços: vendas dos últimos 6 meses (se não houver, o que está à venda agora), em euros
+const memo=new Map();
+async function price(type,no,o={}){ // type: PART, SET, MINIFIG; o: {color, nu:'N'|'U'}
+ const nu=o.nu==='N'?'N':'U';let cid=null;
+ if(o.color){cid=await colorId(o.color);if(cid==null){const e=new Error('color');throw e}}
+ const k=[type,no,cid,nu].join('|');const hit=memo.get(k);if(hit&&Date.now()-hit.t<6*36e5)return hit.v;
+ const q=g=>`/items/${type}/${encodeURIComponent(no)}/price?guide_type=${g}&new_or_used=${nu}&currency_code=EUR`+(cid!=null?`&color_id=${cid}`:'');
+ let d=await api(q('sold')),guide='sold';
+ if(!d||!(+d.total_quantity>0)){const s=await api(q('stock'));if(s&&+s.total_quantity>0){d=s;guide='stock'}}
+ const n=v=>v==null||v===''?null:Math.round(parseFloat(v)*100)/100;
+ const v={guide,nu,avg:n(d&&d.qty_avg_price)||n(d&&d.avg_price),min:n(d&&d.min_price),max:n(d&&d.max_price),qty:+(d&&d.total_quantity)||0,lots:+(d&&d.unit_quantity)||0,cur:(d&&d.currency_code)||'EUR'};
+ memo.set(k,{t:Date.now(),v});return v}
+window.BL={sign,api,has,colors,colorId,price};
+})();
