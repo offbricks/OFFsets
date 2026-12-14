@@ -1150,4 +1150,12 @@ window.OFF_DIC={"(LEGO Alemanha). Mantive o valor que já estava escrito.":["(LE
 "Ref. BrickLink encontrada":["BrickLink ref. found","BrickLink-ref. fundet"],
 "minifiguras sem Ref. BrickLink: a app tenta encontrá-la pelo set.":["minifigures without a BrickLink ref.: the app tries to find it through the set.","minifigurer uden BrickLink-ref.: appen prøver at finde den via sættet."],
 "Ref. BrickLink de minifiguras encontradas.":["minifigure BrickLink refs. found.","BrickLink-ref. for minifigurer fundet."],
-"A procurar a Ref. BrickLink…":["Looking for the BrickLink ref.…","Leder efter BrickLink-ref.…"]};
+"A procurar a Ref. BrickLink…":["Looking for the BrickLink ref.…","Leder efter BrickLink-ref.…"],
+"Escolher Ref. BrickLink":["Choose BrickLink ref.","Vælg BrickLink-ref."],
+"nº do set, ex.: {n}":["set no., e.g.: {n}","sætnr., fx: {n}"],
+"Ver as minifiguras deste set":["See this set's minifigures","Se dette sæts minifigurer"],
+"Escreve o número de um set onde vem esta minifigura.":["Type the number of a set this minifigure comes in.","Skriv nummeret på et sæt, som denne minifigur følger med."],
+"o BrickLink não tem minifiguras neste set.":["BrickLink has no minifigures in this set.","BrickLink har ingen minifigurer i dette sæt."],
+"Escolher":["Choose","Vælg"],
+"Toca na minifigura certa (na foto para a ver maior).":["Tap the right minifigure (tap the photo to see it bigger).","Tryk på den rigtige minifigur (tryk på billedet for at se det større)."],
+"Ref. BrickLink escolhida (grava a ficha para ficar guardada).":["BrickLink ref. chosen (save the record to keep it).","BrickLink-ref. valgt (gem kortet for at beholde den)."]};
