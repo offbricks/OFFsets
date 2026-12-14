@@ -645,3 +645,6 @@ As escolhas ficam guardadas para a vez seguinte.
 ## V8.6.4
 - Definições: nova secção "Preços do BrickLink" com os 4 códigos da API do BrickLink (Consumer Key, Consumer Secret, Token Value, Token Secret) e "Guardar e testar". Ficam só no dispositivo (não vão nas cópias de segurança).
 - A app assina cada pedido ao BrickLink e manda-o pelo mesmo intermediário da Cloudflare do Brickset. Como preparar: ver "Preços do BrickLink (pelo mesmo intermediário)", no início deste ficheiro.
+
+## V8.6.5
+- Preços do BrickLink: quando o teste falha, aparece também por baixo a resposta exata do BrickLink (ex.: TOKEN_IP_MISMATCHED), para se perceber o problema.
