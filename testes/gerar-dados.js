@@ -65,6 +65,13 @@ for(let g=1;g<=10;g++)if(chance(.5))stock.n[g]='Gaveta '+g;
  stock.p[id]={t:'2026-11-0'+(1+Math.floor(rnd()*9)),c}});
 // V8.6.2: peças de minifiguras com gaveta própria (cabeças, troncos, pernas, chapéus, escudos, Body Wear) e variantes que não estão na lista
 ['3626bpb0001','973pb0012c01','970c00','3624','3846','2524','973pr9999c01','970c00pr9999'].forEach(id=>{stock.p[id]=chance(.5)?{t:'2026-12-01',c:[{cor:pick(COLORS)[1],q:pick([1,3,''])}]}:{}});
-const backup={app:'OFFsets',version:'teste',exported:new Date(now).toISOString(),cfg:{rbKey:'chave-falsa',bsUrl:''},sets,figs,stock};
+// V8.7.1: lista de preços a rever do BrickLink (algumas linhas de itens que já não existem, e uma estragada) e fórmula do preço sugerido
+const fk=Object.keys(figs),pk=Object.keys(stock.p||{});
+const blRev=[{k:'s|'+sets[3].id,t:'s',id:sets[3].id,lab:String(sets[3].num)+' · '+sets[3].name,w:'miss',x:'R',v:sets[3].val??null,d:'2026-12-01'},
+ {k:'s|naoexiste',t:'s',id:'naoexiste',lab:'99999 · já não existe',w:'notfound',v:null,d:'2026-12-01'},
+ ...(fk.length?[{k:'f|'+fk[0],t:'f',id:fk[0],lab:fk[0],w:'nobl',v:figs[fk[0]].val??null,d:'2026-12-02'}]:[]),
+ ...(pk.length&&stock.p[pk[0]].c&&stock.p[pk[0]].c[0]?[{k:'p|'+pk[0]+'|'+(stock.p[pk[0]].c[0].cor||'')+'|'+(stock.p[pk[0]].c[0].e||''),t:'p',id:pk[0],cor:stock.p[pk[0]].c[0].cor||'',e:stock.p[pk[0]].c[0].e||'',lab:pk[0],w:'color',v:stock.p[pk[0]].c[0].pv??null,d:'2026-12-03'}]:[]),
+ null,{k:'x'}];
+const backup={app:'OFFsets',version:'teste',exported:new Date(now).toISOString(),cfg:{rbKey:'chave-falsa',bsUrl:'',blForm:'((N+R)/2+J)/2'},blRev,sets,figs,stock};
 fs.writeFileSync(path.join(__dirname,'dados-exemplo.json'),JSON.stringify(backup));
 console.log('sets',sets.length,'fichas de minifiguras',Object.keys(figs).length,'tamanho',Math.round(JSON.stringify(backup).length/1024)+' KB');

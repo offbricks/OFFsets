@@ -22,7 +22,7 @@ const INV_FIG=[row('3626c','Minifig Head',14,'Yellow',1),row('973c01','Torso',4,
  await p.route(/bricklink\.com|brickset|workers\.dev|cdn\.rebrickable/,r=>r.fulfill({status:404,body:''}));
  await p.goto(URL);
  await p.evaluate(d=>{localStorage.clear();localStorage.setItem('offsets.sets',JSON.stringify(d.sets));localStorage.setItem('offsets.figs',JSON.stringify(d.figs));
-  localStorage.setItem('offsets.stock',JSON.stringify(d.stock));localStorage.setItem('offsets.key',JSON.stringify(d.cfg.rbKey));if(d.lg)localStorage.setItem('offsets.lang',JSON.stringify(d.lg))},{...dados,lg:process.env.APP_LANG||''}); // APP_LANG=en ou da para testar noutro idioma
+  localStorage.setItem('offsets.stock',JSON.stringify(d.stock));localStorage.setItem('offsets.key',JSON.stringify(d.cfg.rbKey));if(d.blRev)localStorage.setItem('offsets.blrev',JSON.stringify(d.blRev));if(d.cfg.blForm)localStorage.setItem('offsets.blform',JSON.stringify(d.cfg.blForm));if(d.lg)localStorage.setItem('offsets.lang',JSON.stringify(d.lg))},{...dados,lg:process.env.APP_LANG||''}); // APP_LANG=en ou da para testar noutro idioma
  const t0=Date.now();await p.reload();await p.waitForTimeout(1000);
  const fechar=()=>p.evaluate(()=>document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on')));
  const txt=async s=>(await p.$eval(s,e=>e.innerText.replace(/\s+/g,' ')).catch(()=>'(não aparece)'));

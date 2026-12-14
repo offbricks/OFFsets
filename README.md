@@ -674,3 +674,8 @@ As escolhas ficam guardadas para a vez seguinte.
 - Na tabela do BrickLink cada valor tem uma letra pequenina, de A a T (da esquerda para a direita, de cima para baixo): quantidade A–D, mínimo E–H, máximo I–L, média M–P, média por quantidade Q–T.
 - O preço sugerido sai de uma fórmula que se muda no fundo da tabela (ex.: `2×S`, `A+D`, `(D+C)/2×G`; números, + − × / e parênteses; `2S` = 2×S). Resultado na hora; fica guardada no dispositivo e vai na cópia de segurança (`cfg.blForm`). "Repor" volta a `((N+R)/2+J)/2` (o sugerido de antes, usado à venda).
 - Um só "Usar" por tabela, com o resultado da fórmula. Se a fórmula precisa de um valor que não existe (—), diz qual falta.
+
+## V8.7.1
+- Na fórmula do preço sugerido, um valor a zero conta como em falta (como o "—"): não se usa nada.
+- Definições → Preços do BrickLink → **Atualizar preços e preços a rever**: atualiza de uma vez o Valor atual dos sets (coleção e para venda) e das minifiguras com ficha, e a venda por peça do Armazém, com a fórmula. Opção "Só os que ainda não têm preço". Mostra a estimativa de pedidos (limite do BrickLink: 5000 por dia); só pede as colunas que a fórmula usa e não repete o mesmo item; 3 pedidos de cada vez; botão Parar.
+- **Preços a rever** (`offsets.blrev`, vai na cópia de segurança como `blRev`): os que não deram preço, com o motivo (falta um valor, não existe no BrickLink, cor desconhecida, sem Ref. BrickLink, sem cor). Também entram ao tocar em € BrickLink num item cuja fórmula não dá resultado. Cada linha sai sozinha quando o preço do item muda; "Abrir" abre a ficha; ✕ tira da lista.
