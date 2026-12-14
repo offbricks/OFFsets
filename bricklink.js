@@ -1,4 +1,4 @@
-/* OFFsets – ligação à API do BrickLink (V8.7.1), usada pelo OFFsets e pelo OFFparts.
+/* OFFsets – ligação à API do BrickLink (V8.7.2), usada pelo OFFsets e pelo OFFparts.
    As 4 chaves ficam só no dispositivo (localStorage offsets.blkeys). Cada pedido é assinado aqui (OAuth 1.0, HMAC-SHA1)
    e vai pelo intermediário da Cloudflare (o mesmo do Brickset, offsets.bsurl), porque o BrickLink não aceita pedidos diretos do navegador. */
 (()=>{
@@ -43,18 +43,18 @@ async function price(type,no,o={}){ // type: PART, SET, MINIFIG; o: {color, nu:'
  const n=v=>v==null||v===''?null:Math.round(parseFloat(v)*100)/100;
  const v={guide,nu,avg:n(d&&d.qty_avg_price)||n(d&&d.avg_price),min:n(d&&d.min_price),max:n(d&&d.max_price),qty:+(d&&d.total_quantity)||0,lots:+(d&&d.unit_quantity)||0,cur:(d&&d.currency_code)||'EUR'};
  memo.set(k,{t:Date.now(),v});return v}
-// V8.7.1: resumo do que está à venda agora (novo e usado): quantidade, mínimo, máximo, as 2 médias e o preço sugerido
+// V8.7.2: resumo do que está à venda agora (novo e usado): quantidade, mínimo, máximo, as 2 médias e o preço sugerido
 // sugerido = ( (média + média por quantidade) / 2 + máximo ) / 2
 const r2=v=>v==null||v===''||isNaN(parseFloat(v))?null:Math.round(parseFloat(v)*100)/100;
 const sug=v=>v&&v.avg!=null&&v.qavg!=null&&v.max!=null?r2(((v.avg+v.qavg)/2+v.max)/2):null;
 async function summary(type,no,color){let cid=null;
  if(color){cid=await colorId(color);if(cid==null)throw new Error('color')}
  const k=['S',type,no,cid].join('|'),hit=memo.get(k);if(hit&&Date.now()-hit.t<10*6e4)return hit.v;
- // V8.7.1: 4 colunas: à venda agora (novo, usado) e vendidos nos últimos 6 meses (novo, usado)
+ // V8.7.2: 4 colunas: à venda agora (novo, usado) e vendidos nos últimos 6 meses (novo, usado)
  const one=async(g,nu)=>{const d=await api(`/items/${type}/${encodeURIComponent(no)}/price?guide_type=${g}&new_or_used=${nu}&currency_code=EUR`+(cid!=null?`&color_id=${cid}`:''));
   const q=+(d&&d.total_quantity)||0,v={qty:q,lots:+(d&&d.unit_quantity)||0,min:q?r2(d.min_price):null,max:q?r2(d.max_price):null,avg:q?r2(d.avg_price):null,qavg:q?r2(d.qty_avg_price):null};v.sug=sug(v);return v};
  const [N,U,SN,SU]=await Promise.all([one('stock','N'),one('stock','U'),one('sold','N'),one('sold','U')]);const v={N,U,SN,SU,t:Date.now()};memo.set(k,{t:Date.now(),v});return v}
-// V8.7.1: cada valor da tabela tem uma letra (A a T, da esquerda para a direita e de cima para baixo)
+// V8.7.2: cada valor da tabela tem uma letra (A a T, da esquerda para a direita e de cima para baixo)
 // e o preço sugerido sai de uma fórmula que se pode mudar no fundo da tabela (fica guardada neste dispositivo)
 const COLS=['N','U','SN','SU'],ROWS=['qty','min','max','avg','qavg'],LET='ABCDEFGHIJKLMNOPQRST';
 const FDEF='((N+R)/2+J)/2'; // o sugerido de antes, para "à venda agora, usado"
@@ -77,7 +77,7 @@ function calc(f,v){let t=String(f||'').trim().replace(/^=/,'');
   if(k.o==='+'){p++;return atom()}
   if(k.o==='('){p++;const a=expr();if(!isO(')'))throw 0;p++;return a}
   if(k.n!=null){p++;return k.n}
-  if(k.l){p++;const x=v[k.l];if(x==null||isNaN(x)||+x===0){ // V8.7.1: zero conta como valor em falta
+  if(k.l){p++;const x=v[k.l];if(x==null||isNaN(x)||+x===0){ // V8.7.2: zero conta como valor em falta
   if(!miss)miss=k.l;return null}return +x}
   throw 0};
  const term=()=>{let a=atom();for(;;){const k=pk();if(!k)return a;
@@ -87,7 +87,7 @@ function calc(f,v){let t=String(f||'').trim().replace(/^=/,'');
  const expr=()=>{let a=term();while(isO('+')||isO('-')){const o=tk[p++].o,b=term();a=a==null||b==null?null:o==='+'?a+b:a-b}return a};
  let r;try{r=expr();if(p!==tk.length)throw 0}catch(e){return{err:'bad'}}
  if(miss)return{err:'miss',x:miss};if(r==null||!isFinite(r))return{err:'bad'};return{v:Math.round(r*100)/100}}
-// V8.7.1: colunas de que a fórmula precisa (para a atualização de todos gastar só os pedidos necessários)
+// V8.7.2: colunas de que a fórmula precisa (para a atualização de todos gastar só os pedidos necessários)
 const need=f=>{const L=String(f||'').replace(/^=/,'').toUpperCase().replace(/X/g,'').match(/[A-T]/g)||[];const c=new Set(L.map(l=>COLS[LET.indexOf(l)%4]));return COLS.filter(x=>c.has(x))};
 const GU={N:['stock','N'],U:['stock','U'],SN:['sold','N'],SU:['sold','U']};
 async function quick(type,no,color,f){f=f||getF();let cid=null;
