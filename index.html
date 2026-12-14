@@ -220,7 +220,7 @@ label.f .mpre input{border:0;border-radius:0;flex:1;min-width:0}
 .toasts{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;gap:8px;width:min(440px,calc(100% - 28px));pointer-events:none}
 .toast{background:#1f232b;color:#fff;border-radius:14px;padding:11px 14px;font-weight:700;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.3);border-left:6px solid #888;opacity:1;transition:opacity .3s,transform .3s}
 .masked{-webkit-text-security:disc}
-/* V8.7.1: lista de preços a rever */.blrev{display:flex;flex-direction:column;gap:6px}.blrv{display:flex;align-items:center;gap:8px;padding:8px 10px;border:2px solid var(--line);border-radius:12px;background:var(--card)}.blrv b{word-break:break-word}.blrv .btn{min-height:40px;padding:4px 12px}/* V8.7.1: preços do BrickLink */.blbox{margin-top:10px}.blbox .msg{font-weight:600}.blres b{white-space:nowrap}.sktl{flex-wrap:wrap;gap:6px}.skblm:empty{display:none}
+/* V8.7.1: fórmula nas Definições */.blh{margin:16px 0 6px;font-size:15px}.blfrow{display:flex;gap:8px}.blfrow input{flex:1;min-width:0;min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink);padding:8px 12px;font:700 17px ui-monospace,Menlo,monospace}.blleg{display:grid;grid-template-columns:auto repeat(4,1fr);gap:2px 6px;font-size:12px;margin-top:8px;align-items:center}.blleg b{font-size:12px}.blleg span{text-align:center}.blleg i{font-style:normal;font-weight:800;color:var(--b)}.blleg .h{font-weight:800;text-align:center;color:var(--mute)}/* V8.7.1: lista de preços a rever */.blrev{display:flex;flex-direction:column;gap:6px}.blrv{display:flex;align-items:center;gap:8px;padding:8px 10px;border:2px solid var(--line);border-radius:12px;background:var(--card)}.blrv b{word-break:break-word}.blrv .btn{min-height:40px;padding:4px 12px}/* V8.7.1: preços do BrickLink */.blbox{margin-top:10px}.blbox .msg{font-weight:600}.blres b{white-space:nowrap}.sktl{flex-wrap:wrap;gap:6px}.skblm:empty{display:none}
 .toast.ok{border-left-color:#3fbf68}.toast.undo{pointer-events:auto;display:flex;align-items:center;gap:10px}.toast.undo>span{flex:1}.toast.undo .btn{min-height:40px;padding:6px 12px;white-space:nowrap}.toast.err{border-left-color:#ff5a5c}.toast.out{opacity:0;transform:translateY(8px)}
 .chk{display:flex;gap:10px;align-items:center;font-weight:700;margin-top:10px;min-height:44px}
 .chk input{width:22px;height:22px;accent-color:var(--b)}
@@ -462,7 +462,20 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
    <label class="chk" style="margin-top:8px"><input type="checkbox" id="iBlShow"> Mostrar os códigos</label>
    <div class="acts" style="margin-top:8px"><button class="btn p" id="btnBlKey">Guardar e testar</button></div>
    <div class="msg" id="blKeyMsg"></div>
-   <div class="acts" style="margin-top:8px"><button class="btn" id="btnBlOpen">Atualizar preços e preços a rever <small id="blRevN0" translate="no"></small></button></div>
+   <h5 class="blh">Fórmula do preço sugerido</h5>
+   <div class="blfrow"><input id="iBlF" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" translate="no" aria-label="Fórmula do preço sugerido"><button type="button" class="btn" id="btnBlFDef">Repor</button></div>
+   <div class="msg" id="blFMsg"></div>
+   <div class="blleg" id="blLeg"></div>
+   <p class="hint">Usa as letras da tabela, números, + − × / e parênteses. Por exemplo: <span translate="no">2×S · A+D · (D+C)/2×G</span></p>
+   <p class="hint">Um valor vazio ou a zero conta como em falta: nesse caso não se usa nada e o item vai para os preços a rever.</p>
+   <h5 class="blh">Atualizar todos os preços</h5>
+   <label class="chk"><input type="checkbox" id="blAllS" checked> Sets (coleção e para venda): Valor atual</label>
+   <label class="chk"><input type="checkbox" id="blAllM" checked> Minifiguras com ficha: Valor atual</label>
+   <label class="chk"><input type="checkbox" id="blAllP" checked> Peças do Armazém: venda por peça</label>
+   <label class="chk" style="margin-top:6px"><input type="checkbox" id="blAllE"> Só os que ainda não têm preço</label>
+   <p class="hint" id="blAllEst"></p>
+   <div class="acts" style="margin-top:6px"><button type="button" class="btn p" id="btnBlAll">Atualizar preços</button><button type="button" class="btn hide" id="btnBlStop">Parar</button><button type="button" class="btn" id="btnBlOpen">Preços a rever <small id="blRevN0" translate="no"></small></button></div>
+   <div class="msg" id="blAllMsg"></div>
   </div>
   <div class="sec"><h4>Atualização gradual do Brickset</h4>
    <p class="hint" style="margin-top:0">Percorre a coleção aos poucos e atualiza os preços no lançamento que faltem, as datas de venda e os sets que passaram a descontinuados. Corre sozinha quando abres a app, até ao limite diário. Cada set é revisto de 30 em 30 dias.</p>
@@ -710,18 +723,8 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 <!-- V8.7.1: atualizar os preços de todos pelo BrickLink e lista de preços a rever -->
 <div class="ov" id="ovBlAll" role="dialog" aria-modal="true" aria-labelledby="blAllT">
  <div class="dlg">
-  <h2><span id="blAllT">Preços do BrickLink</span><span style="flex:1"></span><button type="button" class="ibtn" data-close aria-label="Fechar">✕</button></h2>
-  <p class="hint" style="margin-top:0">Usa a fórmula do preço sugerido: <b id="blAllF" translate="no"></b>. Muda-se no fundo da tabela do botão € BrickLink.</p>
-  <div class="sec" style="margin-top:6px"><h4>Atualizar todos os preços</h4>
-   <label class="chk"><input type="checkbox" id="blAllS" checked> Sets (coleção e para venda): Valor atual</label>
-   <label class="chk"><input type="checkbox" id="blAllM" checked> Minifiguras com ficha: Valor atual</label>
-   <label class="chk"><input type="checkbox" id="blAllP" checked> Peças do Armazém: venda por peça</label>
-   <label class="chk" style="margin-top:6px"><input type="checkbox" id="blAllE"> Só os que ainda não têm preço</label>
-   <p class="hint" id="blAllEst"></p>
-   <div class="acts" style="margin-top:6px"><button type="button" class="btn p" id="btnBlAll">Atualizar preços</button><button type="button" class="btn hide" id="btnBlStop">Parar</button></div>
-   <div class="msg" id="blAllMsg"></div>
-  </div>
-  <div class="sec"><h4>Preços a rever <small id="blRevN" translate="no"></small></h4>
+  <h2><span id="blAllT">Preços a rever</span><span style="flex:1"></span><button type="button" class="ibtn" data-close aria-label="Fechar">✕</button></h2>
+  <div><h4 style="margin-top:0">Preços a rever <small id="blRevN" translate="no"></small></h4>
    <p class="hint" style="margin-top:0">Aqui ficam os que não deram preço (falta um valor, ou está a zero). Saem da lista sozinhos quando o preço muda.</p>
    <div id="blRevList" class="blrev"></div>
   </div>
@@ -2190,7 +2193,7 @@ function blRevAdd(r,w,x){blRev=blRev.filter(z=>z.k!==r.k);blRev.push({k:r.k,t:r.
 const blRevDel=k=>{const n=blRev.length;blRev=blRev.filter(z=>z.k!==k);if(blRev.length!==n)blRevSave()};
 const BL_W={miss:'Falta o valor',bad:'A fórmula tem um erro.',sym:'A fórmula tem um erro.',notfound:'Não existe no BrickLink.',color:'O BrickLink não conhece esta cor.',nobl:'Falta a Ref. BrickLink.',nocor:'Falta a cor.'};
 const blWhy=r=>esc(T(BL_W[r.w]||BL_W.bad))+(r.w==='miss'&&r.x?` <b translate="no">${esc(r.x)}</b> ${esc(T('(vazio ou a zero).'))}`:'');
-function blRevCount(){const n=blRev.length;$('#blRevN0').textContent=n?'· '+T('a rever')+': '+n:'';$('#blRevN').textContent=n?'('+n+')':''}
+function blRevCount(){const n=blRev.length;$('#blRevN0').textContent=n?'('+n+')':'';$('#blRevN').textContent=n?'('+n+')':''}
 // itens de cada tipo (o que a atualização percorre)
 const blSetLab=x=>String(x.num||'').replace(/-1$/,'')+(x.int?' - nº'+x.int:'')+(x.name?' · '+x.name:'');
 function blJobs(o){const J=[];
@@ -2206,8 +2209,18 @@ function blEst(){const J=blJobs(blOpts()),n=BL.need(BL.getF()).length||1,u=new S
  $('#blAllEst').textContent=`${J.length} ${T('itens')} · ${T('cerca de')} ${u*n} ${T('pedidos ao BrickLink (o limite é 5000 por dia).')}`;return J}
 function blRevRender(){blRevClean();const L=[...blRev].sort((a,b)=>a.t.localeCompare(b.t)||a.lab.localeCompare(b.lab,'pt'));const TY={s:'Set',f:'Minifigura',p:'Peça'};
  $('#blRevList').innerHTML=L.length?L.map(r=>`<div class="blrv"><div style="min-width:0;flex:1"><small>${esc(T(TY[r.t]))}</small> <b translate="no">${esc(r.lab)}</b><br><span class="hint">${blWhy(r)}</span></div><button type="button" class="btn" data-rvo="${esc(r.k)}">${esc(T('Abrir'))}</button><button type="button" class="ibtn" data-rvx="${esc(r.k)}" aria-label="${esc(T('Tirar da lista'))}">✕</button></div>`).join(''):`<p class="hint">${esc(T('Nada para rever.'))}</p>`;blRevCount()}
-$('#btnBlOpen').onclick=()=>{if(!(window.BL&&BL.has())){$('#blKeyMsg').className='msg err';$('#blKeyMsg').textContent=T('Primeiro guarda os 4 códigos do BrickLink.');return}
- $('#blAllF').textContent=BL.getF();if(!blRun)$('#blAllMsg').textContent='';blEst();blRevRender();show('#ovBlAll')};
+$('#btnBlOpen').onclick=()=>{blRevRender();show('#ovBlAll')};
+// fórmula nas Definições: valida enquanto se escreve e guarda quando está certa
+const blLegend=()=>{const R=['Quantidade','Mínimo','Máximo','Média','Média por quantidade'],H=['À venda: novo','À venda: usado','Vendidos: novo','Vendidos: usado'],LT='ABCDEFGHIJKLMNOPQRST';
+ $('#blLeg').innerHTML='<span></span>'+H.map(h=>`<span class="h">${esc(T(h))}</span>`).join('')+R.map((r,ri)=>`<b>${esc(T(r))}</b>`+[0,1,2,3].map(ci=>`<span><i translate="no">${LT[ri*4+ci]}</i></span>`).join('')).join('')};
+function blFCheck(v){const m=$('#blFMsg'),r=BL.calc(v,{});if(!String(v).trim()){m.className='msg';m.textContent='';return false}
+ if(r.err==='sym'){m.className='msg err';m.innerHTML=esc(T('Não percebo o sinal'))+` <b translate="no">${esc(r.x)}</b>.`;return false}
+ if(r.err&&r.err!=='miss'){m.className='msg err';m.textContent=T('A fórmula tem um erro.');return false}
+ m.className='msg ok';m.textContent=T('Fórmula certa e guardada.');return true}
+$('#iBlF').addEventListener('input',e=>{if(blFCheck(e.target.value)){BL.setF(e.target.value);blEst()}});
+$('#iBlF').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}});
+$('#btnBlFDef').onclick=()=>{BL.setF(BL.FDEF);$('#iBlF').value=BL.FDEF;blFCheck(BL.FDEF);blEst()};
+$('#btnCfg').addEventListener('click',()=>{if(!window.BL)return;$('#iBlF').value=BL.getF();$('#blFMsg').textContent='';$('#blFMsg').className='msg';blLegend();if(!blRun){$('#blAllMsg').textContent='';$('#blAllMsg').className='msg'}blEst();blRevCount()});
 ['#blAllS','#blAllM','#blAllP','#blAllE'].forEach(k=>$(k).addEventListener('change',blEst));
 $('#blRevList').addEventListener('click',e=>{const x=e.target.closest('[data-rvx]');if(x){blRevDel(x.dataset.rvx);blRevRender();return}
  const o=e.target.closest('[data-rvo]');if(!o)return;const r=blRev.find(z=>z.k===o.dataset.rvo);if(!r)return;
@@ -2216,6 +2229,7 @@ $('#blRevList').addEventListener('click',e=>{const x=e.target.closest('[data-rvx
 let blRun=null;
 $('#btnBlStop').onclick=()=>{if(blRun)blRun.stop=true};
 $('#btnBlAll').onclick=async()=>{if(blRun)return;const o=blOpts(),m=$('#blAllMsg');m.className='msg';
+ if(!BL.has()){m.className='msg err';m.textContent=T('Primeiro guarda os 4 códigos do BrickLink.');return}
  if(!o.s&&!o.f&&!o.p){m.className='msg err';m.textContent=T('Escolhe pelo menos uma opção.');return}
  const F=BL.getF(),fc=BL.calc(F,{});if(fc.err&&fc.err!=='miss'){m.className='msg err';m.textContent=T('A fórmula tem um erro.');return}
  const J=blJobs(o);if(!J.length){m.textContent=T('Não há nada para atualizar.');return}

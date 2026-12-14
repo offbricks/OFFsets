@@ -1137,4 +1137,11 @@ window.OFF_DIC={"(LEGO Alemanha). Mantive o valor que já estava escrito.":["(LE
 "Parei":["Stopped","Stoppet"],
 "Feito":["Done","Færdig"],
 "com preço novo":["with a new price","med ny pris"],
-"para rever":["to review","til gennemsyn"]};
+"para rever":["to review","til gennemsyn"],
+"Fórmula certa e guardada.":["Formula is correct and saved.","Formlen er korrekt og gemt."],
+"A fórmula muda-se nas Definições, em Preços do BrickLink.":["The formula is changed in Settings, under BrickLink prices.","Formlen ændres i Indstillinger under BrickLink-priser."],
+"À venda: novo":["For sale: new","Til salg: ny"],
+"À venda: usado":["For sale: used","Til salg: brugt"],
+"Vendidos: novo":["Sold: new","Solgt: ny"],
+"Vendidos: usado":["Sold: used","Solgt: brugt"],
+"Um valor vazio ou a zero conta como em falta: nesse caso não se usa nada e o item vai para os preços a rever.":["An empty or zero value counts as missing: then nothing is used and the item goes to the prices to review.","En tom værdi eller nul tæller som manglende: så bruges intet, og emnet kommer på priser til gennemsyn."]};
