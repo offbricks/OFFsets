@@ -664,3 +664,8 @@ As escolhas ficam guardadas para a vez seguinte.
 - O botão passa a chamar-se "€ BrickLink" em todo o lado (peça do Armazém, set, minifigura, OFFparts) e abre uma pequena tabela com o que está **à venda agora** no BrickLink, em novo e em usado: quantidade (e lotes), mínimo, máximo, média, média por quantidade e **preço sugerido**.
 - Preço sugerido = ((média + média por quantidade) / 2 + máximo) / 2.
 - "Usar" põe o sugerido na venda por peça (Armazém) ou no Valor atual (set e minifigura; só com a ficha em edição). No OFFparts a tabela é só para consulta. Segundo toque no botão fecha a tabela.
+
+## V8.6.9
+- O botão "€ BrickLink" do set e da minifigura só aparece com a ficha em edição (depois de tocar em Editar). Na ficha de uma peça do Armazém continua em cada linha.
+- No OFFparts o botão passou do cartão da peça para dentro da janela "Guardar no Armazém"; "Usar" preenche a venda por peça.
+- A tabela tem 4 colunas: à venda agora (novo, usado) e vendidos nos últimos 6 meses (novo, usado), cada uma com preço sugerido e "Usar".

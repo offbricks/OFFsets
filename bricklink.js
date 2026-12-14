@@ -1,4 +1,4 @@
-/* OFFsets – ligação à API do BrickLink (V8.6.8), usada pelo OFFsets e pelo OFFparts.
+/* OFFsets – ligação à API do BrickLink (V8.6.9), usada pelo OFFsets e pelo OFFparts.
    As 4 chaves ficam só no dispositivo (localStorage offsets.blkeys). Cada pedido é assinado aqui (OAuth 1.0, HMAC-SHA1)
    e vai pelo intermediário da Cloudflare (o mesmo do Brickset, offsets.bsurl), porque o BrickLink não aceita pedidos diretos do navegador. */
 (()=>{
@@ -43,29 +43,32 @@ async function price(type,no,o={}){ // type: PART, SET, MINIFIG; o: {color, nu:'
  const n=v=>v==null||v===''?null:Math.round(parseFloat(v)*100)/100;
  const v={guide,nu,avg:n(d&&d.qty_avg_price)||n(d&&d.avg_price),min:n(d&&d.min_price),max:n(d&&d.max_price),qty:+(d&&d.total_quantity)||0,lots:+(d&&d.unit_quantity)||0,cur:(d&&d.currency_code)||'EUR'};
  memo.set(k,{t:Date.now(),v});return v}
-// V8.6.8: resumo do que está à venda agora (novo e usado): quantidade, mínimo, máximo, as 2 médias e o preço sugerido
+// V8.6.9: resumo do que está à venda agora (novo e usado): quantidade, mínimo, máximo, as 2 médias e o preço sugerido
 // sugerido = ( (média + média por quantidade) / 2 + máximo ) / 2
 const r2=v=>v==null||v===''||isNaN(parseFloat(v))?null:Math.round(parseFloat(v)*100)/100;
 const sug=v=>v&&v.avg!=null&&v.qavg!=null&&v.max!=null?r2(((v.avg+v.qavg)/2+v.max)/2):null;
 async function summary(type,no,color){let cid=null;
  if(color){cid=await colorId(color);if(cid==null)throw new Error('color')}
  const k=['S',type,no,cid].join('|'),hit=memo.get(k);if(hit&&Date.now()-hit.t<10*6e4)return hit.v;
- const one=async nu=>{const d=await api(`/items/${type}/${encodeURIComponent(no)}/price?guide_type=stock&new_or_used=${nu}&currency_code=EUR`+(cid!=null?`&color_id=${cid}`:''));
+ // V8.6.9: 4 colunas: à venda agora (novo, usado) e vendidos nos últimos 6 meses (novo, usado)
+ const one=async(g,nu)=>{const d=await api(`/items/${type}/${encodeURIComponent(no)}/price?guide_type=${g}&new_or_used=${nu}&currency_code=EUR`+(cid!=null?`&color_id=${cid}`:''));
   const q=+(d&&d.total_quantity)||0,v={qty:q,lots:+(d&&d.unit_quantity)||0,min:q?r2(d.min_price):null,max:q?r2(d.max_price):null,avg:q?r2(d.avg_price):null,qavg:q?r2(d.qty_avg_price):null};v.sug=sug(v);return v};
- const [N,U]=await Promise.all([one('N'),one('U')]);const v={N,U,t:Date.now()};memo.set(k,{t:Date.now(),v});return v}
-// tabela (HTML). o: {use:true} põe botões "Usar" (data-blu="N"/"U") por baixo do sugerido
+ const [N,U,SN,SU]=await Promise.all([one('stock','N'),one('stock','U'),one('sold','N'),one('sold','U')]);const v={N,U,SN,SU,t:Date.now()};memo.set(k,{t:Date.now(),v});return v}
+// tabela (HTML). o: {use:true} põe botões "Usar" (data-blu="N"/"U"/"SN"/"SU") por baixo do sugerido
+const COLS=['N','U','SN','SU'];
 function table(s,o={}){const T=window.T||(x=>x),E=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
  const eur=n=>n==null?'—':Number(n).toLocaleString('pt-PT',{style:'currency',currency:'EUR'});
- const row=(lab,f,cl)=>`<tr${cl?` class="${cl}"`:''}><th>${E(T(lab))}</th><td translate="no">${f(s.N)}</td><td translate="no">${f(s.U)}</td></tr>`;
+ const row=(lab,f,cl)=>`<tr${cl?` class="${cl}"`:''}><th>${E(T(lab))}</th>${COLS.map((c,i)=>`<td translate="no"${i===2?' class="bls"':''}>${f(s[c])}</td>`).join('')}</tr>`;
  const d=new Date(s.t);
- return `<div class="bltab"><div class="blcap">${E(T('BrickLink, à venda em'))} <span translate="no">${E(d.toLocaleDateString('pt-PT'))} ${E(d.toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'}))}</span></div><table>
- <thead><tr><th></th><th>${E(T('Novo'))}</th><th>${E(T('Usado'))}</th></tr></thead><tbody>
- ${row('Quantidade à venda',v=>String(v.qty)+(v.lots?` <small>(${v.lots} ${E(T('lotes'))})</small>`:''))}
+ return `<div class="bltab"><div class="blcap">${E(T('BrickLink, em'))} <span translate="no">${E(d.toLocaleDateString('pt-PT'))} ${E(d.toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'}))}</span></div><div class="blscr"><table>
+ <thead><tr><th></th><th colspan="2">${E(T('À venda agora'))}</th><th colspan="2" class="bls">${E(T('Vendidos (6 meses)'))}</th></tr>
+ <tr><th></th><th>${E(T('Novo'))}</th><th>${E(T('Usado'))}</th><th class="bls">${E(T('Novo'))}</th><th>${E(T('Usado'))}</th></tr></thead><tbody>
+ ${row('Quantidade',v=>String(v.qty)+(v.lots?`<small>${v.lots} ${E(T('lotes'))}</small>`:''))}
  ${row('Mínimo',v=>eur(v.min))}${row('Máximo',v=>eur(v.max))}${row('Média',v=>eur(v.avg))}${row('Média por quantidade',v=>eur(v.qavg))}
  ${row('Preço sugerido',v=>'<b>'+eur(v.sug)+'</b>','blsug')}
- ${o.use?`<tr class="bluse"><th></th><td>${s.N.sug!=null?`<button type="button" class="btn" data-blu="N">${E(T('Usar'))}</button>`:''}</td><td>${s.U.sug!=null?`<button type="button" class="btn" data-blu="U">${E(T('Usar'))}</button>`:''}</td></tr>`:''}
- </tbody></table><small class="blnote">${E(T('Sugerido = média das 2 médias, e depois a média entre esse valor e o máximo.'))}</small></div>`}
-const CSS='.bltab{font-weight:400;margin-top:8px;padding:8px 10px;border:1px solid var(--line,#ddd);border-radius:12px;background:var(--bg,#fff);font-size:14px}.bltab table{width:100%;border-collapse:collapse}.bltab th,.bltab td{padding:4px 6px;text-align:right;border-bottom:1px solid var(--line,#eee);white-space:nowrap}.bltab th:first-child{text-align:left;font-weight:600;white-space:normal}.bltab thead th{font-weight:800}.bltab .blsug th,.bltab .blsug td{font-size:15px;border-bottom:0}.bltab .bluse td,.bltab .bluse th{border-bottom:0}.bltab .bluse .btn{min-height:34px;padding:4px 12px;font-size:14px}.blcap{font-weight:700;margin-bottom:4px}.blnote{display:block;margin-top:4px;opacity:.75;font-size:12px}';
+ ${o.use?`<tr class="bluse"><th></th>${COLS.map((c,i)=>`<td${i===2?' class="bls"':''}>${s[c].sug!=null?`<button type="button" class="btn" data-blu="${c}">${E(T('Usar'))}</button>`:''}</td>`).join('')}</tr>`:''}
+ </tbody></table></div><small class="blnote">${E(T('Sugerido = média das 2 médias, e depois a média entre esse valor e o máximo.'))}</small></div>`}
+const CSS='.bltab{font-weight:400;margin-top:8px;padding:8px 8px;border:1px solid var(--line,#ddd);border-radius:12px;background:var(--bg,#fff);font-size:13px}.blscr{overflow-x:auto}.bltab table{width:100%;border-collapse:collapse}.bltab th,.bltab td{padding:4px 4px;text-align:right;border-bottom:1px solid var(--line,#eee);white-space:nowrap}.bltab td small{display:block;opacity:.7;font-size:11px}.bltab th:first-child{text-align:left;font-weight:600;white-space:normal;min-width:70px}.bltab thead th{font-weight:800;text-align:center}.bltab .bls{border-left:2px solid var(--line,#ddd)}.bltab .blsug th,.bltab .blsug td{font-size:14px;border-bottom:0}.bltab .bluse td,.bltab .bluse th{border-bottom:0;text-align:center}.bltab .bluse .btn{min-height:32px;padding:3px 8px;font-size:13px}.blcap{font-weight:700;margin-bottom:4px}.blnote{display:block;margin-top:4px;opacity:.75;font-size:12px}';
 try{const st=document.createElement('style');st.textContent=CSS;(document.head||document.documentElement).appendChild(st)}catch(e){}
 window.BL={sign,api,has,colors,colorId,price,summary,table,sug};
 })();

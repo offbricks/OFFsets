@@ -1088,4 +1088,11 @@ window.OFF_DIC={"(LEGO Alemanha). Mantive o valor que já estava escrito.":["(LE
 "Sugerido = média das {n} médias, e depois a média entre esse valor e o máximo.":["Suggested = average of the {n} averages, then the average between that value and the maximum.","Foreslået = gennemsnittet af de {n} gennemsnit, og derefter gennemsnittet mellem den værdi og maksimum."],
 "Não há esta peça nesta cor à venda no BrickLink neste momento.":["This part is not for sale in this colour on BrickLink right now.","Denne klods er ikke til salg i denne farve på BrickLink lige nu."],
 "Não há este set à venda no BrickLink neste momento.":["This set is not for sale on BrickLink right now.","Dette sæt er ikke til salg på BrickLink lige nu."],
-"Não há esta minifigura à venda no BrickLink neste momento.":["This minifigure is not for sale on BrickLink right now.","Denne minifigur er ikke til salg på BrickLink lige nu."]};
+"Não há esta minifigura à venda no BrickLink neste momento.":["This minifigure is not for sale on BrickLink right now.","Denne minifigur er ikke til salg på BrickLink lige nu."],
+"BrickLink, em":["BrickLink, on","BrickLink, den"],
+"À venda agora":["For sale now","Til salg nu"],
+"Vendidos ({n} meses)":["Sold ({n} months)","Solgt ({n} måneder)"],
+"O BrickLink não tem esta peça nesta cor à venda nem vendas nos últimos {n} meses.":["BrickLink has this part in this colour neither for sale nor sold in the last {n} months.","BrickLink har hverken denne klods i denne farve til salg eller solgt de sidste {n} måneder."],
+"O BrickLink não tem este set à venda nem vendas nos últimos {n} meses.":["BrickLink has this set neither for sale nor sold in the last {n} months.","BrickLink har hverken dette sæt til salg eller solgt de sidste {n} måneder."],
+"O BrickLink não tem esta minifigura à venda nem vendas nos últimos {n} meses.":["BrickLink has this minifigure neither for sale nor sold in the last {n} months.","BrickLink har hverken denne minifigur til salg eller solgt de sidste {n} måneder."],
+"Escolhe primeiro a cor.":["Choose the colour first.","Vælg farven først."]};
