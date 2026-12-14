@@ -25,6 +25,15 @@ No mesmo pedido, a app guarda também as datas de venda na LEGO (com a indicaç�
 
 O intermediário só aceita pedidos de `https://offbricks.github.io` (linha `ORIGENS` no início do ficheiro) e guarda as respostas 30 dias para poupar as 100 pesquisas diárias.
 
+### Preços do BrickLink (pelo mesmo intermediário, desde a V8.6.4)
+O BrickLink também não aceita pedidos diretos do navegador, por isso usa o mesmo intermediário. Aqui as chaves ficam na app (Definições → Preços do BrickLink) e não na Cloudflare: a app assina cada pedido (OAuth 1.0) e o intermediário só o passa ao BrickLink.
+
+1. No BrickLink: My BrickLink → Settings → API (https://www.bricklink.com/v2/api/register_consumer.page) → registar e criar um Access Token com o IP **0.0.0.0** (os pedidos saem da Cloudflare, que muda de endereço). Ficam 4 códigos: Consumer Key, Consumer Secret, Token Value e Token Secret.
+2. Na Cloudflare, atualizar o código do worker: Workers & Pages → `offsets-brickset` → Edit code → apagar tudo → colar o `brickset-worker.js` novo → Deploy. O Brickset continua a funcionar igual.
+3. Na app: Definições → Preços do BrickLink → escrever os 4 códigos → Guardar e testar.
+
+O intermediário só deixa passar pedidos da app e só leituras do catálogo e dos preços (`/items`, `/colors`, `/categories`).
+
 ## Minifiguras
 Ao procurar um set no Rebrickable, a app guarda a lista das minifiguras. Na ficha pode marcar-se as que faltam. O separador Minifiguras mostra todas as minifiguras da coleção, com a quantidade e os sets de onde vêm. Para os sets registados antes, usar "Ir buscar minifiguras" (no separador Minifiguras ou nas Definições).
 
@@ -635,6 +644,4 @@ As escolhas ficam guardadas para a vez seguinte.
 
 ## V8.6.4
 - Definições: nova secção "Preços do BrickLink" com os 4 códigos da API do BrickLink (Consumer Key, Consumer Secret, Token Value, Token Secret) e "Guardar e testar". Ficam só no dispositivo (não vão nas cópias de segurança).
-- A app assina cada pedido ao BrickLink (OAuth 1.0) e manda-o pelo mesmo intermediário da Cloudflare do Brickset.
-- **É preciso atualizar o código do worker na Cloudflare**: Workers & Pages → o worker do Brickset → Edit code → apagar tudo → colar o novo `brickset-worker.js` → Deploy. O worker só deixa passar leituras do catálogo e dos preços (`/items`, `/colors`, `/categories`) e só a partir da app.
-- No BrickLink, o Access Token tem de ter o IP 0.0.0.0 (os pedidos saem da Cloudflare, que muda de endereço).
+- A app assina cada pedido ao BrickLink e manda-o pelo mesmo intermediário da Cloudflare do Brickset. Como preparar: ver "Preços do BrickLink (pelo mesmo intermediário)", no início deste ficheiro.
