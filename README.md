@@ -659,3 +659,8 @@ As escolhas ficam guardadas para a vez seguinte.
   - OFFparts: depois de escolher a cor, "€ Preço BrickLink" mostra o preço da peça nova e usada.
 - Preço = média ponderada das vendas dos últimos 6 meses, em euros; sem vendas, a média do que está à venda agora. As cores do BrickLink ficam guardadas 30 dias.
 - A assinatura e os pedidos ao BrickLink passam para o ficheiro `bricklink.js` (usado pelo OFFsets e pelo OFFparts).
+
+## V8.6.8
+- O botão passa a chamar-se "€ BrickLink" em todo o lado (peça do Armazém, set, minifigura, OFFparts) e abre uma pequena tabela com o que está **à venda agora** no BrickLink, em novo e em usado: quantidade (e lotes), mínimo, máximo, média, média por quantidade e **preço sugerido**.
+- Preço sugerido = ((média + média por quantidade) / 2 + máximo) / 2.
+- "Usar" põe o sugerido na venda por peça (Armazém) ou no Valor atual (set e minifigura; só com a ficha em edição). No OFFparts a tabela é só para consulta. Segundo toque no botão fecha a tabela.

@@ -1076,4 +1076,16 @@ window.OFF_DIC={"(LEGO Alemanha). Mantive o valor que já estava escrito.":["(LE
 "O BrickLink recusou por causa do endereço IP.":["BrickLink refused because of the IP address.","BrickLink afviste på grund af IP-adressen."],
 "sem preços":["no prices","ingen priser"],
 "BrickLink, preço médio por peça":["BrickLink, average price per part","BrickLink, gennemsnitspris pr. klods"],
-"Sem vendas nos últimos {n} meses: mostra o que está à venda agora.":["No sales in the last {n} months: showing what is for sale now.","Intet salg de sidste {n} måneder: viser, hvad der er til salg nu."]};
+"Sem vendas nos últimos {n} meses: mostra o que está à venda agora.":["No sales in the last {n} months: showing what is for sale now.","Intet salg de sidste {n} måneder: viser, hvad der er til salg nu."],
+"BrickLink, à venda em":["BrickLink, for sale on","BrickLink, til salg den"],
+"Quantidade à venda":["Quantity for sale","Antal til salg"],
+"lotes":["lots","partier"],
+"Mínimo":["Minimum","Minimum"],
+"Máximo":["Maximum","Maksimum"],
+"Média":["Average","Gennemsnit"],
+"Média por quantidade":["Average by quantity","Gennemsnit efter antal"],
+"Preço sugerido":["Suggested price","Foreslået pris"],
+"Sugerido = média das {n} médias, e depois a média entre esse valor e o máximo.":["Suggested = average of the {n} averages, then the average between that value and the maximum.","Foreslået = gennemsnittet af de {n} gennemsnit, og derefter gennemsnittet mellem den værdi og maksimum."],
+"Não há esta peça nesta cor à venda no BrickLink neste momento.":["This part is not for sale in this colour on BrickLink right now.","Denne klods er ikke til salg i denne farve på BrickLink lige nu."],
+"Não há este set à venda no BrickLink neste momento.":["This set is not for sale on BrickLink right now.","Dette sæt er ikke til salg på BrickLink lige nu."],
+"Não há esta minifigura à venda no BrickLink neste momento.":["This minifigure is not for sale on BrickLink right now.","Denne minifigur er ikke til salg på BrickLink lige nu."]};
