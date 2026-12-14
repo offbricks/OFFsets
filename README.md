@@ -648,3 +648,6 @@ As escolhas ficam guardadas para a vez seguinte.
 
 ## V8.6.5
 - Preços do BrickLink: quando o teste falha, aparece também por baixo a resposta exata do BrickLink (ex.: TOKEN_IP_MISMATCHED), para se perceber o problema.
+
+## V8.6.6
+- Preços do BrickLink: caixa "Mostrar os códigos" para ver o que foi escrito; ao gravar, a app tira espaços, passa a maiúsculas e troca O por 0; se o teste falhar, avisa qual dos 4 códigos não tem 32 caracteres (0–9 e A–F).

@@ -1041,4 +1041,7 @@ window.OFF_DIC={"(LEGO Alemanha). Mantive o valor que já estava escrito.":["(LE
 "O intermediário recusou o pedido (origem não autorizada).":["The proxy refused the request (origin not authorised).","Mellemleddet afviste anmodningen (oprindelse ikke godkendt)."],
 "O BrickLink recusou por causa do endereço IP: no Access Token do BrickLink, o IP tem de ser {n}.":["BrickLink refused because of the IP address: in the BrickLink Access Token, the IP must be {n}.","BrickLink afviste på grund af IP-adressen: i BrickLinks Access Token skal IP være {n}."],
 "O BrickLink não aceitou os códigos: confirma os {n}, sem espaços a mais.":["BrickLink did not accept the codes: check all {n}, with no extra spaces.","BrickLink godtog ikke koderne: tjek alle {n} uden ekstra mellemrum."],
-"O BrickLink respondeu com um erro.":["BrickLink replied with an error.","BrickLink svarede med en fejl."]};
+"O BrickLink respondeu com um erro.":["BrickLink replied with an error.","BrickLink svarede med en fejl."],
+"Mostrar os códigos":["Show the codes","Vis koderne"],
+"tem {n} caracteres (devia ter {n}).":["has {n} characters (should have {n}).","har {n} tegn (skulle have {n})."],
+"tem caracteres que não são só {n}–{n} e A–F.":["has characters other than {n}–{n} and A–F.","har andre tegn end {n}–{n} og A–F."]};
