@@ -687,7 +687,3 @@ As escolhas ficam guardadas para a vez seguinte.
 ## V8.7.3
 - Referência BrickLink das minifiguras: o Rebrickable não a dá, por isso a app pergunta ao BrickLink as minifiguras de um set onde a figura aparece (`/items/SET/{no}/subsets`) e junta-as às do Rebrickable pelo nome (palavras em comum; se só houver uma de cada lado, é essa). O set é o da própria minifigura ou, nas soltas, até 3 sets onde aparece (Rebrickable). Guarda em `offsets.figbl` (encontradas para sempre, não encontradas 30 dias) e na ficha (`bl`, `blAuto:1`).
 - Acontece ao gravar a ficha (em segundo plano, com aviso), ao tocar em € BrickLink sem referência e no "Atualizar preços" (que diz quantas encontrou e quantas ficam de fora).
-
-## V8.7.4
-- Ref. BrickLink das minifiguras: primeiro tenta o próprio Rebrickable (`/lego/minifigs/{fig}/`; lê qualquer campo com "BrickLink", p. ex. `external_ids.BrickLink`, como o site mostra em "External Sites"). Também ao escolher a minifigura do Rebrickable na ficha. Se não vier, segue o método do set (V8.7.3).
-- Pedidos ao Rebrickable um de cada vez; se o Rebrickable responder "demasiados pedidos" (429), passa a esperar 1 s entre eles e repete.
