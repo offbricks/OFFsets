@@ -1095,4 +1095,11 @@ window.OFF_DIC={"(LEGO Alemanha). Mantive o valor que já estava escrito.":["(LE
 "O BrickLink não tem esta peça nesta cor à venda nem vendas nos últimos {n} meses.":["BrickLink has this part in this colour neither for sale nor sold in the last {n} months.","BrickLink har hverken denne klods i denne farve til salg eller solgt de sidste {n} måneder."],
 "O BrickLink não tem este set à venda nem vendas nos últimos {n} meses.":["BrickLink has this set neither for sale nor sold in the last {n} months.","BrickLink har hverken dette sæt til salg eller solgt de sidste {n} måneder."],
 "O BrickLink não tem esta minifigura à venda nem vendas nos últimos {n} meses.":["BrickLink has this minifigure neither for sale nor sold in the last {n} months.","BrickLink har hverken denne minifigur til salg eller solgt de sidste {n} måneder."],
-"Escolhe primeiro a cor.":["Choose the colour first.","Vælg farven først."]};
+"Escolhe primeiro a cor.":["Choose the colour first.","Vælg farven først."],
+"Falta o valor":["Missing value","Mangler værdien"],
+"Não percebo o sinal":["I don't understand the sign","Jeg forstår ikke tegnet"],
+"A fórmula tem um erro.":["The formula has an error.","Formlen har en fejl."],
+"Repor":["Reset","Nulstil"],
+"Fórmula do preço sugerido":["Suggested price formula","Formel for foreslået pris"],
+"Usa as letras da tabela, números, + − × / e parênteses.":["Use the letters in the table, numbers, + − × / and brackets.","Brug bogstaverne i tabellen, tal, + − × / og parenteser."],
+"Por exemplo:":["For example:","For eksempel:"]};

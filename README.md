@@ -669,3 +669,8 @@ As escolhas ficam guardadas para a vez seguinte.
 - O botão "€ BrickLink" do set e da minifigura só aparece com a ficha em edição (depois de tocar em Editar). Na ficha de uma peça do Armazém continua em cada linha.
 - No OFFparts o botão passou do cartão da peça para dentro da janela "Guardar no Armazém"; "Usar" preenche a venda por peça.
 - A tabela tem 4 colunas: à venda agora (novo, usado) e vendidos nos últimos 6 meses (novo, usado), cada uma com preço sugerido e "Usar".
+
+## V8.7.0
+- Na tabela do BrickLink cada valor tem uma letra pequenina, de A a T (da esquerda para a direita, de cima para baixo): quantidade A–D, mínimo E–H, máximo I–L, média M–P, média por quantidade Q–T.
+- O preço sugerido sai de uma fórmula que se muda no fundo da tabela (ex.: `2×S`, `A+D`, `(D+C)/2×G`; números, + − × / e parênteses; `2S` = 2×S). Resultado na hora; fica guardada no dispositivo e vai na cópia de segurança (`cfg.blForm`). "Repor" volta a `((N+R)/2+J)/2` (o sugerido de antes, usado à venda).
+- Um só "Usar" por tabela, com o resultado da fórmula. Se a fórmula precisa de um valor que não existe (—), diz qual falta.
