@@ -129,6 +129,7 @@ Nas **Definições** tens ainda:
 | Idioma | Português, English ou Dansk |
 | Chave da API do Rebrickable | Ir buscar dados, imagens, peças e minifiguras |
 | Preço oficial (Brickset) | Preencher o preço no lançamento e as datas de venda da LEGO, aos poucos, até ao limite diário |
+| Preços do BrickLink | Os 4 códigos da API do BrickLink (Consumer Key, Consumer Secret, Token Value, Token Secret). Ficam só neste dispositivo. Usa o intermediário da Cloudflare do Brickset |
 | Vibração e som ao contar peças | Ligar ou desligar a vibração e escolher um de 6 sons |
 | Importar do Rebrickable | Trazer os sets e as peças perdidas da tua conta |
 | Ir buscar minifiguras | Completar a lista de minifiguras dos sets |

@@ -1029,4 +1029,16 @@ window.OFF_DIC={"(LEGO Alemanha). Mantive o valor que já estava escrito.":["(LE
 "— Escolhe a cor —":["— Choose the colour —","— Vælg farven —"],
 "Em falta nos teus sets":["Missing in your sets","Mangler i dine sæt"],
 "Já tens no Armazém":["Already in your Storage","Allerede på dit Lager"],
-"Escolhe a cor para ver se esta peça faz falta em algum set.":["Choose the colour to see whether this part is missing in any set.","Vælg farven for at se, om klodsen mangler i et sæt."]};
+"Escolhe a cor para ver se esta peça faz falta em algum set.":["Choose the colour to see whether this part is missing in any set.","Vælg farven for at se, om klodsen mangler i et sæt."],
+"Preços do BrickLink":["BrickLink prices","BrickLink-priser"],
+"Os {n} códigos da API do BrickLink (BrickLink → My BrickLink → Settings → API). Ficam guardados só neste dispositivo e não vão nas cópias de segurança. Usa o mesmo intermediário da Cloudflare do Brickset.":["The {n} BrickLink API codes (BrickLink → My BrickLink → Settings → API). They are kept only on this device and are not included in backups. It uses the same Cloudflare proxy as Brickset.","De {n} koder til BrickLinks API (BrickLink → My BrickLink → Settings → API). De gemmes kun på denne enhed og kommer ikke med i sikkerhedskopierne. Den bruger samme Cloudflare-mellemled som Brickset."],
+"Códigos do BrickLink apagados deste dispositivo.":["BrickLink codes deleted from this device.","BrickLink-koderne er slettet fra denne enhed."],
+"Faltam códigos: escreve os {n}.":["Codes are missing: type all {n}.","Der mangler koder: skriv alle {n}."],
+"Guardado. O BrickLink aceitou os códigos e respondeu ao teste.":["Saved. BrickLink accepted the codes and answered the test.","Gemt. BrickLink godtog koderne og svarede på testen."],
+"Não foi possível ligar ao intermediário. Verifica a internet e o endereço do intermediário (secção do Brickset).":["Could not connect to the proxy. Check the internet and the proxy address (Brickset section).","Kunne ikke forbinde til mellemleddet. Tjek internettet og mellemleddets adresse (Brickset-afsnittet)."],
+"Falta o endereço do intermediário da Cloudflare (secção \"Preço oficial (Brickset)\", mais acima).":["The Cloudflare proxy address is missing (section \"Official price (Brickset)\", above).","Adressen på Cloudflare-mellemleddet mangler (afsnittet \"Officiel pris (Brickset)\" ovenfor)."],
+"O intermediário da Cloudflare ainda não sabe falar com o BrickLink: é preciso pôr lá o código novo (ver o README).":["The Cloudflare proxy can't talk to BrickLink yet: it needs the new code (see the README).","Cloudflare-mellemleddet kan endnu ikke tale med BrickLink: det skal have den nye kode (se README)."],
+"O intermediário recusou o pedido (origem não autorizada).":["The proxy refused the request (origin not authorised).","Mellemleddet afviste anmodningen (oprindelse ikke godkendt)."],
+"O BrickLink recusou por causa do endereço IP: no Access Token do BrickLink, o IP tem de ser {n}.":["BrickLink refused because of the IP address: in the BrickLink Access Token, the IP must be {n}.","BrickLink afviste på grund af IP-adressen: i BrickLinks Access Token skal IP være {n}."],
+"O BrickLink não aceitou os códigos: confirma os {n}, sem espaços a mais.":["BrickLink did not accept the codes: check all {n}, with no extra spaces.","BrickLink godtog ikke koderne: tjek alle {n} uden ekstra mellemrum."],
+"O BrickLink respondeu com um erro.":["BrickLink replied with an error.","BrickLink svarede med en fejl."]};

@@ -129,6 +129,7 @@ In **Settings** you also have:
 | Language | Português, English or Dansk |
 | Rebrickable API key | Fetching data, images, parts and minifigures |
 | Official price (Brickset) | Filling in the launch price and LEGO's sale dates, a little at a time, up to the daily limit |
+| BrickLink prices | The 4 BrickLink API codes (Consumer Key, Consumer Secret, Token Value, Token Secret). Kept only on this device. Uses the Brickset Cloudflare proxy |
 | Vibration and sound when counting parts | Turning vibration on or off and choosing one of 6 sounds |
 | Import from Rebrickable | Bringing in the sets and lost parts from your account |
 | Fetch minifigures | Completing the minifigure list of your sets |

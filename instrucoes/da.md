@@ -129,6 +129,7 @@ I **Indstillinger** har du også:
 | Sprog | Português, English eller Dansk |
 | Rebrickable API-nøgle | Hente data, billeder, klodser og minifigurer |
 | Officiel pris (Brickset) | Udfylde lanceringsprisen og LEGOs salgsdatoer lidt ad gangen, op til den daglige grænse |
+| BrickLink-priser | De 4 koder til BrickLinks API (Consumer Key, Consumer Secret, Token Value, Token Secret). Gemmes kun på denne enhed. Bruger Brickset-mellemleddet i Cloudflare |
 | Vibration og lyd ved optælling | Slå vibration til eller fra og vælge én af 6 lyde |
 | Importér fra Rebrickable | Hente sættene og de tabte klodser fra din konto |
 | Hent minifigurer | Udfylde listen over minifigurer i dine sæt |

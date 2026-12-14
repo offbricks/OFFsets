@@ -632,3 +632,9 @@ As escolhas ficam guardadas para a vez seguinte.
 
 ## V8.6.3
 - OFFparts, "# Escrever número": a peça aparece com uma lista para escolher a cor (primeiro as cores em que faz falta nos teus sets, depois as que já tens no Armazém, depois todas). Só depois de escolher a cor é que a app diz se a peça faz falta em algum set.
+
+## V8.6.4
+- Definições: nova secção "Preços do BrickLink" com os 4 códigos da API do BrickLink (Consumer Key, Consumer Secret, Token Value, Token Secret) e "Guardar e testar". Ficam só no dispositivo (não vão nas cópias de segurança).
+- A app assina cada pedido ao BrickLink (OAuth 1.0) e manda-o pelo mesmo intermediário da Cloudflare do Brickset.
+- **É preciso atualizar o código do worker na Cloudflare**: Workers & Pages → o worker do Brickset → Edit code → apagar tudo → colar o novo `brickset-worker.js` → Deploy. O worker só deixa passar leituras do catálogo e dos preços (`/items`, `/colors`, `/categories`) e só a partir da app.
+- No BrickLink, o Access Token tem de ter o IP 0.0.0.0 (os pedidos saem da Cloudflare, que muda de endereço).
