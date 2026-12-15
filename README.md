@@ -714,3 +714,9 @@ As escolhas ficam guardadas para a vez seguinte.
 ## V8.7.7
 - Segunda tabela **Brick Owl** por baixo da do BrickLink (peça do Armazém, set, minifigura e OFFparts): à venda agora (quantidade, lotes, mínimo, máximo, média, média por quantidade) e vendidos nos últimos 6 meses (sem quantidade, o Brick Owl não a dá), em novo e usado; euros pelo câmbio do BCE; ligação "Ver no Brick Owl" (pedida pelas regras deles). Só consulta. Na minifigura, usa a Ref. BrickOwl da ficha e preenche-a se estiver vazia.
 - Worker: novo `method=boprice`. É preciso colar outra vez o `brickset-worker.js` na Cloudflare.
+
+## V8.7.8
+- O preço posto é sempre o do BrickLink (fórmula), mas antes compara-se com a mesma fórmula aplicada aos valores do Brick Owl (`method=boprice`). Diferença em % do preço do BrickLink; limite nas Definições → Preços do BrickLink → "Diferença máxima para o Brick Owl (%)" (`offsets.bldiff`, 30 de início, 0 = não comparar; vai na cópia em `cfg.blDiff`).
+- Acima do limite: não se põe o preço e o artigo vai para **Preços a confirmar** (`offsets.blconf`, vai na cópia como `blConf`), com BrickLink, Brick Owl e a diferença; "Usar BrickLink", "Usar Brick Owl", "Abrir", ✕. Sai sozinho quando o preço muda. Lista diferente dos "Preços a rever" (sem preço).
+- Vale no "Atualizar preços" e nos botões Usar do set, minifigura e peça do Armazém (aviso com "Usar mesmo assim"). No OFFparts não se compara (só se vêem as duas tabelas).
+- Sem Brick Owl (artigo que não existe lá, worker antigo, sem chave) ou com fórmula que usa a quantidade vendida (que o Brick Owl não dá): usa-se o BrickLink sem comparar.
