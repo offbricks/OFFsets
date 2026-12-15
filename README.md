@@ -720,3 +720,6 @@ As escolhas ficam guardadas para a vez seguinte.
 - Acima do limite: não se põe o preço e o artigo vai para **Preços a confirmar** (`offsets.blconf`, vai na cópia como `blConf`), com BrickLink, Brick Owl e a diferença; "Usar BrickLink", "Usar Brick Owl", "Abrir", ✕. Sai sozinho quando o preço muda. Lista diferente dos "Preços a rever" (sem preço).
 - Vale no "Atualizar preços" e nos botões Usar do set, minifigura e peça do Armazém (aviso com "Usar mesmo assim"). No OFFparts não se compara (só se vêem as duas tabelas).
 - Sem Brick Owl (artigo que não existe lá, worker antigo, sem chave) ou com fórmula que usa a quantidade vendida (que o Brick Owl não dá): usa-se o BrickLink sem comparar.
+
+## V8.7.9
+- Caixas de texto das fichas ao contrário de antes: a ver (bloqueada) = linha contínua; a editar = tracejado. Vale para a ficha do set, da minifigura e da peça do Armazém (esta é sempre de edição, por isso fica sempre tracejada).
