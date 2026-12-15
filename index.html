@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OFFsets – Coleção Lego</title><script src="idiomas.js?v=8.4.7"></script><script src="bricklink.js?v=8.7.5"></script>
+<title>OFFsets – Coleção Lego</title><script src="idiomas.js?v=8.4.7"></script><script src="bricklink.js?v=8.7.6"></script>
 <meta name="theme-color" content="#D01012">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -119,14 +119,14 @@ button{cursor:pointer}
 footer{max-width:1240px;margin:20px auto 0;padding:12px max(4vw,14px);display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute)}
 footer .pw{margin-left:auto;margin-right:0;display:flex;align-items:center;gap:6px}
 footer .pw img{height:25px;width:auto;display:block}
-/* V8.7.5: "© 2026 OFFbricks" por baixo da versão */footer .verbox{display:flex;flex-direction:column;flex:none;white-space:nowrap;line-height:1.35}footer .copy{font-size:11px;opacity:.85}/* V8.7.5: linha legal no fundo */footer .legal{flex:1 1 0;text-align:center;font-size:10px;line-height:1.35;opacity:.85;min-width:0}footer .ver,footer .pw{white-space:nowrap;flex:none}footer .ver{font-size:12px}
+/* V8.7.6: "© 2026 OFFbricks" por baixo da versão */footer .verbox{display:flex;flex-direction:column;flex:none;white-space:nowrap;line-height:1.35}footer .copy{font-size:11px;opacity:.85}/* V8.7.6: linha legal no fundo */footer .legal{flex:1 1 0;text-align:center;font-size:10px;line-height:1.35;opacity:.85;min-width:0}footer .ver,footer .pw{white-space:nowrap;flex:none}footer .ver{font-size:12px}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-start;justify-content:center;z-index:20;overflow-y:auto;padding:20px 10px}
 .ov.on{display:flex}
 .dlg{background:var(--card);border-radius:18px;width:min(640px,100%);padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
-/* V8.7.5: barra "Sair / Gravar" sempre à vista no fundo das janelas de edição */.sticky-acts{position:sticky;bottom:-20px;box-shadow:0 -6px 12px rgba(0,0,0,.06);background:var(--card);margin:14px -18px -18px!important;padding:12px 18px;border-top:2px solid var(--line);border-radius:0 0 18px 18px;z-index:3}
+/* V8.7.6: barra "Sair / Gravar" sempre à vista no fundo das janelas de edição */.sticky-acts{position:sticky;bottom:-20px;box-shadow:0 -6px 12px rgba(0,0,0,.06);background:var(--card);margin:14px -18px -18px!important;padding:12px 18px;border-top:2px solid var(--line);border-radius:0 0 18px 18px;z-index:3}
 .dlg h2{font-size:24px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
 .dlg h2 .x{margin-left:auto}
-.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}/* V8.7.6: 3 referências da minifigura na mesma linha */.row.row3{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.refs3 .f{font-size:12px}.refs3 input{padding:8px 6px!important;font-size:15px!important;min-width:0;text-align:center}
 .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:800;color:var(--mute)}
 label.f input,label.f select,label.f textarea{border:2px solid var(--line);background:var(--field);border-radius:10px;padding:9px 11px;font-size:16px;min-height:44px;color:var(--ink);font-weight:600}
@@ -200,7 +200,7 @@ label.f .mpre input{border:0;border-radius:0;flex:1;min-width:0}
 .fph.big{width:96px;height:120px;background:#fff;border-radius:10px;border:1px solid var(--line)}
 .fvals input,#fFig input{text-align:center}#fFig #fcLoc,#fFig #fcTheme,#fFig #fcSub{text-align:center}
 .fstate{font-size:12px;font-weight:800;margin-top:4px;color:var(--mute)}
-.mpc .fph{width:74px;height:74px}#grid .mpc:not(.skc){cursor:pointer}#grid .mpc:not(.skc) .mopen{display:none}#grid .mpc.open .mopen{display:block}#grid .mpc.open{border-color:var(--b)}/* V8.7.5: linhas dos tipos de arrumação */.sntype{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 0;border-bottom:2px dashed var(--line)}.sntype input[data-k=t]{flex:1 1 160px;min-width:0;min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink);padding:8px 12px;font-size:17px;font-weight:700}.sntype .snq{display:flex;gap:6px;align-items:center}.sntype .snq .btn{min-width:48px;font-size:22px;padding:0}.sntype input[data-k=n]{width:84px;text-align:center;font-size:20px;font-weight:800;min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink)}
+.mpc .fph{width:74px;height:74px}#grid .mpc:not(.skc){cursor:pointer}#grid .mpc:not(.skc) .mopen{display:none}#grid .mpc.open .mopen{display:block}#grid .mpc.open{border-color:var(--b)}/* V8.7.6: linhas dos tipos de arrumação */.sntype{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 0;border-bottom:2px dashed var(--line)}.sntype input[data-k=t]{flex:1 1 160px;min-width:0;min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink);padding:8px 12px;font-size:17px;font-weight:700}.sntype .snq{display:flex;gap:6px;align-items:center}.sntype .snq .btn{min-width:48px;font-size:22px;padding:0}.sntype input[data-k=n]{width:84px;text-align:center;font-size:20px;font-weight:800;min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink)}
 .snrow{display:flex;gap:10px;align-items:center;justify-content:center;margin:6px 0 12px}.snrow .btn{min-width:56px;font-size:22px}.snrow input{width:110px;text-align:center;font-size:22px;font-weight:800;min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink)}
 .mdt{font-size:12px;font-weight:800;color:var(--mute);margin-top:8px}.mdon{margin-top:4px;border-top:1px dashed var(--line);padding-top:2px}.fset.don.sug{border-width:2px;border-color:light-dark(#237841,#5fbf7c)}.fset.don{background:light-dark(#e3f4e8,#1e3a28);border-color:light-dark(#9fd3ad,#2f6b43);color:light-dark(#1d5e33,#b9e6c6)}
 .mimg{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px}.mgav{font-size:13px;font-weight:800;color:var(--b);white-space:nowrap}.mpc h3{color:var(--ink)}
@@ -210,8 +210,8 @@ label.f .mpre input{border:0;border-radius:0;flex:1;min-width:0}
 #grid .mpc:not(.skc):not(.open) .mnm{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
 .mset{display:inline-flex;align-items:stretch;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--field)}
 .mset .fset{border:0;border-radius:0;background:transparent}
-/* V8.7.5: caixa "Muitas" ao lado da quantidade */.skm{display:inline-flex;align-items:center;gap:6px;font-weight:700;margin-left:10px;min-height:44px;cursor:pointer;white-space:nowrap}.skm input{width:22px;height:22px;min-height:0;accent-color:var(--red)}.skqf{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:800;color:var(--mute)}.skqf input[type=number]{border:2px solid var(--line);background:var(--field);border-radius:10px;padding:9px 11px;font-size:16px;min-height:44px;color:var(--ink);font-weight:600}.skm span{color:var(--ink);font-size:15px}.skq input:disabled,.skq .btn:disabled{opacity:.4}
-/* V8.7.5: na lista "Faz falta em", a etiqueta vem preenchida: verde suave = set para venda, vermelho suave = coleção */
+/* V8.7.6: caixa "Muitas" ao lado da quantidade */.skm{display:inline-flex;align-items:center;gap:6px;font-weight:700;margin-left:10px;min-height:44px;cursor:pointer;white-space:nowrap}.skm input{width:22px;height:22px;min-height:0;accent-color:var(--red)}.skqf{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:800;color:var(--mute)}.skqf input[type=number]{border:2px solid var(--line);background:var(--field);border-radius:10px;padding:9px 11px;font-size:16px;min-height:44px;color:var(--ink);font-weight:600}.skm span{color:var(--ink);font-size:15px}.skq input:disabled,.skq .btn:disabled{opacity:.4}
+/* V8.7.6: na lista "Faz falta em", a etiqueta vem preenchida: verde suave = set para venda, vermelho suave = coleção */
 .mset.col{background:rgba(208,16,18,.22);border-color:rgba(208,16,18,.55)}.mset.ven{background:rgba(35,140,70,.28);border-color:rgba(35,140,70,.65)}
 .mset .ok{background:var(--field)!important;border-left-color:inherit!important}
 .mleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mute);margin-top:6px}.mleg i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}.mleg .lv{background:rgba(35,140,70,.5)}.mleg .lc{background:rgba(208,16,18,.42)}
@@ -220,7 +220,7 @@ label.f .mpre input{border:0;border-radius:0;flex:1;min-width:0}
 .toasts{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;gap:8px;width:min(440px,calc(100% - 28px));pointer-events:none}
 .toast{background:#1f232b;color:#fff;border-radius:14px;padding:11px 14px;font-weight:700;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.3);border-left:6px solid #888;opacity:1;transition:opacity .3s,transform .3s}
 .masked{-webkit-text-security:disc}
-/* V8.7.5: escolher a Ref. BrickLink de uma minifigura */#fcBlPickBox{margin-top:8px}.blpick{margin-top:8px;padding:10px;border:2px solid var(--line);border-radius:14px;background:var(--card)}.blpq{display:flex;gap:8px;flex-wrap:wrap}.blpq input{flex:1 1 140px;min-width:0;min-height:44px;border:2px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink);padding:6px 10px;font-size:16px}.blpset{font-weight:800;margin:10px 0 4px}.blpg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}.blpi{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;border:2px solid var(--line);border-radius:12px;background:var(--bg);text-align:center;cursor:pointer}.blpi.on{border-color:var(--g);box-shadow:0 0 0 2px var(--g)}.blpi img{width:90px;height:90px;object-fit:contain;background:#fff;border-radius:8px;cursor:zoom-in}.blpi b{font-size:14px}.blpi small{font-size:12px;line-height:1.3;color:var(--mute)}.blpi .btn{min-height:36px;padding:3px 12px;font-size:14px;margin-top:2px}/* V8.7.5: fórmula nas Definições */.blh{margin:16px 0 6px;font-size:15px}.blfrow{display:flex;gap:8px}.blfrow input{flex:1;min-width:0;min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink);padding:8px 12px;font:700 17px ui-monospace,Menlo,monospace}.blleg{display:grid;grid-template-columns:auto repeat(4,1fr);gap:2px 6px;font-size:12px;margin-top:8px;align-items:center}.blleg b{font-size:12px}.blleg span{text-align:center}.blleg i{font-style:normal;font-weight:800;color:var(--b)}.blleg .h{font-weight:800;text-align:center;color:var(--mute)}/* V8.7.5: lista de preços a rever */.blrev{display:flex;flex-direction:column;gap:6px}.blrv{display:flex;align-items:center;gap:8px;padding:8px 10px;border:2px solid var(--line);border-radius:12px;background:var(--card)}.blrv b{word-break:break-word}.blrv .btn{min-height:40px;padding:4px 12px}/* V8.7.5: preços do BrickLink */.blbox{margin-top:10px}.blbox .msg{font-weight:600}.blres b{white-space:nowrap}.sktl{flex-wrap:wrap;gap:6px}.skblm:empty{display:none}
+/* V8.7.6: escolher a Ref. BrickLink de uma minifigura */#fcBlPickBox{margin-top:8px}.blpick{margin-top:8px;padding:10px;border:2px solid var(--line);border-radius:14px;background:var(--card)}.blpq{display:flex;gap:8px;flex-wrap:wrap}.blpq input{flex:1 1 140px;min-width:0;min-height:44px;border:2px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink);padding:6px 10px;font-size:16px}.blpset{font-weight:800;margin:10px 0 4px}.blpg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}.blpi{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;border:2px solid var(--line);border-radius:12px;background:var(--bg);text-align:center;cursor:pointer}.blpi.on{border-color:var(--g);box-shadow:0 0 0 2px var(--g)}.blpi img{width:90px;height:90px;object-fit:contain;background:#fff;border-radius:8px;cursor:zoom-in}.blpi b{font-size:14px}.blpi small{font-size:12px;line-height:1.3;color:var(--mute)}.blpi .btn{min-height:36px;padding:3px 12px;font-size:14px;margin-top:2px}/* V8.7.6: fórmula nas Definições */.blh{margin:16px 0 6px;font-size:15px}.blfrow{display:flex;gap:8px}.blfrow input{flex:1;min-width:0;min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink);padding:8px 12px;font:700 17px ui-monospace,Menlo,monospace}.blleg{display:grid;grid-template-columns:auto repeat(4,1fr);gap:2px 6px;font-size:12px;margin-top:8px;align-items:center}.blleg b{font-size:12px}.blleg span{text-align:center}.blleg i{font-style:normal;font-weight:800;color:var(--b)}.blleg .h{font-weight:800;text-align:center;color:var(--mute)}/* V8.7.6: lista de preços a rever */.blrev{display:flex;flex-direction:column;gap:6px}.blrv{display:flex;align-items:center;gap:8px;padding:8px 10px;border:2px solid var(--line);border-radius:12px;background:var(--card)}.blrv b{word-break:break-word}.blrv .btn{min-height:40px;padding:4px 12px}/* V8.7.6: preços do BrickLink */.blbox{margin-top:10px}.blbox .msg{font-weight:600}.blres b{white-space:nowrap}.sktl{flex-wrap:wrap;gap:6px}.skblm:empty{display:none}
 .toast.ok{border-left-color:#3fbf68}.toast.undo{pointer-events:auto;display:flex;align-items:center;gap:10px}.toast.undo>span{flex:1}.toast.undo .btn{min-height:40px;padding:6px 12px;white-space:nowrap}.toast.err{border-left-color:#ff5a5c}.toast.out{opacity:0;transform:translateY(8px)}
 .chk{display:flex;gap:10px;align-items:center;font-weight:700;margin-top:10px;min-height:44px}
 .chk input{width:22px;height:22px;accent-color:var(--b)}
@@ -275,10 +275,10 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 .gcard{min-height:100px}.gcard .gt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;overflow-wrap:anywhere}.gcard .meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.skc{cursor:pointer}
 .gno{flex:none;width:72px;height:72px;border-radius:14px;background:var(--y);color:#1b1b1b;display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 30px Fredoka,sans-serif;line-height:1}.gno small{font:800 11px system-ui,sans-serif;text-transform:uppercase;margin-bottom:2px}
 .gbig{display:inline-block;background:var(--y);color:#1b1b1b;border-radius:8px;padding:3px 9px;font:600 17px Fredoka,sans-serif}.gbig small{font:700 12px system-ui,sans-serif}.gbig.none{background:var(--field);color:var(--mute);border:1px solid var(--line);font-size:14px}
-/* V8.7.5: descrição da peça no máximo 2 linhas (…), categoria numa linha */.skc .skd{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}.skc .skcat{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* V8.7.5: balão da gaveta com o nome por baixo, nunca mais largo do que "📦 Gaveta 12" */.gbig.g2{display:inline-flex;flex-direction:column;align-items:stretch;line-height:1.2;padding:4px 10px 5px}.gbig .gl1{white-space:nowrap}.gbig .gl2{display:block;width:0;min-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:700 13px system-ui,sans-serif;margin-top:1px}
+/* V8.7.6: descrição da peça no máximo 2 linhas (…), categoria numa linha */.skc .skd{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}.skc .skcat{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* V8.7.6: balão da gaveta com o nome por baixo, nunca mais largo do que "📦 Gaveta 12" */.gbig.g2{display:inline-flex;flex-direction:column;align-items:stretch;line-height:1.2;padding:4px 10px 5px}.gbig .gl1{white-space:nowrap}.gbig .gl2{display:block;width:0;min-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:700 13px system-ui,sans-serif;margin-top:1px}
 .skc .skrow{min-height:50px;align-items:flex-start}
-/* V8.7.5: cartões das peças todos da mesma altura: cada parte tem sempre o mesmo espaço (número 1 linha, descrição 2, categoria 1, gaveta 1) */#grid .skc{align-self:stretch;height:100%}.skc .gt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:28px}.skc .chip{flex:none}.skc .skd{line-height:1.35;height:2.7em}.skc .skcat{line-height:1.35;height:1.35em}.skc .skrow{flex-wrap:nowrap;min-width:0}.skc .gbig{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;line-height:1.4}
+/* V8.7.6: cartões das peças todos da mesma altura: cada parte tem sempre o mesmo espaço (número 1 linha, descrição 2, categoria 1, gaveta 1) */#grid .skc{align-self:stretch;height:100%}.skc .gt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:28px}.skc .chip{flex:none}.skc .skd{line-height:1.35;height:2.7em}.skc .skcat{line-height:1.35;height:1.35em}.skc .skrow{flex-wrap:nowrap;min-width:0}.skc .gbig{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;line-height:1.4}
 .skrow{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:6px}.skrow .btn{min-height:38px;padding:6px 14px}
 .chip.ok{color:var(--g);border-color:#8fc7a0}.btn.ok{background:light-dark(#e3f3e8,#18301f);color:var(--g);border-color:#8fc7a0}
 .ghit{border:0;background:var(--y);color:#1b1b1b;border-radius:8px;padding:4px 9px;font-size:12px;font-weight:800;min-height:32px;cursor:pointer;margin-top:6px}
@@ -538,7 +538,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
   <button type="button" id="fcSetsBox" class="hide"></button>
   <div class="sec"><h4>Dados</h4>
    <label class="f" id="fcNameL">Nome<input id="fcNameIn" autocomplete="off"></label>
-   <div class="row" style="margin-top:10px"><label class="f">Ref. Rebrickable<input id="fcRbRef" readonly autocomplete="off"></label><label class="f">Ref. BrickLink<input id="fcBl" placeholder="ex.: cas065" autocomplete="off"></label></div>
+   <div class="row row3 refs3" style="margin-top:10px"><label class="f">Ref. Rebrickable<input id="fcRbRef" readonly autocomplete="off" translate="no"></label><label class="f">Ref. BrickLink<input id="fcBl" placeholder="—" autocomplete="off" translate="no"></label><label class="f">BOID (Brick Owl)<input id="fcBo" inputmode="numeric" placeholder="—" autocomplete="off" translate="no"></label></div>
    <div class="hide" id="fcBlPickBox"><button type="button" class="btn" id="btnFcBlPick">Escolher Ref. BrickLink</button>
     <div id="fcBlPick" class="blpick hide"><div class="blpq"><input id="fcBlSet" inputmode="numeric" autocomplete="off" placeholder="nº do set, ex.: 7635" aria-label="Número do set"><button type="button" class="btn" id="btnFcBlSet">Ver as minifiguras deste set</button></div><div class="msg" id="fcBlPickMsg"></div><div id="fcBlPickList"></div></div></div>
    <div class="row" style="margin-top:10px"><label class="f">Tema<input id="fcTheme" list="dlThemes" autocomplete="off"></label><label class="f">Subtema<input id="fcSub" autocomplete="off"></label></div>
@@ -683,7 +683,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
  </div>
 </div>
 
-<!-- Armazém: gavetas, caixas, prateleiras… (V8.7.5) -->
+<!-- Armazém: gavetas, caixas, prateleiras… (V8.7.6) -->
 <div class="ov" id="ovSn" role="dialog" aria-modal="true" aria-labelledby="snTitle">
  <div class="dlg">
   <h2><span id="snTitle">Gavetas, caixas, prateleiras…</span></h2>
@@ -726,7 +726,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
  </div>
 </div>
 
-<!-- V8.7.5: atualizar os preços de todos pelo BrickLink e lista de preços a rever -->
+<!-- V8.7.6: atualizar os preços de todos pelo BrickLink e lista de preços a rever -->
 <div class="ov" id="ovBlAll" role="dialog" aria-modal="true" aria-labelledby="blAllT">
  <div class="dlg">
   <h2><span id="blAllT">Preços a rever</span><span style="flex:1"></span><button type="button" class="ibtn" data-close aria-label="Fechar">✕</button></h2>
@@ -749,7 +749,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V8.7.5';
+const VERSION='V8.7.6';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -1293,7 +1293,7 @@ function fcRenderStars(){const n=+fcForm.cons||0;$$('#fcStars button').forEach(b
 function fcIntRule(){const req=fcDup||fcForm.dest==='ven';$('#fcIntLbl').textContent=req?'Nº interno (obrigatório)':'Nº interno (opcional)'}
 function fcSeg(k,v){if(k==='dest'&&v==='vend'&&fcForm.dest&&fcForm.dest!=='vend')fcForm.prevDest=fcForm.dest;
  fcForm[k]=v;if(k==='dest'&&typeof fcIntRule==='function')fcIntRule();$$(`.seg[data-fk="${k}"] button`).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===String(v))))}
-function fcLock(on){fcLocked=on;$('#fFig').classList.toggle('locked',on);$('#blFigBox').classList.toggle('hide',on||!(window.BL&&BL.has()));$('#fcBlPickBox').classList.toggle('hide',on||!(window.BL&&BL.has()));$('#fcBlPick').classList.add('hide'); // V8.7.5
+function fcLock(on){fcLocked=on;$('#fFig').classList.toggle('locked',on);$('#blFigBox').classList.toggle('hide',on||!(window.BL&&BL.has()));$('#fcBlPickBox').classList.toggle('hide',on||!(window.BL&&BL.has()));$('#fcBlPick').classList.add('hide'); // V8.7.6
 if(on){$('#blFigMsg').innerHTML='';$('#blFigMsg').className='msg'}
  $$('#fFig input').forEach(i=>i.readOnly=on);$$('#fFig .seg button,#fcStars button').forEach(b=>b.disabled=on);$('#fcStarsT').classList.toggle('hide',on&&!fcForm.cons);
  $('#fcEdit').classList.toggle('hide',!on);$('#fcEdit2').classList.toggle('hide',!on);$('#fcSave').classList.toggle('hide',on);$('#fcTopActs').classList.toggle('hide',on);
@@ -1322,7 +1322,7 @@ async function openFigCard(id){
  if(!fcForm.name)fcForm.name=info.name||'';if(!fcForm.img)fcForm.img=info.img||'';
  for(const[k,s]of Object.entries(FC))$(s).value=fcForm[k]??'';
  $('#fcInt').value=String(fcForm.int||'').replace(/\D/g,'');
- $('#fcNameIn').value=fcForm.name||'';$('#fcRbRef').value=id&&/^fig-/i.test(ref)?ref:(fcForm.rb||'');$('#fcBl').value=fcForm.bl||'';
+ $('#fcNameIn').value=fcForm.name||'';$('#fcRbRef').value=id&&/^fig-/i.test(ref)?ref:(fcForm.rb||'');$('#fcBl').value=fcForm.bl||'';$('#fcBo').value=fcForm.boid||'';
  fcDup=false;const sf=!fcNew&&(isSetFig(id)||!!saved.fromNo);$('#fcIntL').classList.toggle('hide',sf);$('#fcIntSetL').classList.toggle('hide',!sf);$('#fcIntSet').value=sf?(figSetNo(id)||saved.fromNo):'';
  fcSeg('dest',fcForm.dest);fcSeg('estado',fcForm.estado);fcRenderStars();$('#fcIntMsg').textContent='';fcIntRule();
  $('#fcLookBox').classList.toggle('hide',!fcNew);$('#fcChoices').innerHTML='';$('#fcRefIn').value='';
@@ -1398,7 +1398,7 @@ $('#fFig').addEventListener('submit',async e=>{
   }}
  const o={...fcForm};for(const[k,s]of Object.entries(FC)){const v=$(s).value.trim();o[k]=FCNUM.includes(k)?(v===''?null:+v):v}
  const noM=!fcNew&&(isSetFig(fcId)||!!(figData[fcId]||{}).fromNo);o.int=noM?'':mInt($('#fcInt').value);
- o.name=$('#fcNameIn').value.trim()||o.name||'';o.bl=$('#fcBl').value.trim().toLowerCase();
+ o.name=$('#fcNameIn').value.trim()||o.name||'';o.bl=$('#fcBl').value.trim().toLowerCase();o.boid=$('#fcBo').value.replace(/\D/g,''); // V8.7.6: BOID do Brick Owl
  let id=fcId;
  if(fcNew){
   const rb=$('#fcRbRef').value.trim().toLowerCase();
@@ -1423,7 +1423,7 @@ $('#fFig').addEventListener('submit',async e=>{
  if(!o.name)o.name=figInfo(refOf(id)).name||'';o.updated=Date.now();
  const saved0=figData[id]||{},ii0=!fcNew&&instInfo(id),wasSold=ii0?((figData[id]||{}).dest||figSetBase(ii0).dest)==='vend':false;
  if(!fcNew)figUnfreeze(id,o);
- figData[id]=o;saveFigs();hide('#ovFigCard');if(!o.bl)figBlAuto(id); // V8.7.5
+ figData[id]=o;saveFigs();hide('#ovFigCard');if(!o.bl||!o.boid)figBlAuto(id); // V8.7.6 (V8.7.6: e o BOID)
  const snOf=s=>String(s.num).replace(/-1$/,'')+(s.int?' - nº'+s.int:'');
  if(ii0&&ii0.s.dest!=='vend'&&o.dest==='vend'&&!wasSold){const s=ii0.s;figSellFromSet(id,o);save();saveFigs();
   flash(`Minifigura vendida: no set ${snOf(s)} fica em falta e o set passou a incompleto. Confirma o valor de venda do set.`,'ok')}
@@ -1579,7 +1579,7 @@ function preview(){
 let locked=false;
 function setLock(on){
  locked=on;$('#fSet').classList.toggle('locked',on);
- $('#blSetBox').classList.toggle('hide',on||!(window.BL&&BL.has()));if(on){$('#blSetMsg').innerHTML='';$('#blSetMsg').className='msg'} // V8.7.5: preço BrickLink só a editar
+ $('#blSetBox').classList.toggle('hide',on||!(window.BL&&BL.has()));if(on){$('#blSetMsg').innerHTML='';$('#blSetMsg').className='msg'} // V8.7.6: preço BrickLink só a editar
  $$('#fSet input,#fSet textarea').forEach(i=>i.readOnly=on);
  $$('#fSet .seg button,#stars button,#figList select').forEach(b=>b.disabled=on);estRule();
  $('#btnLook').classList.toggle('hide',on);
@@ -1627,7 +1627,7 @@ function saveForm(){
  for(const[k,sel]of Object.entries(F)){let v=$(sel).value.trim();o[k]=NUMS.includes(k)?(v===''?null:+v):v}
  o.num=normNum(o.num);
  if(!o.num){$('#iNum').focus();return null}
- /* V8.7.5: um set novo tem de ter nome */const nm=$('#nameMsg');nm.textContent='';
+ /* V8.7.6: um set novo tem de ter nome */const nm=$('#nameMsg');nm.textContent='';
  if(!editId&&!o.name){nm.textContent='Escreve o nome do set (ou usa "Procurar na NET").';nm.scrollIntoView({block:'center',behavior:'smooth'});$('#iName').focus();return null}
  const dm=$('#destMsg');dm.textContent='';
  if(!o.dest&&!(o.sale!=null&&o.sale!==''&&+o.sale>0)){dm.textContent='Escolhe o destino do set: Coleção ou Para venda.';dm.scrollIntoView({block:'center',behavior:'smooth'});return null}
@@ -1896,7 +1896,7 @@ function vibe(){try{if(navigator.vibrate&&navigator.vibrate(45))return}catch(e){
  try{if(!buzzSw){buzzSw=document.createElement('label');buzzSw.setAttribute('aria-hidden','true');buzzSw.style.cssText='position:fixed;left:-99px;top:0;width:1px;height:1px;overflow:hidden;opacity:0';
   const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;buzzSw.appendChild(i);document.body.appendChild(buzzSw)}buzzSw.click()}catch(e){}}
 function buzz(kind){if(buzzOn)vibe();beep(kind)}
-/* V8.7.5: idioma da app (o idiomas.js traduz os textos) */
+/* V8.7.6: idioma da app (o idiomas.js traduz os textos) */
 $$('#langs [data-lang]').forEach(b=>{b.classList.toggle('on',b.dataset.lang===(window.OFF_LANG||'pt'));b.onclick=()=>{if(b.dataset.lang!==(window.OFF_LANG||'pt'))window.OFF_setLang(b.dataset.lang)}});
 $('#iBuzz').addEventListener('change',e=>{buzzOn=e.target.checked;store.set(KBZ,buzzOn)});
 $('#iSnd').addEventListener('change',e=>{sndN=+e.target.value||0;store.set(KSN,sndN);beep('plus')});
@@ -2148,19 +2148,19 @@ $('#btnBsKey').onclick=async()=>{
  catch(e){m.className='msg err';m.textContent='Guardado, mas o teste falhou: '+(BS_ERR[e.message]||BS_ERR.api)}
 };
 
-/* ---------- V8.7.5: API do BrickLink (preços). As 4 chaves ficam só neste dispositivo; a app assina cada pedido (OAuth 1.0, HMAC-SHA1)
+/* ---------- V8.7.6: API do BrickLink (preços). As 4 chaves ficam só neste dispositivo; a app assina cada pedido (OAuth 1.0, HMAC-SHA1)
    e manda-o pelo intermediário da Cloudflare (o mesmo do Brickset), porque o BrickLink não aceita pedidos diretos do navegador ---------- */
 const KBLK='offsets.blkeys';let blKeys=store.get(KBLK,null)||{};
 const blHas=()=>!!(blKeys.ck&&blKeys.cs&&blKeys.tv&&blKeys.ts);
-const blApi=(path,K)=>BL.api(path,K); // V8.7.5: assinatura e pedidos no bricklink.js (também usado pelo OFFparts)
+const blApi=(path,K)=>BL.api(path,K); // V8.7.6: assinatura e pedidos no bricklink.js (também usado pelo OFFparts)
 const BL_ERR={net:'Não foi possível ligar ao intermediário. Verifica a internet e o endereço do intermediário (secção do Brickset).',nourl:'Falta o endereço do intermediário da Cloudflare (secção "Preço oficial (Brickset)", mais acima).',nokeys:'Faltam códigos: escreve os 4.',
 
  oldworker:'O intermediário da Cloudflare ainda não sabe falar com o BrickLink: é preciso pôr lá o código novo (ver o README).',origin:'O intermediário recusou o pedido (origem não autorizada).',
  ip:'O BrickLink recusou por causa do endereço IP: no Access Token do BrickLink, o IP tem de ser 0.0.0.0.',keys:'O BrickLink não aceitou os códigos: confirma os 4, sem espaços a mais.',api:'O BrickLink respondeu com um erro.',http:'O BrickLink respondeu com um erro.'};
-// V8.7.5: botões de preço do BrickLink (peça do Armazém, set, minifigura)
+// V8.7.6: botões de preço do BrickLink (peça do Armazém, set, minifigura)
 Object.assign(BL_ERR,{notfound:'O BrickLink não conhece este número.',color:'O BrickLink não conhece esta cor (confirma o nome da cor).'});
 const blErrTxt=e=>T(BL_ERR[e.message]||BL_ERR.api);
-// V8.7.5: o botão abre uma tabela com o que está à venda agora (novo e usado); "Usar" põe o preço sugerido no campo
+// V8.7.6: o botão abre uma tabela com o que está à venda agora (novo e usado); "Usar" põe o preço sugerido no campo
 const blErrHTML=e=>esc(blErrTxt(e))+(e.raw?` <small translate="no" style="display:block;opacity:.8">BrickLink: ${esc(e.raw)}</small>`:'');
 const blNone=(s,what)=>!s.N.qty&&!s.U.qty&&!s.SN.qty&&!s.SU.qty?`<p class="hint" style="margin:6px 0 0">${esc(T('O BrickLink não tem '+what+' à venda nem vendas nos últimos 6 meses.'))}</p>`:'';
 const blLast={}; // último resumo de cada sítio (linha da peça, set, minifigura)
@@ -2177,8 +2177,8 @@ async function blFormBtn(key,type,no,boxSel,what){const m=$(boxSel);m.className=
  catch(e){m.className='msg err';m.innerHTML=blErrHTML(e)}}
 $('#btnBlSet').onclick=()=>{const no=normNum($('#iNum').value);if(!no){$('#blSetMsg').textContent=T('Escreve primeiro o número do set.');$('#blSetMsg').className='msg err';return}blFormBtn('set','SET',no,'#blSetMsg','este set')};
 $('#btnBlFig').onclick=async()=>{let no=$('#fcBl').value.trim().toLowerCase();
- if(!no&&fcId&&/^fig-/i.test(refOf(fcId))){const m=$('#blFigMsg');m.className='msg';m.textContent=T('A procurar a Ref. BrickLink…');const ii=instInfo(fcId); // V8.7.5
-  try{const b=await figBlFind(refOf(fcId),ii&&ii.s?ii.s.num:null);if(b){$('#fcBl').value=b;no=b}}catch(e){m.className='msg err';m.innerHTML=blErrHTML(e);return}}
+ if(!no&&fcId&&/^fig-/i.test(refOf(fcId))){const m=$('#blFigMsg');m.className='msg';m.textContent=T('A procurar a Ref. BrickLink…');const ii=instInfo(fcId); // V8.7.6
+  try{const b=await figBlFind(refOf(fcId),ii&&ii.s?ii.s.num:null);if(b){$('#fcBl').value=b;no=b}if(!$('#fcBo').value){const bo=boIdOf(refOf(fcId));if(bo)$('#fcBo').value=bo}}catch(e){m.className='msg err';m.innerHTML=blErrHTML(e);return}}
  if(!no){$('#blFigMsg').textContent=T('Falta a Ref. BrickLink desta minifigura (ex.: cas065).');$('#blFigMsg').className='msg err';return}blFormBtn('fig','MINIFIG',no,'#blFigMsg','esta minifigura')};
 const blUseNote=(box,txt)=>{let n=box.querySelector('.blok');if(!n){n=document.createElement('p');n.className='blok hint';n.style.cssText='margin:6px 0 0;color:var(--g);font-weight:700';box.appendChild(n)}n.textContent=txt};
 $('#blSetMsg').addEventListener('click',e=>{const u=e.target.closest('[data-blu]');if(!u||!blLast.set)return;const v=BL.pick(blLast.set,u.dataset.blu);if(v==null)return;
@@ -2187,7 +2187,7 @@ $('#blSetMsg').addEventListener('click',e=>{const u=e.target.closest('[data-blu]
 $('#blFigMsg').addEventListener('click',e=>{const u=e.target.closest('[data-blu]');if(!u||!blLast.fig)return;const v=BL.pick(blLast.fig,u.dataset.blu);if(v==null)return;
  if(fcLocked){blUseNote($('#blFigMsg'),T('Toca em Editar para o pôr no Valor atual.'));return}
  $('#fcVal').value=v.toFixed(2);blUseNote($('#blFigMsg'),T('Preenchi o Valor atual (grava a ficha para ficar guardado).'))});
-/* ---------- V8.7.5: atualizar os preços de todos pelo BrickLink + lista de preços a rever ----------
+/* ---------- V8.7.6: atualizar os preços de todos pelo BrickLink + lista de preços a rever ----------
    Cada linha da lista: {k, t:'s'|'f'|'p', id, cor, e, lab, w:motivo, x:letra, v:preço que tinha, d:data}.
    Sai da lista sozinha quando o preço desse item muda (ou o item deixa de existir). */
 const KBLR='offsets.blrev';let blRev=store.get(KBLR,[]);blRev=Array.isArray(blRev)?blRev.filter(r=>r&&r.k&&r.t&&typeof r.lab==='string'&&r.w!=='nobl'):[];
@@ -2195,7 +2195,7 @@ const blRevSave=()=>{store.set(KBLR,blRev);blRevCount()};
 const blNum=v=>v===''||v==null||isNaN(+v)?null:+v;
 const blLine=(id,cor,e)=>{const h=stock.p[id];return h&&Array.isArray(h.c)?h.c.find(c=>(c.cor||'')===(cor||'')&&(c.e||'')===(e||'')):null};
 function blCur(r){ // preço atual do item; undefined = já não existe
- if(r.t==='s'){const x=sets.find(z=>z.id===r.id);return x&&x.dest==='ven'?blNum(x.val):undefined} // V8.7.5: só sets para venda
+ if(r.t==='s'){const x=sets.find(z=>z.id===r.id);return x&&x.dest==='ven'?blNum(x.val):undefined} // V8.7.6: só sets para venda
  if(r.t==='f'){const d=figData[r.id];return d&&d.dest!=='vend'?blNum(d.val):undefined}
  const c=blLine(r.id,r.cor,r.e);return c?blNum(c.pv):undefined}
 function blRevClean(){const n=blRev.length;blRev=blRev.filter(r=>{const c=blCur(r);return c!==undefined&&c===blNum(r.v)});if(blRev.length!==n)blRevSave()}
@@ -2211,7 +2211,7 @@ function blJobs(o){const J=[];let nobl=0;
  if(o.f){const seen=new Set();figInstances().forEach(fi=>{const d=figData[fi.id];if(!d||seen.has(fi.id)||!fi.have||(fi.dest!=='col'&&fi.dest!=='ven'))return;seen.add(fi.id);
   const lab=(d.bl||fi.ref)+(fi.name?' · '+fi.name:'')+(fi.no?' ('+fi.no+')':'');
   if(!String(d.bl||'').trim()){if(o.e&&blNum(d.val)!=null)return;
-   if(/^fig-/i.test(fi.ref)){J.push({k:'f|'+fi.id,t:'f',id:fi.id,type:'MINIFIG',no:'',ref:fi.ref,setNum:fi.set?fi.set.num:null,needBl:1,cur:d.val,lab});return} // V8.7.5: procura a Ref. BrickLink
+   if(/^fig-/i.test(fi.ref)){J.push({k:'f|'+fi.id,t:'f',id:fi.id,type:'MINIFIG',no:'',ref:fi.ref,setNum:fi.set?fi.set.num:null,needBl:1,cur:d.val,lab});return} // V8.7.6: procura a Ref. BrickLink
    nobl++;return} // sem nenhuma referência: fica de fora (só se conta)
   J.push({k:'f|'+fi.id,t:'f',id:fi.id,type:'MINIFIG',no:String(d.bl).trim().toLowerCase(),cur:d.val,lab})})}
  if(o.p)Object.entries(stock.p||{}).forEach(([id,h])=>(h&&Array.isArray(h.c)?h.c:[]).forEach(c=>{if(c.q!=null&&c.q!==""&&+c.q<=0&&!c.m)return;
@@ -2254,7 +2254,7 @@ $('#btnBlAll').onclick=async()=>{if(blRun)return;const o=blOpts(),m=$('#blAllMsg
  if(!o.e&&J.some(j=>blNum(j.cur)!=null)&&!await ask(T('Substituir os preços?'),T('Os preços que já tens vão ser trocados pelos do BrickLink.'),T('Atualizar')))return;
  blRun={stop:false};const R=blRun,memo=new Map();let done=0,ok=0,rev=0,fatal=null,dirty={s:0,f:0,p:0},found=0,lost=0;
  $('#btnBlStop').classList.remove('hide');$('#btnBlAll').disabled=true;
- {const nb=J.filter(j=>j.needBl).map(j=>j.ref);if(nb.length){m.textContent=T('A perguntar ao Brick Owl…');await boFigs(nb)}} // V8.7.5
+ {const nb=J.filter(j=>j.needBl).map(j=>j.ref);if(nb.length){m.textContent=T('A perguntar ao Brick Owl…');await boFigs(nb)}} // V8.7.6
  const prog=()=>{m.className='msg';m.textContent=`${T('A atualizar')}: ${done} / ${J.length} · ${T('com preço')}: ${ok} · ${T('a rever')}: ${rev}`};prog();
  const flush=()=>{if(dirty.s)save();if(dirty.f)saveFigs();if(dirty.p)saveStock();dirty={s:0,f:0,p:0}};
  const put=(j,v)=>{if(j.t==='s'){const x=sets.find(z=>z.id===j.id);if(!x)return;x.val=v;x.valDate=today();dirty.s=1}
@@ -2262,7 +2262,7 @@ $('#btnBlAll').onclick=async()=>{if(blRun)return;const o=blOpts(),m=$('#blAllMsg
   else{const c=blLine(j.id,j.cor,j.e);if(!c)return;c.pv=v;dirty.p=1}};
  let i=0;const worker=async()=>{while(!R.stop&&!fatal&&i<J.length){const j=J[i++];
    try{if(j.needBl){const b=await figBlFind(j.ref,j.setNum),d=figData[j.id];
-      if(b&&d){if(!d.bl){d.bl=b;d.blAuto=1;dirty.f=1}j.no=d.bl;found++}else{lost++;done++;prog();continue}}
+      if(b&&d){if(!d.bl){d.bl=b;d.blAuto=1;dirty.f=1}if(figBoSet(d,j.ref))dirty.f=1;j.no=d.bl;found++}else{lost++;done++;prog();continue}}
     if(j.nocor)blRevAdd(j,'nocor'),rev++;else{
      const mk=j.type+'|'+j.no+'|'+(j.cor||'');let p=memo.get(mk);if(!p){p=BL.quick(j.type,j.no,j.cor||null,F);memo.set(mk,p)}
      const r=await p;if(r.v!=null){put(j,r.v);blRevDel(j.k);ok++}else{blRevAdd(j,r.err||'bad',r.x);rev++}}}
@@ -2272,7 +2272,7 @@ $('#btnBlAll').onclick=async()=>{if(blRun)return;const o=blOpts(),m=$('#blAllMsg
  $('#btnBlStop').classList.add('hide');$('#btnBlAll').disabled=false;blRun=null;blEst();
  if(fatal){m.className='msg err';m.innerHTML=blErrHTML(fatal)+`<small style="display:block">${esc(T('Parei'))}: ${done} / ${J.length} · ${esc(T('com preço'))}: ${ok} · ${esc(T('a rever'))}: ${rev}</small>`;return}
  m.className='msg ok';m.textContent=`${T(R.stop?'Parei':'Feito')}: ${ok} ${T('com preço novo')} · ${rev} ${T('para rever')}.`+(found?` ${found} ${T('Ref. BrickLink de minifiguras encontradas.')}`:'')+((J.nobl+lost)?` ${J.nobl+lost} ${T('minifiguras sem Ref. BrickLink ficam de fora.')}`:'')};
-/* ---------- V8.7.5: encontrar a Ref. BrickLink de uma minifigura (o Rebrickable não a dá).
+/* ---------- V8.7.6: encontrar a Ref. BrickLink de uma minifigura (o Rebrickable não a dá).
    Pergunta ao BrickLink que minifiguras vêm num set onde ela aparece e escolhe a de nome mais parecido
    (se no set só houver uma, é essa). Guarda o resultado (offsets.figbl): encontradas para sempre, não encontradas 30 dias. */
 const KFB='offsets.figbl';let figBlC=store.get(KFB,{});if(!figBlC||typeof figBlC!=='object'||Array.isArray(figBlC))figBlC={};
@@ -2296,30 +2296,35 @@ function figMatch(R,B){const out={};if(!R.length||!B.length)return out;
  const ur=new Set(),ub=new Set();P.forEach(([sc,r,b])=>{if(ur.has(r)||ub.has(b))return;out[r]=b;ur.add(r);ub.add(b)});
  const lr=R.filter(r=>!ur.has(r.id)),lb=B.filter(b=>!ub.has(b.no));if(lr.length===1&&lb.length===1)out[lr[0].id]=lb[0].no; // sobra uma de cada lado
  return out}
-// V8.7.5: Brick Owl (pelo intermediário da Cloudflare, que guarda a chave): Ref. BrickLink a partir da do Rebrickable
-const boMem=new Map();let boOff='';
+// V8.7.6: Brick Owl (pelo intermediário da Cloudflare, que guarda a chave): Ref. BrickLink a partir da do Rebrickable
+const boMem=new Map(),boIdMem=new Map();let boOff='';
 async function boFigs(refs){const L=[...new Set((refs||[]).map(r=>String(r||'').toLowerCase()).filter(r=>/^fig-/.test(r)&&!boMem.has(r)))];
  if(!L.length||boOff||!bsurl)return;
  for(let i=0;i<L.length;i+=300){const part=L.slice(i,i+300);let d=null;
   try{const r=await fetch(`${bsurl.replace(/\/+$/,'')}/?method=bofig&ids=${encodeURIComponent(part.join(','))}`);d=await r.json()}catch(e){boOff='net';return}
   if(!d||d.status!=='success'){boOff=String(d&&d.message||'erro');return} // nesta sessão não volta a tentar
-  part.forEach(r=>boMem.set(r,Array.isArray(d.figs&&d.figs[r])?d.figs[r]:[]))}}
+  part.forEach(r=>{boMem.set(r,Array.isArray(d.figs&&d.figs[r])?d.figs[r]:[]);boIdMem.set(r,Array.isArray(d.boids&&d.boids[r])?d.boids[r]:[])})}}
+// V8.7.6: BOID do Brick Owl de uma minifigura (só se for um só)
+const boIdOf=ref=>{const L=boIdMem.get(String(ref||'').toLowerCase())||[];return L.length===1?String(L[0]):''};
+// põe o BOID na ficha, se ainda não tiver (devolve true se mudou)
+const figBoSet=(d,ref)=>{if(!d||d.boid)return false;const b=boIdOf(ref)||((figBlC[String(ref||'').toLowerCase()]||{}).boid||'');if(!b)return false;d.boid=b;return true};
 async function figBlFind(ref,setNum){ref=String(ref||'').toLowerCase();if(!/^fig-/.test(ref))return null;
  const c=figBlC[ref];if(c&&(c.b||((c.bo||boOff||!bsurl)&&Date.now()-c.t<30*864e5)))return c.b||null;
- await boFigs([ref]);const cand=boMem.get(ref)||[]; // V8.7.5: 1.º o Brick Owl
- if(cand.length===1){figBlC[ref]={b:cand[0],t:Date.now(),bo:1};store.set(KFB,figBlC);return cand[0]}
+ await boFigs([ref]);const cand=boMem.get(ref)||[]; // V8.7.6: 1.º o Brick Owl
+ if(cand.length===1){figBlC[ref]={b:cand[0],t:Date.now(),bo:1,boid:boIdOf(ref)};store.set(KFB,figBlC);return cand[0]}
  let nums=setNum?[normNum(setNum)]:[];
  if(!nums.length){try{const L=(figSetsCache[ref]&&figSetsCache[ref].list)||await fetchFigSets(ref);nums=(L||[]).map(x=>normNum(x.num)).filter(Boolean).slice(0,3)}catch(e){nums=[]}}
  for(const no of nums){const [R,B]=await Promise.all([rbSetFigs(no),blSubFigs(no)]);const m=figMatch(R,B);
   Object.entries(m).forEach(([r,b])=>{if(/^fig-/.test(r)&&!(figBlC[r]&&figBlC[r].b))figBlC[r]={b,t:Date.now(),s:no}}); // aproveita as outras do mesmo set
   if(m[ref]){store.set(KFB,figBlC);return m[ref]}}
  if(nums.length){figBlC[ref]={b:'',t:Date.now(),bo:boMem.has(ref)?1:0};store.set(KFB,figBlC)}else store.set(KFB,figBlC);return null}
-// V8.7.5: escolher a Ref. BrickLink à mão, a partir das minifiguras de um set segundo o BrickLink (com foto; tocar na foto aumenta)
+// V8.7.6: escolher a Ref. BrickLink à mão, a partir das minifiguras de um set segundo o BrickLink (com foto; tocar na foto aumenta)
 const blFigImg=no=>`https://img.bricklink.com/ItemImage/MN/0/${encodeURIComponent(no)}.png`;
 async function fcBlPickShow(nums){const L=$('#fcBlPickList'),m=$('#fcBlPickMsg');L.innerHTML='';m.className='msg';
  if(!nums.length&&!(boMem.get(refOf(fcId||'').toLowerCase())||[]).length){m.textContent=T('Escreve o número de um set onde vem esta minifigura.');return}
  m.textContent=T('A perguntar ao BrickLink…');const cur=$('#fcBl').value.trim().toLowerCase(),name=$('#fcNameIn').value||'';let out='',n=0;
- {const ref=refOf(fcId||$('#fcRbRef').value.trim()).toLowerCase();if(/^fig-/.test(ref)){await boFigs([ref]);const bc=boMem.get(ref)||[]; // V8.7.5
+ {const ref=refOf(fcId||$('#fcRbRef').value.trim()).toLowerCase();if(/^fig-/.test(ref)){await boFigs([ref]);const bc=boMem.get(ref)||[]; // V8.7.6
+  if(!$('#fcBo').value){const bo=boIdOf(ref);if(bo)$('#fcBo').value=bo} // V8.7.6
   if(bc.length){n+=bc.length;out+=`<p class="blpset">${esc(T('Segundo o Brick Owl'))}</p><div class="blpg">`+bc.map(no=>`<div class="blpi${no===cur?' on':''}" data-blpk="${esc(no)}"><img src="${blFigImg(no)}" alt="" loading="lazy" data-blz="${esc(no)}" onerror="this.style.visibility='hidden'"><b translate="no">${esc(no)}</b><button type="button" class="btn">${esc(T('Escolher'))}</button></div>`).join('')+'</div>'}}}
  for(const no of nums){let B;try{B=await blSubFigs(no)}catch(e){m.className='msg err';m.innerHTML=blErrHTML(e);return}
   if(!B.length){out+=`<p class="blpset">${esc(T('Set'))} <span translate="no">${esc(no.replace(/-1$/,''))}</span>: ${esc(T('o BrickLink não tem minifiguras neste set.'))}</p>`;continue}
@@ -2337,9 +2342,11 @@ $('#fcBlPickList').addEventListener('click',e=>{const z=e.target.closest('[data-
  const ref=refOf(fcId||'');if(/^fig-/i.test(ref)){figBlC[ref.toLowerCase()]={b:it.dataset.blpk,t:Date.now(),man:1};store.set(KFB,figBlC)}
  $('#fcBlPickMsg').className='msg ok';$('#fcBlPickMsg').textContent=T('Ref. BrickLink escolhida (grava a ficha para ficar guardada).')});
 // ao gravar uma minifigura com referência do Rebrickable e sem a do BrickLink: procura-a em segundo plano
-async function figBlAuto(id){try{if(!(window.BL&&BL.has()))return;const d=figData[id];if(!d||d.bl)return;const ii=instInfo(id);
- const b=await figBlFind(refOf(id),ii&&ii.s?ii.s.num:null);const d2=figData[id];if(!b||!d2||d2.bl)return;
- d2.bl=b;d2.blAuto=1;saveFigs();render();flash(`${T('Ref. BrickLink encontrada')}: ${b} (${d2.name||refOf(id)})`,'ok')}catch(e){}}
+async function figBlAuto(id){try{const d=figData[id];if(!d)return;const ref=refOf(id);
+ if(!d.boid&&/^fig-/i.test(ref)){await boFigs([ref]);const d1=figData[id];if(d1&&figBoSet(d1,ref)){saveFigs()}} // V8.7.6: BOID do Brick Owl
+ if(!(window.BL&&BL.has()))return;const d0=figData[id];if(!d0||d0.bl)return;const ii=instInfo(id);
+ const b=await figBlFind(ref,ii&&ii.s?ii.s.num:null);const d2=figData[id];if(!b||!d2||d2.bl)return;
+ d2.bl=b;d2.blAuto=1;figBoSet(d2,ref);saveFigs();render();flash(`${T('Ref. BrickLink encontrada')}: ${b} (${d2.name||ref})`,'ok')}catch(e){}}
 // ao tocar no botão € BrickLink de um item: se a fórmula não der preço, vai para a lista a rever
 function blRevTapForm(key,sm){
  if(key==='set'&&editId){const x=sets.find(z=>z.id===editId);if(x&&x.dest==='ven')blRevFromTap({k:'s|'+x.id,t:'s',id:x.id,cur:x.val,lab:blSetLab(x)},sm)}
@@ -2347,7 +2354,7 @@ function blRevTapForm(key,sm){
 function blRevFromTap(j,sm){const r=BL.calc(BL.getF(),BL.vals(sm));if(r.v!=null)return;blRevAdd(j,r.err||'bad',r.x)}
 blRevCount();
 $('#btnCfg').addEventListener('click',()=>{$('#iBlCk').value=blKeys.ck||'';$('#iBlCs').value=blKeys.cs||'';$('#iBlTv').value=blKeys.tv||'';$('#iBlTs').value=blKeys.ts||'';$('#blKeyMsg').textContent='';$('#blKeyMsg').className='msg'});
-// V8.7.5: os códigos do BrickLink são 32 letras/números (0–9 e A–F): tira espaços, passa a maiúsculas, troca O por 0 e avisa se algum não tem o tamanho certo
+// V8.7.6: os códigos do BrickLink são 32 letras/números (0–9 e A–F): tira espaços, passa a maiúsculas, troca O por 0 e avisa se algum não tem o tamanho certo
 const BL_F=[['ck','#iBlCk','Consumer Key'],['cs','#iBlCs','Consumer Secret'],['tv','#iBlTv','Token Value'],['ts','#iBlTs','Token Secret']];
 const blNorm=v=>{v=String(v||'').replace(/\s+/g,'');const u=v.toUpperCase().replace(/O/g,'0');return /^[0-9A-F]+$/.test(u)?u:v};
 $('#iBlShow').addEventListener('change',e=>BL_F.forEach(f=>$(f[1]).classList.toggle('masked',!e.target.checked)));
@@ -2511,8 +2518,8 @@ $('#fileImp').onchange=async e=>{
    const c=d&&d.cfg&&typeof d.cfg==='object'?d.cfg:{},cfgOk=[]; // repõe a chave do Rebrickable e o endereço do Cloudflare, se vierem no ficheiro
    if(typeof c.rbKey==='string'&&c.rbKey.trim()){key=c.rbKey.trim();store.set(KK,key);$('#iKey').value=key;cfgOk.push('a chave do Rebrickable')}
    if(typeof c.bsUrl==='string'&&/^https:\/\/[^\s/]+/i.test(c.bsUrl.trim())){bsurl=c.bsUrl.trim();store.set(KB,bsurl);$('#iBsKey').value=bsurl;cfgOk.push('o endereço do Cloudflare')}
-   if(Array.isArray(d.blRev)){blRev=d.blRev.filter(r=>r&&r.k&&r.t);blRevSave()} // V8.7.5: lista de preços a rever
-   if(typeof c.blForm==='string'&&c.blForm.trim()&&window.BL){const r=BL.calc(c.blForm,{});if(!r.err||r.err==='miss')BL.setF(c.blForm)} // V8.7.5: fórmula do preço sugerido do BrickLink
+   if(Array.isArray(d.blRev)){blRev=d.blRev.filter(r=>r&&r.k&&r.t);blRevSave()} // V8.7.6: lista de preços a rever
+   if(typeof c.blForm==='string'&&c.blForm.trim()&&window.BL){const r=BL.calc(c.blForm,{});if(!r.err||r.err==='miss')BL.setF(c.blForm)} // V8.7.6: fórmula do preço sugerido do BrickLink
    render();toast(`${arr.length} sets importados`+(cfgOk.length?`, com ${cfgOk.join(' e ')}.`:'.'));if(cfgOk.length&&key)loadThemes(true)}}
  catch(err){toast('O ficheiro não é uma cópia válida do OFFsets.')}
 };
@@ -2522,7 +2529,7 @@ $('#fileImp').onchange=async e=>{
 // offsets.stock: g = gaveta de cada categoria {"Top|Sub":nº}; n = nome dado a cada gaveta {nº:"…"};
 // p = peças que tens {id:{t:data, c:[{cor,q}]}}  (c vazio = tens, sem cor nem quantidade registadas)
 const KSK='offsets.stock';
-// V8.7.5: tipos de arrumação. stock.k=[{t:'',n:100},{t:'Caixa',n:15},…] (t vazio = "Gaveta"). Por dentro continuam numeradas 1…N seguidas
+// V8.7.6: tipos de arrumação. stock.k=[{t:'',n:100},{t:'Caixa',n:15},…] (t vazio = "Gaveta"). Por dentro continuam numeradas 1…N seguidas
 // (stock.g e stock.n usam esse número); no ecrã cada tipo tem a sua numeração: Gaveta 1…100, Caixa 1…15…
 const SK_MAX=1000,skK=()=>Array.isArray(stock.k)&&stock.k.length?stock.k:[{t:'',n:Math.max(1,Math.min(SK_MAX,+stock.size||100))}];
 const skN=()=>Math.max(1,Math.min(SK_MAX,skK().reduce((a,r)=>a+(+r.n||0),0)));
@@ -2535,7 +2542,7 @@ const gNa=g=>{const x=gInfo(g);return x.t?'em '+x.t+' '+x.i:'na gaveta '+x.i}; /
 let stock=store.get(KSK,null);if(!stock||typeof stock!=='object')stock={};
 stock.g=stock.g||{};stock.n=stock.n||{};stock.p=stock.p||{};
 if(!Array.isArray(stock.k)||!stock.k.length)stock.k=[{t:'',n:Math.max(1,Math.min(SK_MAX,+stock.size||100))}];stock.size=skN();
-// V8.7.5: "muitas" passa a ser uma caixa própria (m:true); antes era a quantidade 999
+// V8.7.6: "muitas" passa a ser uma caixa própria (m:true); antes era a quantidade 999
 const skMig=st=>{Object.values(st.p||{}).forEach(h=>(h&&h.c||[]).forEach(c=>{if(c&&c.q!==''&&c.q!=null&&+c.q>=999){c.m=true;c.q=''}}));return st};
 skMig(stock);
 const saveStock=()=>{if(!store.set(KSK,stock))saveFail();else memCheck()};
@@ -2549,7 +2556,7 @@ function loadCat(){if(CAT)return Promise.resolve(CAT);if(catLoading)return catLo
   j.nx=new Set(j.x||[]);
   j.stem=new Map();j.p.forEach(x=>{const st=(String(x[0]).match(/^\d{4,}/)||[])[0];if(!st)return;const o=j.stem.get(st);if(o===undefined)j.stem.set(st,x);else if(o&&o[2]!==x[2])j.stem.set(st,null)});CAT=j;
   // sugestão inicial (só na primeira vez): uma gaveta por categoria principal, com as subcategorias juntas
-  // V8.7.5: cabeças, troncos, pernas, chapéus/capacetes/cabelos, escudos e "Body Wear" das minifiguras, cada grupo na sua gaveta (90 a 95); antes da sugestão inicial, para valer também num início novo
+  // V8.7.6: cabeças, troncos, pernas, chapéus/capacetes/cabelos, escudos e "Body Wear" das minifiguras, cada grupo na sua gaveta (90 a 95); antes da sugestão inicial, para valer também num início novo
   if(!stock.mig862&&j.c.some(c=>c[0]==='Minifigure'&&c[1]==='Head')){
    [[90,'Minifigure, Head',['Head','Head, Modified']],[91,'Minifigure, Torso',['Torso','Torso Assembly','Torso Assembly, Decor.']],[92,'Minifigure, Legs',['Legs','Legs, Decorated','Legs, Modified','Legs, Modified, Decorated']],
     [93,'Minifigure, Headgear',['Headgear','Headgear Accessory','Hair']],[94,'Minifigure, Shield',['Shield']],[95,'Minifigure, Body Wear',['Body Wear']]].forEach(([g,n,subs])=>{
@@ -2578,7 +2585,7 @@ function loadCat(){if(CAT)return Promise.resolve(CAT);if(catLoading)return catLo
   // V8.0.7: armas das minifiguras na gaveta 96, chamada "Armas"
   if(!stock.mig807&&j.c.some(c=>c[0]==='Minifigure'&&c[1]==='Weapon')){stock.g['Minifigure|Weapon']=96;stock.n[96]='Armas';stock.mig807=1;saveStock()}
   if(!stock.mig801&&j.c.some(c=>c[0]==='Minifigure')){const g=Math.min(99,+stock.size||100);['Minifigure|Utensil','Minifigure|Utensil, Decorated','Mini Doll|Utensil'].forEach(k=>{stock.g[k]=g});stock.n[g]='Utensílios';stock.mig801=1;saveStock()}
-  // V8.7.5: as gavetas com nome dado pela app passam a ter o nome da categoria do BrickLink (96 Armas -> Minifigure, Weapon; Utensílios -> Minifigure, Utensil)
+  // V8.7.6: as gavetas com nome dado pela app passam a ter o nome da categoria do BrickLink (96 Armas -> Minifigure, Weapon; Utensílios -> Minifigure, Utensil)
   if(!stock.mig862n){Object.keys(stock.n).forEach(g=>{if(stock.n[g]==='Armas')stock.n[g]='Minifigure, Weapon';else if(stock.n[g]==='Utensílios')stock.n[g]='Minifigure, Utensil'});stock.mig862n=1;saveStock()}
   render();return j}).catch(()=>{catErr=true;catLoading=null;render()});
  return catLoading}
@@ -2604,7 +2611,7 @@ const catOfPart=id=>{if(!CAT)return null;const ci=catOfPart0(id);if(ci!=null)ret
  return null};
 const catOfPart0=id=>{const k=String(id).toLowerCase();let x=CAT.byId.get(k);if(x)return x[2];
  // pernas e troncos das minifiguras (famílias 970, 973…: lista "x" do pecas.json) não têm gaveta: não usar outra peça da família (ex.: 970c00 não é a 970 das ancas)
- // V8.7.5: agora têm gaveta (pernas ou troncos): uma variante que não está na lista vai para a categoria da família
+ // V8.7.6: agora têm gaveta (pernas ou troncos): uma variante que não está na lista vai para a categoria da família
  {const fm=(k.match(/^\d+/)||[])[0];if(CAT.nx&&CAT.nx.has(fm))return CAT.xc&&CAT.xc[fm]!=null?+CAT.xc[fm]:null}
  // decorada (padrão impresso: 3001pr0001, 3068bpb12, 3069bpx1, 3001p01…): vai para a categoria decorada da sua categoria mãe
  // (ex.: Brick -> "Brick, Decorated"); se a mãe não tem categoria decorada no BrickLink, fica na própria categoria mãe
@@ -2617,7 +2624,7 @@ const drawerOf=id=>{const ci=catOfPart(id);if(ci==null)return null;const g=stock
 const blImg=id=>`https://img.bricklink.com/ItemImage/PL/${encodeURIComponent(id)}.png`;
 const skImg=id=>`<img src="${esc(blImg(id))}" alt="" loading="lazy" data-fb="part">`;
 document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.dataset.fb==='part'){t.removeAttribute('data-fb');t.outerHTML=PART}},true);
-// V8.7.5: o nome dado à gaveta vai por baixo, no mesmo balão, cortado à largura da linha de cima
+// V8.7.6: o nome dado à gaveta vai por baixo, no mesmo balão, cortado à largura da linha de cima
 const gBadge=g=>g?`<span class="gbig${stock.n[g]?' g2':''}"><span class="gl1">📦 ${gLblH(g)}</span>${stock.n[g]?`<small class="gl2" translate="no">${esc(stock.n[g])}</small>`:''}</span>`:'<span class="gbig none">Sem gaveta</span>';
 const haveTxt=h=>{if(!h)return '';const c=h.c||[];if(!c.length)return 'Tenho';
  return 'Tenho: '+c.map(x=>[x.cor,x.m?'muitas':x.q!=null&&x.q!==''?x.q:'',({novo:'(novo)',usado:'(usado)',mau:'(mau estado)'})[x.e]||''].filter(Boolean).join(' ')||'sem cor').join(' · ')};
@@ -2658,7 +2665,7 @@ function skCard(x){const id=x[0],h=stock.p[id],g=drawerOf(id);
  return `<div class="fcard mpc skc" data-part="${esc(id)}"><div class="fph">${skImg(id)}</div><div style="flex:1;min-width:0">
   <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><b class="gt">${esc(id)}</b>${h?'<span class="chip ok">✓ Tenho</span>':''}</div>
   <div class="meta skd">${esc(x[1]||'')}</div><div class="meta skcat">${x[2]!=null?esc(catName(x[2])):'&nbsp;'}</div>
-  <div class="skrow">${gBadge(g)}</div></div></div>`} // V8.7.5: cartão simples; os pormenores estão na ficha da peça (tocar no cartão)
+  <div class="skrow">${gBadge(g)}</div></div></div>`} // V8.7.6: cartão simples; os pormenores estão na ficha da peça (tocar no cartão)
 $('#qs').addEventListener('input',render);$('#skView').addEventListener('input',render);
 
 /* ficha da peça no stock: tenho / não tenho, cores e quantidades (opcionais) */
@@ -2666,7 +2673,7 @@ let skId=null;
 function openPart(id){skId=id;const x=CAT.byId.get(String(id).toLowerCase())||[id,'',null],g=drawerOf(id);
  $('#spTitle').textContent=id;$('#spHead').innerHTML=`<div class="fph big">${skImg(id)}</div><div style="min-width:0"><b>${esc(id)}</b><small>${esc(x[1]||'')}</small>${x[2]!=null?`<small>${esc(catName(x[2]))}</small>`:''}<div style="margin-top:6px">${gBadge(g)}</div></div>`;
  spSnap=JSON.stringify(stock.p[skId]??null);spRender();show('#ovSp')}
-/* V8.7.5: escolher a cor numa lista própria (as cores do OFFcolours, se já foi aberto; senão as mais comuns), com procura */
+/* V8.7.6: escolher a cor numa lista própria (as cores do OFFcolours, se já foi aberto; senão as mais comuns), com procura */
 const SK_COLS0=[['Black','05131D'],['White','FFFFFF'],['Light Bluish Gray','A0A5A9'],['Dark Bluish Gray','6C6E68'],['Light Gray','9BA19D'],['Dark Gray','6D6E5C'],['Red','C91A09'],['Dark Red','720E0F'],
  ['Blue','0055BF'],['Dark Blue','0A3463'],['Medium Blue','5A93DB'],['Bright Light Blue','9FC3E9'],['Medium Azure','36AEBF'],['Dark Azure','078BC9'],['Yellow','F2CD37'],['Bright Light Yellow','FFF03A'],
  ['Orange','FE8A18'],['Bright Light Orange','F8BB3D'],['Dark Orange','A95500'],['Green','237841'],['Bright Green','4B9F4A'],['Dark Green','184632'],['Lime','BBE90B'],['Olive Green','9B9A5A'],['Sand Green','A0BCAC'],
@@ -2691,7 +2698,7 @@ function colRender(cur){const q=$('#colQ').value.trim().toLowerCase(),ws=q.split
 $('#colQ').addEventListener('input',()=>colRender(null));
 $('#colQ').addEventListener('keydown',e=>{if(e.key==='Enter'){const f=$('#colList .colrow');if(f)f.click()}});
 $('#colList').addEventListener('click',e=>{const b=e.target.closest('[data-col]');if(!b)return;const v=b.dataset.col;hide('#ovCol');if(colCb)colCb(v);colCb=null});
-// V8.7.5: cada linha = uma cor e um estado: {cor, q, e:'novo'|'usado'|'mau'|'', pc: compra €/peça, pv: venda €/peça, nota} (tudo opcional)
+// V8.7.6: cada linha = uma cor e um estado: {cor, q, e:'novo'|'usado'|'mau'|'', pc: compra €/peça, pv: venda €/peça, nota} (tudo opcional)
 const SK_EST={novo:'Novo',usado:'Usado',mau:'Mau estado'};
 const skNum=v=>{v=String(v??'').trim().replace(',','.');if(v==='')return '';const n=parseFloat(v);return isNaN(n)||n<0?'':Math.round(n*1000)/1000};
 const skPriceTxt=v=>v===''||v==null?'':String(v).replace('.',',');
@@ -2750,7 +2757,7 @@ $('#spCols').addEventListener('click',async e=>{const r=e.target.closest('.skcol
 // lista de cores para escolher (a do OFFcolours, se já foi aberta); também se pode escrever à mão
 (()=>{const c=store.get('cores.list2',null),L=c&&Array.isArray(c.v)?c.v:[];$('#dlSkCores').innerHTML=[...new Set(L.map(x=>x.bl||x.name).filter(Boolean))].sort().map(n=>`<option value="${esc(n)}">`).join('')})();
 
-/* V8.7.5: juntar ao Armazém as peças de um set desmontado (inventário do Rebrickable, sem as peças em falta do set) */
+/* V8.7.6: juntar ao Armazém as peças de um set desmontado (inventário do Rebrickable, sem as peças em falta do set) */
 let lotList=null,lotUndo=null,lotSeq=0;
 // número da peça no Armazém (lista do BrickLink): o mesmo, um número alternativo conhecido, ou o que o Rebrickable diz ser o do BrickLink
 const skKeyFor=rb=>{const k=String(rb).toLowerCase();let x=CAT&&CAT.byId.get(k);if(x)return String(x[0]);
@@ -2809,7 +2816,7 @@ function sgRender(){const cs=drawerCats(skG);$('#sgCatsN').textContent=` (${cs.l
  const P=havePartsIn(skG).sort((a,b)=>a.localeCompare(b,'pt',{numeric:true}));
  $('#sgParts').innerHTML=P.map(id=>{const x=CAT.byId.get(id.toLowerCase())||[id,''];return `<button type="button" class="frow" data-part="${esc(id)}"><span class="fph">${skImg(id)}</span><span style="min-width:0;text-align:left"><b>${esc(id)}</b><small>${esc(x[1])}</small><small style="display:block">${esc(haveTxt(stock.p[id]))}</small></span><span></span></button>`}).join('')||'<p class="hint">Ainda não registaste peças desta gaveta.</p>';
  $('#sgPartsN').textContent=P.length?` (${P.length})`:''}
-// V8.7.5: o nome da gaveta só fica guardado ao tocar em "Gravar"
+// V8.7.6: o nome da gaveta só fica guardado ao tocar em "Gravar"
 $('#sgAddSel').addEventListener('change',e=>{const i=e.target.value;if(i==='')return;stock.g[catKey(+i)]=skG;saveStock();sgRender();render()});
 $('#sgCats').addEventListener('click',e=>{const b=e.target.closest('[data-out]');if(!b)return;delete stock.g[catKey(+b.dataset.out)];saveStock();sgRender();render()});
 /* todas as categorias de uma vez: escolher a gaveta de cada uma */
@@ -2820,7 +2827,7 @@ function openCatList(onlyFree){const L=CAT.c.map((c,i)=>i).filter(i=>!onlyFree||
  show('#ovSc')}
 $('#scList').addEventListener('change',e=>{const s=e.target.closest('select[data-ci]');if(!s)return;const k=catKey(+s.dataset.ci);if(s.value)stock.g[k]=+s.value;else delete stock.g[k];saveStock();render()});
 $('#skCatsBtn').onclick=()=>{if(CAT)openCatList(false)};
-// V8.7.5: tipos de arrumação (gavetas, caixas, prateleiras, sacos…). Cada linha: nome no singular + quantas.
+// V8.7.6: tipos de arrumação (gavetas, caixas, prateleiras, sacos…). Cada linha: nome no singular + quantas.
 // Ao mudar, o número de cada uma por dentro é refeito; as categorias e os nomes acompanham. As que saem são as últimas de cada tipo.
 let snRows=[];
 const snT=t=>{t=(t||'').trim();return t.toLowerCase()==='gaveta'||t.toLowerCase()===String(T('Gaveta')).toLowerCase()?'':t}; // "Gaveta" escrito à mão = o tipo normal
@@ -2871,7 +2878,7 @@ function stockHit(p){if(!CAT)return '';const h=stock.p[p.part];if(!h)return '';c
 // O telemóvel trata a página como um login quando há um campo de palavra-passe, e passa a sugerir palavras-passe
 // em todas as caixas de texto. Por isso o campo da palavra-passe do Rebrickable só existe como tal com a janela aberta.
 function pwField(on){const i=$('#iRbPass'),u=$('#iRbUser');if(!i)return;i.type=on?'password':'text';i.autocomplete=on?'current-password':'off';if(u)u.autocomplete=on?'username':'off'}
-/* V8.7.5: janelas de edição com "Gravar" e "Sair". Sair (ou ✕, Esc, tocar fora) não grava: volta ao que estava quando a janela abriu.
+/* V8.7.6: janelas de edição com "Gravar" e "Sair". Sair (ou ✕, Esc, tocar fora) não grava: volta ao que estava quando a janela abriu.
    Se houver alterações, pergunta antes de as deitar fora. */
 let spSnap=null,sgSnap=null;
 const sgName=()=>{const v=$('#sgName').value.trim();if(v)stock.n[skG]=v;else delete stock.n[skG]};
@@ -2891,7 +2898,7 @@ $('#sgSave').onclick=()=>{const d=EDIT.ovSg.dirty();EDIT.ovSg.keep();hide('#ovSg
 function show(s){if(s==='#ovImp')pwField(true);$(s).classList.add('on');document.body.style.overflow='hidden'}
 function hide(s){if(s==='#ovImp')pwField(false);$(s).classList.remove('on');if(!$$('.ov.on').length)document.body.style.overflow=''}
 $$('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-close]'))leave(o.id)}));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#imgFull').classList.contains('on')){$('#imgFull').click();return} // V8.7.5: Esc fecha primeiro a imagem grande
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#imgFull').classList.contains('on')){$('#imgFull').click();return} // V8.7.6: Esc fecha primeiro a imagem grande
  const o=$$('.ov.on').pop();if(!o)return;if(o.id==='ovAsk')$('#askNo').click();else leave(o.id)}});
 function ask(t,p,yes,alt,word,no){return new Promise(res=>{$('#askT').textContent=t;$('#askP').textContent=p;$('#askYes').textContent=yes||'Confirmar';$('#askNo').textContent=no||'Cancelar';
  const ai=$('#askIn');ai.value='';ai.classList.toggle('hide',!word);ai.placeholder=word?'Escreve '+word:'';$('#askYes').disabled=!!word;

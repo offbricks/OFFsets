@@ -705,3 +705,7 @@ As escolhas ficam guardadas para a vez seguinte.
 - Ref. BrickLink das minifiguras: primeiro o Brick Owl (pelo intermediário, `method=bofig`), depois o set no BrickLink, depois à mão. No "Atualizar preços" pergunta-se ao Brick Owl por todas de uma vez. No "Escolher Ref. BrickLink" aparecem primeiro as do Brick Owl (quando há mais de uma, p. ex. sh0995 e sh0995a).
 - Definições → Preços do BrickLink → Brick Owl: botão "Testar o Brick Owl" e menção com ligação. Se o worker ainda não foi atualizado, a app avisa e continua como antes.
 - Preparação na Cloudflare: ver "Brick Owl" no início deste ficheiro (código novo do worker + segredo BRICKOWL_KEY).
+
+## V8.7.6
+- Ficha da minifigura: Ref. Rebrickable, Ref. BrickLink e **BOID (Brick Owl)** na mesma linha, mais apertadas. O BOID guarda-se na ficha (`boid`) e é preenchido sozinho quando o Brick Owl o conhece (ao gravar, no € BrickLink, no Escolher Ref. BrickLink e no Atualizar preços).
+- Worker: `method=bofig` devolve também `boids` (BOID de cada fig-…). É preciso colar outra vez o `brickset-worker.js` na Cloudflare.

@@ -59,7 +59,7 @@ export default {
       catch (e) { return json({ meta: { code: 502, message: 'BrickLink inacessível' } }, 502); }
       return new Response(await r.text(), { status: r.status, headers: { ...cors, 'Content-Type': 'application/json; charset=utf-8' } });
     }
-    // Brick Owl: ?method=bofig&ids=fig-000001,fig-000002 → {status:'success', figs:{'fig-000001':['twn381']}}
+    // Brick Owl: ?method=bofig&ids=fig-000001,fig-000002 → {status:'success', figs:{'fig-000001':['twn381']}, boids:{'fig-000001':['260137']}}
     // Sem ids (pode abrir-se à mão no navegador): só diz se a chave funciona e quantas minifiguras conhece.
     if (metodo === 'bofig') {
       const ids = (url.searchParams.get('ids') || '').toLowerCase().split(',').map(x => x.trim()).filter(x => /^fig-[0-9a-z]{1,12}$/.test(x)).slice(0, 1000);
@@ -69,15 +69,17 @@ export default {
       try { [rb, bl] = await Promise.all([boLista(env, ctx, 'rebrickable_id'), boLista(env, ctx, 'bl_item_no')]); }
       catch (e) { return json({ status: 'error', message: String(e.message || e) }, e.status === 401 || e.status === 403 ? 401 : 502); }
       if (!ids.length) return json({ status: 'success', message: 'Brick Owl OK', known: Object.keys(rb).length });
-      const quero = new Set(ids), figs = {};
+      const quero = new Set(ids), figs = {}, boids = {};
       for (const [boid, refs] of Object.entries(rb)) {
         for (const ref of refs || []) {
           const k = String(ref).toLowerCase();
-          if (!quero.has(k) || !bl[boid]) continue;
+          if (!quero.has(k)) continue;
+          boids[k] = [...new Set([...(boids[k] || []), String(boid)])];
+          if (!bl[boid]) continue;
           figs[k] = [...new Set([...(figs[k] || []), ...bl[boid].map(x => String(x).toLowerCase())])];
         }
       }
-      return json({ status: 'success', figs });
+      return json({ status: 'success', figs, boids });
     }
     if (!METODOS.includes(metodo)) return json({ status: 'error', message: 'Método não permitido' }, 400);
 
