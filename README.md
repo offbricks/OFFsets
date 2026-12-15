@@ -707,5 +707,5 @@ As escolhas ficam guardadas para a vez seguinte.
 - Preparação na Cloudflare: ver "Brick Owl" no início deste ficheiro (código novo do worker + segredo BRICKOWL_KEY).
 
 ## V8.7.6
-- Ficha da minifigura: Ref. Rebrickable, Ref. BrickLink e **BOID (Brick Owl)** na mesma linha, mais apertadas. O BOID guarda-se na ficha (`boid`) e é preenchido sozinho quando o Brick Owl o conhece (ao gravar, no € BrickLink, no Escolher Ref. BrickLink e no Atualizar preços).
+- Ficha da minifigura: Ref. Rebrickable, Ref. BrickLink e **Ref. BrickOwl** (o BOID do Brick Owl) na mesma linha, mais apertadas. O BOID guarda-se na ficha (`boid`) e é preenchido sozinho quando o Brick Owl o conhece (ao gravar, no € BrickLink, no Escolher Ref. BrickLink e no Atualizar preços).
 - Worker: `method=bofig` devolve também `boids` (BOID de cada fig-…). É preciso colar outra vez o `brickset-worker.js` na Cloudflare.
