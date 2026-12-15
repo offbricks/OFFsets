@@ -723,3 +723,6 @@ As escolhas ficam guardadas para a vez seguinte.
 
 ## V8.7.9
 - Caixas de texto das fichas ao contrário de antes: a ver (bloqueada) = linha contínua; a editar = tracejado. Vale para a ficha do set, da minifigura e da peça do Armazém (esta é sempre de edição, por isso fica sempre tracejada).
+
+## V8.8.0
+- Armazém → gaveta → tocar numa peça: a ficha da peça abria **por trás** da janela da gaveta (vinha antes no HTML), por isso parecia que não fazia nada e era preciso tocar em Sair duas vezes. Agora a última janela aberta fica sempre à frente (`show()` dá-lhe um z-index acima das outras). O Esc e o botão "voltar" do telemóvel fecham a janela da frente.
