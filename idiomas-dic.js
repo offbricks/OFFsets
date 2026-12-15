@@ -1196,4 +1196,5 @@ window.OFF_DIC={"(LEGO Alemanha). Mantive o valor que já estava escrito.":["(LE
 "Nada para confirmar.":["Nothing to confirm.","Intet at bekræfte."],
 "Preço posto":["Price set","Pris sat"],
 "a confirmar":["to confirm","til bekræftelse"],
-"para confirmar":["to confirm","til bekræftelse"]};
+"para confirmar":["to confirm","til bekræftelse"],
+"OFFbricks – Coleção Lego":["OFFbricks – Lego collection","OFFbricks – Lego-samling"]};

@@ -726,3 +726,6 @@ As escolhas ficam guardadas para a vez seguinte.
 
 ## V8.8.0
 - Armazém → gaveta → tocar numa peça: a ficha da peça abria **por trás** da janela da gaveta (vinha antes no HTML), por isso parecia que não fazia nada e era preciso tocar em Sair duas vezes. Agora a última janela aberta fica sempre à frente (`show()` dá-lhe um z-index acima das outras). O Esc e o botão "voltar" do telemóvel fecham a janela da frente.
+
+## V8.8.1
+- Título da app (no topo e no separador do navegador): **OFFbricks** em vez de OFFsets. O nome no ecrã inicial do telemóvel (manifest) e as outras referências a "OFFsets" ficam como estavam.
