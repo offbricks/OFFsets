@@ -1,6 +1,6 @@
-# OFFsets – Brugervejledning
+# OFFbricks – Brugervejledning
 
-OFFsets gemmer din Lego-samling på din egen telefon, tablet eller computer: sæt, minifigurer, manglende klodser og løse klodser i skuffer.
+OFFbricks gemmer din Lego-samling på din egen telefon, tablet eller computer: sæt, minifigurer, manglende klodser og løse klodser i skuffer.
 
 ## Kom i gang
 

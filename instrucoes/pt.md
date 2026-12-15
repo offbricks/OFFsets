@@ -1,6 +1,6 @@
-# OFFsets – Manual de utilização
+# OFFbricks – Manual de utilização
 
-A OFFsets guarda a tua coleção de sets Lego no próprio telemóvel, tablet ou computador: sets, minifiguras, peças em falta e peças soltas em gavetas.
+A OFFbricks guarda a tua coleção de sets Lego no próprio telemóvel, tablet ou computador: sets, minifiguras, peças em falta e peças soltas em gavetas.
 
 ## Começar
 

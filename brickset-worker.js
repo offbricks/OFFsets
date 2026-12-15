@@ -1,4 +1,4 @@
-// OFFsets – intermediário para a API do Brickset e do BrickLink (Cloudflare Worker)
+// OFFbricks – intermediário para a API do Brickset e do BrickLink (Cloudflare Worker)
 // BrickLink (V8.6.4): a app assina o pedido com as chaves do BrickLink guardadas no dispositivo;
 // aqui só se passa o pedido ao BrickLink (só leitura do catálogo e dos preços) e a resposta de volta.
 // A chave do Brickset fica guardada na Cloudflare, como segredo com o nome BRICKSET_KEY.
@@ -12,7 +12,7 @@
 const ORIGENS = ['https://offbricks.github.io', 'https://offbricks-ai.github.io'];
 const METODOS = ['getSets', 'checkKey'];
 const CACHE_DIAS = 7; // as respostas de getSets ficam guardadas 7 dias para poupar pesquisas
-const BO_UA = 'OFFsets-OFFbricks/1.0 (offbricks.github.io)'; // o Brick Owl pede um User-Agent próprio de cada programa
+const BO_UA = 'OFFbricks/1.0 (offbricks.github.io)'; // o Brick Owl pede um User-Agent próprio de cada programa
 
 // lista do Brick Owl {BOID: [ids]} de um tipo de referência, guardada 1 dia na cache da Cloudflare
 async function boLista(env, ctx, idType) {
@@ -99,7 +99,7 @@ export default {
       const auth = request.headers.get('Authorization') || '';
       if (!auth.startsWith('OAuth ')) return json({ meta: { code: 401, message: 'Faltam as chaves do BrickLink' } }, 401);
       let r;
-      try { r = await fetch('https://api.bricklink.com/api/store/v1' + caminho, { headers: { 'Authorization': auth, 'User-Agent': 'OFFsets' } }); }
+      try { r = await fetch('https://api.bricklink.com/api/store/v1' + caminho, { headers: { 'Authorization': auth, 'User-Agent': 'OFFbricks' } }); }
       catch (e) { return json({ meta: { code: 502, message: 'BrickLink inacessível' } }, 502); }
       return new Response(await r.text(), { status: r.status, headers: { ...cors, 'Content-Type': 'application/json; charset=utf-8' } });
     }
@@ -173,7 +173,7 @@ export default {
     }
 
     let r;
-    try { r = await fetch(destino.toString(), { headers: { 'User-Agent': 'OFFsets' } }); }
+    try { r = await fetch(destino.toString(), { headers: { 'User-Agent': 'OFFbricks' } }); }
     catch (e) { return json({ status: 'error', message: 'Brickset inacessível' }, 502); }
     const texto = await r.text();
 

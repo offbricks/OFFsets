@@ -1,6 +1,6 @@
-# OFFsets – User manual
+# OFFbricks – User manual
 
-OFFsets keeps your Lego set collection on your own phone, tablet or computer: sets, minifigures, missing parts and loose parts in drawers.
+OFFbricks keeps your Lego set collection on your own phone, tablet or computer: sets, minifigures, missing parts and loose parts in drawers.
 
 ## Getting started
 

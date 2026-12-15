@@ -1,6 +1,6 @@
 {
-  "name": "OFFsets – Coleção Lego",
-  "short_name": "OFFsets",
+  "name": "OFFbricks – Coleção Lego",
+  "short_name": "OFFbricks",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

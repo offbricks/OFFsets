@@ -729,3 +729,7 @@ As escolhas ficam guardadas para a vez seguinte.
 
 ## V8.8.1
 - Título da app (no topo e no separador do navegador): **OFFbricks** em vez de OFFsets. O nome no ecrã inicial do telemóvel (manifest) e as outras referências a "OFFsets" ficam como estavam.
+
+## V8.8.2
+- Ficha da minifigura → "Em que sets aparece": tocar na imagem de um set mostra-a em grande (tocar outra vez fecha).
+- Nome **OFFbricks** em todo o lado: títulos de todas as páginas, botão "← OFFbricks", mensagens ("Definições do OFFbricks"…), manual (pt/en/da), nome no ecrã inicial (manifest e apple-mobile-web-app-title), cópia de segurança (`app:'OFFbricks'`, ficheiro `offbricks-AAAA-MM-DD.json` e `.csv`). As cópias antigas (`app:'OFFsets'`) continuam a importar-se (a importação não olha para esse campo). As chaves internas (`offsets.*` no localStorage, cache `offsets-…` do service worker) ficam iguais, para não perder dados.

@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>OFFspares · OFFsets</title><script src="idiomas.js?v=8.4.7"></script>
+<title>OFFspares · OFFbricks</title><script src="idiomas.js?v=8.4.7"></script>
 <meta name="theme-color" content="#d01012">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="OFFsets">
+<meta name="apple-mobile-web-app-title" content="OFFbricks">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:#fff;--ink:#1b1d21;--mut:#5c636e;--red:#d01012;--yel:#ffcf00;--box:#dfeaf3;--card:#f6f7f9;--line:#d9dde3}
@@ -85,13 +85,13 @@ input,select{width:100%;font:16px Nunito,sans-serif;padding:10px 12px;border:2px
 @media(max-width:520px){.set{grid-template-columns:84px minmax(0,1fr)}.set img,.set .noimg{width:84px;height:66px}.pc{grid-template-columns:72px minmax(0,1fr)}.pc>img,.pc .ph{width:72px;height:72px}}
 dialog{border:0;border-radius:16px;padding:20px;max-width:min(520px,92vw);background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:rgba(0,0,0,.5)}
-/* V8.8.1: imagem do set em grande */.set.zoomable{cursor:zoom-in}.set.zoomable img{cursor:zoom-in}#dlgImg{max-width:min(1100px,96vw);width:96vw;padding:14px}#dlgImg img{display:block;width:100%;max-height:78vh;object-fit:contain;background:#fff;border-radius:12px}#dlgImg h3{margin:12px 4px 0;font-size:18px}
+/* V8.8.2: imagem do set em grande */.set.zoomable{cursor:zoom-in}.set.zoomable img{cursor:zoom-in}#dlgImg{max-width:min(1100px,96vw);width:96vw;padding:14px}#dlgImg img{display:block;width:100%;max-height:78vh;object-fit:contain;background:#fff;border-radius:12px}#dlgImg h3{margin:12px 4px 0;font-size:18px}
 dialog label{display:block;font-weight:700;margin:12px 0 4px}
 .dact{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
 .upd{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;background:#1b1d21;color:#fff;border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 8px 24px rgba(0,0,0,.3)}
 .upd button{background:var(--yel);color:#1b1d21}
 footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:2px solid var(--line);padding:12px max(4vw,16px);max-width:780px;margin:0 auto}
-/* V8.8.1: "© 2026 OFFbricks" por baixo da versão */footer .verbox{display:flex;flex-direction:column;flex:none;white-space:nowrap;line-height:1.35}footer .copy{font-size:11px;opacity:.85;color:var(--mut)}/* V8.8.1: linha legal no fundo */footer .legal{flex:1 1 0;text-align:center;font-size:10px;line-height:1.35;opacity:.85;min-width:0}footer .ver,footer .pw{white-space:nowrap;flex:none}footer .ver{font-size:12px;color:var(--mut)}
+/* V8.8.2: "© 2026 OFFbricks" por baixo da versão */footer .verbox{display:flex;flex-direction:column;flex:none;white-space:nowrap;line-height:1.35}footer .copy{font-size:11px;opacity:.85;color:var(--mut)}/* V8.8.2: linha legal no fundo */footer .legal{flex:1 1 0;text-align:center;font-size:10px;line-height:1.35;opacity:.85;min-width:0}footer .ver,footer .pw{white-space:nowrap;flex:none}footer .ver{font-size:12px;color:var(--mut)}
 footer .pw{font-size:14px;display:flex;align-items:center;gap:8px}
 footer .pw img{height:25px;width:auto}
 [hidden]{display:none!important}
@@ -99,7 +99,7 @@ footer .pw img{height:25px;width:auto}
 :root{--bg:light-dark(#f4f1ea,#15171c);--ink:light-dark(#1b1b1b,#f1efe9);--mut:light-dark(#6a665e,#a5a29b);--card:light-dark(#fff,#1f232b);--line:light-dark(#e3ddd0,#2e333d);--box:light-dark(#faf8f3,#171a20)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 
-/* ---- mesmo aspeto do OFFsets ---- */
+/* ---- mesmo aspeto do OFFbricks ---- */
 .top{background:#FFCF00;color:#1b1b1b;padding:18px max(4vw,14px) 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:flex-start;
  background-image:radial-gradient(circle at 12px 12px,rgba(0,0,0,.07) 7px,transparent 8px);background-size:28px 28px}
 .top .logo{height:50px;width:auto;flex:none}
@@ -117,7 +117,7 @@ footer .pw{margin-left:auto!important;margin-right:0!important}
     <h1>OFFspares</h1>
     <p>O detetive de sets Lego: uma foto às peças que sobraram e descobres de que set vieram.</p>
   </div>
-  <a class="back" id="backBtn" href="./" aria-label="Voltar ao OFFsets">← OFFsets</a>
+  <a class="back" id="backBtn" href="./" aria-label="Voltar ao OFFbricks">← OFFbricks</a>
 </header>
 
 <main class="wrap">
@@ -166,13 +166,13 @@ footer .pw{margin-left:auto!important;margin-right:0!important}
 </main>
 
 <footer>
-  <span class="verbox"><span class="ver" id="ver">Versão V8.8.1</span><span class="copy" translate="no">© 2026 OFFbricks</span></span>
+  <span class="verbox"><span class="ver" id="ver">Versão V8.8.2</span><span class="copy" translate="no">© 2026 OFFbricks</span></span>
   <span class="legal" translate="no">LEGO is a trademark of the LEGO Group, which does not sponsor, authorize, or endorse this web site</span>
   <span class="pw">Powered by: <picture><source srcset="logo-offbricks-claro.png" media="(prefers-color-scheme: dark)"><img src="logo-offbricks.png" alt="OFFbricks"></picture></span>
 </footer>
 
 
-<!-- V8.8.1: imagem do set em grande (tocar num set da lista) -->
+<!-- V8.8.2: imagem do set em grande (tocar num set da lista) -->
 <dialog id="dlgImg" aria-label="Imagem do set">
   <img id="imgBig" alt="">
   <h3 id="imgCap" translate="no"></h3>
@@ -190,7 +190,7 @@ footer .pw{margin-left:auto!important;margin-right:0!important}
 <script>
 {
 const TEST=!!window.OFF_TEST;
-// V8.8.1: tocar num set da lista (fora dos botões) mostra a imagem em grande; tocar em qualquer sítio fecha
+// V8.8.2: tocar num set da lista (fora dos botões) mostra a imagem em grande; tocar em qualquer sítio fecha
 document.addEventListener('click',e=>{const a=e.target.closest('.set.zoomable');if(!a||e.target.closest('a,button'))return;
   const d=document.getElementById('dlgImg');document.getElementById('imgBig').src=a.dataset.img;document.getElementById('imgCap').textContent=a.dataset.cap||'';d.showModal()});
 document.getElementById('dlgImg').addEventListener('click',()=>document.getElementById('dlgImg').close()); // versão de teste no Claude: peças e sets simulados
@@ -215,14 +215,14 @@ let ranked=[], shown=0, busy=false, seq=0;
 /* ---------- Rebrickable com limite de ~1 pedido/s ---------- */
 let lastCall=0;
 async function rb(path){
-  if(!key)throw new Error('Falta a chave da API do Rebrickable (Definições do OFFsets).');
+  if(!key)throw new Error('Falta a chave da API do Rebrickable (Definições do OFFbricks).');
   for(let tent=0;tent<4;tent++){
     const wait=lastCall+1100-Date.now();if(wait>0)await sleep(wait);lastCall=Date.now();
     let r;
     try{r=await fetch(path+(path.includes('?')?'&':'?')+'key='+encodeURIComponent(key))}
     catch(e){throw new Error('Sem ligação ao Rebrickable (rede ou bloqueio do navegador).')}
     if(r.status===429){await sleep(3000*(tent+1));continue}
-    if(r.status===401||r.status===403)throw new Error('A chave do Rebrickable foi recusada. Confirma-a nas Definições do OFFsets.');
+    if(r.status===401||r.status===403)throw new Error('A chave do Rebrickable foi recusada. Confirma-a nas Definições do OFFbricks.');
     if(r.status===404)return null;
     if(!r.ok)throw new Error('Rebrickable respondeu com erro '+r.status+'.');
     return r.json();
@@ -493,10 +493,10 @@ $('setGo').addEventListener('click',showSpares);
 $('setIn').addEventListener('keydown',e=>{if(e.key==='Enter')showSpares()});
 setTab(ls.get('spares.tab','A'));
 
-/* ---------- Chave (vem do OFFsets) ---------- */
-function keyWarn(){const w=$('keyWarn');if(TEST){w.className='status on';w.innerHTML='<strong>Versão de teste.</strong> A separação das peças na foto é real; a identificação das peças e os sets são exemplos simulados, porque aqui a app não pode contactar o Brickognize nem o Rebrickable.';return}if(key){w.className='status'}else{w.className='status on err';w.innerHTML='Para procurar sets precisas da chave da API do Rebrickable. Põe-na nas <a href="./">Definições do OFFsets</a> (roda dentada).'}}
+/* ---------- Chave (vem do OFFbricks) ---------- */
+function keyWarn(){const w=$('keyWarn');if(TEST){w.className='status on';w.innerHTML='<strong>Versão de teste.</strong> A separação das peças na foto é real; a identificação das peças e os sets são exemplos simulados, porque aqui a app não pode contactar o Brickognize nem o Rebrickable.';return}if(key){w.className='status'}else{w.className='status on err';w.innerHTML='Para procurar sets precisas da chave da API do Rebrickable. Põe-na nas <a href="./">Definições do OFFbricks</a> (roda dentada).'}}
 
-/* ---------- Voltar ao OFFsets ---------- */
+/* ---------- Voltar ao OFFbricks ---------- */
 $('backBtn').addEventListener('click',e=>{e.preventDefault();
   try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){history.back();return}}catch(x){}
   location.replace('./')});
