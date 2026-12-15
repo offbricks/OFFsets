@@ -34,6 +34,15 @@ O BrickLink também não aceita pedidos diretos do navegador, por isso usa o mes
 
 O intermediário só deixa passar pedidos da app e só leituras do catálogo e dos preços (`/items`, `/colors`, `/categories`).
 
+
+### Brick Owl (Ref. BrickLink das minifiguras, desde a V8.7.5)
+O Rebrickable não dá a referência BrickLink das minifiguras pela API (só no site). O Brick Owl dá: tem uma lista que junta, para cada minifigura, a referência Rebrickable (fig-…) e a BrickLink. Usa o mesmo intermediário; a chave fica na Cloudflare.
+1. No Brick Owl (conta grátis): https://www.brickowl.com/user/api_keys → criar uma chave da API.
+2. Na Cloudflare: Workers & Pages → `offsets-brickset` → Edit code → apagar tudo → colar o `brickset-worker.js` novo → Deploy.
+3. Settings → Variables and Secrets → Add → tipo **Secret**, nome `BRICKOWL_KEY`, valor = chave do Brick Owl → Deploy.
+4. Na app: Definições → Preços do BrickLink → Brick Owl → **Testar o Brick Owl** (deve dizer quantas minifiguras conhece). Também se pode abrir à mão `ENDEREÇO-DO-WORKER/?method=bofig`.
+- O worker guarda as 2 listas do Brick Owl 1 dia (o Brick Owl dá 100 pedidos por dia a estas listas) e só devolve à app as minifiguras pedidas (`?method=bofig&ids=fig-…,fig-…`). Usa um User-Agent próprio, como o Brick Owl pede. Menção ao Brick Owl nas Definições, como pedem as regras deles.
+- Em dezembro de 2026 o Brick Owl liga cerca de 8 100 minifiguras do Rebrickable à BrickLink (mais nas recentes); as outras continuam pelo set (V8.7.3) ou à mão (V8.7.4).
 ## Minifiguras
 Ao procurar um set no Rebrickable, a app guarda a lista das minifiguras. Na ficha pode marcar-se as que faltam. O separador Minifiguras mostra todas as minifiguras da coleção, com a quantidade e os sets de onde vêm. Para os sets registados antes, usar "Ir buscar minifiguras" (no separador Minifiguras ou nas Definições).
 
@@ -691,3 +700,8 @@ As escolhas ficam guardadas para a vez seguinte.
 ## V8.7.4
 - Ficha da minifigura (em edição): botão **Escolher Ref. BrickLink**. Mostra as minifiguras do set de onde ela veio segundo o BrickLink (`/items/SET/{no}/subsets`; nas soltas, os sets onde aparece no Rebrickable), com foto, nome e código, as de nome mais parecido primeiro. Pode-se escrever outro nº de set. Tocar na foto mostra-a em grande; "Escolher" preenche a Ref. BrickLink (grava-se com a ficha).
 - Esc fecha primeiro a imagem grande (antes fechava também a janela por baixo).
+
+## V8.7.5
+- Ref. BrickLink das minifiguras: primeiro o Brick Owl (pelo intermediário, `method=bofig`), depois o set no BrickLink, depois à mão. No "Atualizar preços" pergunta-se ao Brick Owl por todas de uma vez. No "Escolher Ref. BrickLink" aparecem primeiro as do Brick Owl (quando há mais de uma, p. ex. sh0995 e sh0995a).
+- Definições → Preços do BrickLink → Brick Owl: botão "Testar o Brick Owl" e menção com ligação. Se o worker ainda não foi atualizado, a app avisa e continua como antes.
+- Preparação na Cloudflare: ver "Brick Owl" no início deste ficheiro (código novo do worker + segredo BRICKOWL_KEY).

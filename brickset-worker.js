@@ -2,11 +2,30 @@
 // BrickLink (V8.6.4): a app assina o pedido com as chaves do BrickLink guardadas no dispositivo;
 // aqui só se passa o pedido ao BrickLink (só leitura do catálogo e dos preços) e a resposta de volta.
 // A chave do Brickset fica guardada na Cloudflare, como segredo com o nome BRICKSET_KEY.
+// Brick Owl (V8.7.5): referência BrickLink das minifiguras a partir da do Rebrickable (fig-…).
+// A chave do Brick Owl fica na Cloudflare, como segredo com o nome BRICKOWL_KEY. As 2 listas do Brick Owl
+// (Rebrickable e BrickLink) ficam guardadas 1 dia aqui, para gastar poucos pedidos (o Brick Owl dá 100 por dia).
 // Só aceita pedidos da app no GitHub Pages (e testes abertos diretamente no navegador).
 
 const ORIGENS = ['https://offbricks.github.io', 'https://offbricks-ai.github.io'];
 const METODOS = ['getSets', 'checkKey'];
 const CACHE_DIAS = 7; // as respostas de getSets ficam guardadas 7 dias para poupar pesquisas
+const BO_UA = 'OFFsets-OFFbricks/1.0 (offbricks.github.io)'; // o Brick Owl pede um User-Agent próprio de cada programa
+
+// lista do Brick Owl {BOID: [ids]} de um tipo de referência, guardada 1 dia na cache da Cloudflare
+async function boLista(env, ctx, idType) {
+  const cache = caches.default, chave = new Request('https://cache.offsets/bo-' + idType);
+  const hit = await cache.match(chave);
+  if (hit) return (await hit.json()).boids || {};
+  const r = await fetch('https://api.brickowl.com/v1/catalog/id_list?type=Minifigure&id_type=' + idType,
+    { headers: { 'Authorization': 'Bearer ' + env.BRICKOWL_KEY, 'User-Agent': BO_UA } });
+  const texto = await r.text();
+  if (!r.ok) { const e = new Error('Brick Owl: ' + r.status + ' ' + texto.slice(0, 200)); e.status = r.status; throw e; }
+  const d = JSON.parse(texto);
+  if (!d || typeof d.boids !== 'object') throw new Error('Brick Owl: resposta inesperada');
+  ctx.waitUntil(cache.put(chave, new Response(texto, { headers: { 'Cache-Control': 'max-age=86400' } })));
+  return d.boids;
+}
 
 export default {
   async fetch(request, env, ctx) {
@@ -39,6 +58,26 @@ export default {
       try { r = await fetch('https://api.bricklink.com/api/store/v1' + caminho, { headers: { 'Authorization': auth, 'User-Agent': 'OFFsets' } }); }
       catch (e) { return json({ meta: { code: 502, message: 'BrickLink inacessível' } }, 502); }
       return new Response(await r.text(), { status: r.status, headers: { ...cors, 'Content-Type': 'application/json; charset=utf-8' } });
+    }
+    // Brick Owl: ?method=bofig&ids=fig-000001,fig-000002 → {status:'success', figs:{'fig-000001':['twn381']}}
+    // Sem ids (pode abrir-se à mão no navegador): só diz se a chave funciona e quantas minifiguras conhece.
+    if (metodo === 'bofig') {
+      const ids = (url.searchParams.get('ids') || '').toLowerCase().split(',').map(x => x.trim()).filter(x => /^fig-[0-9a-z]{1,12}$/.test(x)).slice(0, 1000);
+      if (ids.length && !ORIGENS.includes(origem)) return json({ status: 'error', message: 'Origem não autorizada' }, 403);
+      if (!env.BRICKOWL_KEY) return json({ status: 'error', message: 'Falta o segredo BRICKOWL_KEY na Cloudflare' }, 500);
+      let rb, bl;
+      try { [rb, bl] = await Promise.all([boLista(env, ctx, 'rebrickable_id'), boLista(env, ctx, 'bl_item_no')]); }
+      catch (e) { return json({ status: 'error', message: String(e.message || e) }, e.status === 401 || e.status === 403 ? 401 : 502); }
+      if (!ids.length) return json({ status: 'success', message: 'Brick Owl OK', known: Object.keys(rb).length });
+      const quero = new Set(ids), figs = {};
+      for (const [boid, refs] of Object.entries(rb)) {
+        for (const ref of refs || []) {
+          const k = String(ref).toLowerCase();
+          if (!quero.has(k) || !bl[boid]) continue;
+          figs[k] = [...new Set([...(figs[k] || []), ...bl[boid].map(x => String(x).toLowerCase())])];
+        }
+      }
+      return json({ status: 'success', figs });
     }
     if (!METODOS.includes(metodo)) return json({ status: 'error', message: 'Método não permitido' }, 400);
 
