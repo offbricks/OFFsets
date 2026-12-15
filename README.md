@@ -42,6 +42,7 @@ O Rebrickable não dá a referência BrickLink das minifiguras pela API (só no 
 3. Settings → Variables and Secrets → Add → tipo **Secret**, nome `BRICKOWL_KEY`, valor = chave do Brick Owl → Deploy.
 4. Na app: Definições → Preços do BrickLink → Brick Owl → **Testar o Brick Owl** (deve dizer quantas minifiguras conhece). Também se pode abrir à mão `ENDEREÇO-DO-WORKER/?method=bofig`.
 - O worker guarda as 2 listas do Brick Owl 1 dia (o Brick Owl dá 100 pedidos por dia a estas listas) e só devolve à app as minifiguras pedidas (`?method=bofig&ids=fig-…,fig-…`). Usa um User-Agent próprio, como o Brick Owl pede. Menção ao Brick Owl nas Definições, como pedem as regras deles.
+- Preços do Brick Owl (V8.7.7): `?method=boprice&type=SET|MINIFIG|PART&no=…&color=…&boid=…`. O worker encontra o BOID (`catalog/id_lookup`; peças: BOID + cor do `catalog/color_list` pelo nome BrickLink), pede `catalog/price_history` (guardado 12 h) e converte de libras para euros com o câmbio do BCE (guardado 1 dia; se falhar, devolve em libras).
 - Em dezembro de 2026 o Brick Owl liga cerca de 8 100 minifiguras do Rebrickable à BrickLink (mais nas recentes); as outras continuam pelo set (V8.7.3) ou à mão (V8.7.4).
 ## Minifiguras
 Ao procurar um set no Rebrickable, a app guarda a lista das minifiguras. Na ficha pode marcar-se as que faltam. O separador Minifiguras mostra todas as minifiguras da coleção, com a quantidade e os sets de onde vêm. Para os sets registados antes, usar "Ir buscar minifiguras" (no separador Minifiguras ou nas Definições).
@@ -709,3 +710,7 @@ As escolhas ficam guardadas para a vez seguinte.
 ## V8.7.6
 - Ficha da minifigura: Ref. Rebrickable, Ref. BrickLink e **Ref. BrickOwl** (o BOID do Brick Owl) na mesma linha, mais apertadas. O BOID guarda-se na ficha (`boid`) e é preenchido sozinho quando o Brick Owl o conhece (ao gravar, no € BrickLink, no Escolher Ref. BrickLink e no Atualizar preços).
 - Worker: `method=bofig` devolve também `boids` (BOID de cada fig-…). É preciso colar outra vez o `brickset-worker.js` na Cloudflare.
+
+## V8.7.7
+- Segunda tabela **Brick Owl** por baixo da do BrickLink (peça do Armazém, set, minifigura e OFFparts): à venda agora (quantidade, lotes, mínimo, máximo, média, média por quantidade) e vendidos nos últimos 6 meses (sem quantidade, o Brick Owl não a dá), em novo e usado; euros pelo câmbio do BCE; ligação "Ver no Brick Owl" (pedida pelas regras deles). Só consulta. Na minifigura, usa a Ref. BrickOwl da ficha e preenche-a se estiver vazia.
+- Worker: novo `method=boprice`. É preciso colar outra vez o `brickset-worker.js` na Cloudflare.

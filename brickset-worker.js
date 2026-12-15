@@ -5,6 +5,8 @@
 // Brick Owl (V8.7.5): referência BrickLink das minifiguras a partir da do Rebrickable (fig-…).
 // A chave do Brick Owl fica na Cloudflare, como segredo com o nome BRICKOWL_KEY. As 2 listas do Brick Owl
 // (Rebrickable e BrickLink) ficam guardadas 1 dia aqui, para gastar poucos pedidos (o Brick Owl dá 100 por dia).
+// Preços do Brick Owl (V8.7.7): ?method=boprice&type=SET|MINIFIG|PART&no=…&color=…&boid=… → preços em euros
+// (o Brick Owl dá-os em libras; o câmbio é o do Banco Central Europeu, guardado 1 dia).
 // Só aceita pedidos da app no GitHub Pages (e testes abertos diretamente no navegador).
 
 const ORIGENS = ['https://offbricks.github.io', 'https://offbricks-ai.github.io'];
@@ -25,6 +27,48 @@ async function boLista(env, ctx, idType) {
   if (!d || typeof d.boids !== 'object') throw new Error('Brick Owl: resposta inesperada');
   ctx.waitUntil(cache.put(chave, new Response(texto, { headers: { 'Cache-Control': 'max-age=86400' } })));
   return d.boids;
+}
+
+// pedido ao Brick Owl (GET), com a chave da Cloudflare; guarda a resposta 'horas' horas na cache
+async function boGet(env, ctx, caminho, horas) {
+  const cache = caches.default, chave = new Request('https://cache.offsets/bo/' + caminho);
+  if (horas) { const hit = await cache.match(chave); if (hit) return hit.json(); }
+  const r = await fetch('https://api.brickowl.com/v1/' + caminho, { headers: { 'Authorization': 'Bearer ' + env.BRICKOWL_KEY, 'User-Agent': BO_UA } });
+  const texto = await r.text();
+  if (!r.ok) { const e = new Error('Brick Owl: ' + r.status + ' ' + texto.slice(0, 200)); e.status = r.status; throw e; }
+  const d = JSON.parse(texto);
+  if (horas) ctx.waitUntil(cache.put(chave, new Response(texto, { headers: { 'Cache-Control': 'max-age=' + horas * 3600 } })));
+  return d;
+}
+// libras por euro (Banco Central Europeu), guardado 1 dia; null se não conseguir
+async function gbpPorEuro(ctx) {
+  const cache = caches.default, chave = new Request('https://cache.offsets/ecb-gbp');
+  const hit = await cache.match(chave); if (hit) return hit.json();
+  try {
+    const r = await fetch('https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml', { headers: { 'User-Agent': BO_UA } });
+    const x = await r.text();
+    const m = x.match(/currency=['"]GBP['"]\s+rate=['"]([\d.]+)['"]/), d = x.match(/time=['"](\d{4}-\d{2}-\d{2})['"]/);
+    if (!m) return null;
+    const v = { rate: +m[1], date: d ? d[1] : '' };
+    ctx.waitUntil(cache.put(chave, new Response(JSON.stringify(v), { headers: { 'Cache-Control': 'max-age=86400' } })));
+    return v;
+  } catch (e) { return null; }
+}
+const boNorm = t => String(t || '').toLowerCase().replace(/grey/g, 'gray').replace(/[^a-z0-9]/g, '');
+// BOID de um artigo a partir da referência BrickLink (peças: com a cor)
+async function boBoid(env, ctx, type, no, color) {
+  const tipo = { SET: 'Set', MINIFIG: 'Minifigure', PART: 'Part' }[type];
+  const idType = type === 'SET' ? 'set_number' : 'bl_item_no';
+  const d = await boGet(env, ctx, 'catalog/id_lookup?type=' + tipo + '&id_type=' + idType + '&id=' + encodeURIComponent(no), 24 * 7);
+  let boid = (d.boids || [])[0];
+  if (!boid) return null;
+  if (type === 'PART' && color) {
+    const cores = await boGet(env, ctx, 'catalog/color_list', 24 * 7), c = boNorm(color);
+    const cor = Object.values(cores).find(x => (x.bl_names || []).some(n => boNorm(n) === c) || boNorm(x.name) === c);
+    if (!cor) return null;
+    boid = String(boid).replace(/-\d+$/, '') + '-' + cor.id;
+  }
+  return String(boid);
 }
 
 export default {
@@ -80,6 +124,29 @@ export default {
         }
       }
       return json({ status: 'success', figs, boids });
+    }
+    if (metodo === 'boprice') {
+      if (!ORIGENS.includes(origem)) return json({ status: 'error', message: 'Origem não autorizada' }, 403);
+      if (!env.BRICKOWL_KEY) return json({ status: 'error', message: 'Falta o segredo BRICKOWL_KEY na Cloudflare' }, 500);
+      const type = url.searchParams.get('type') || '', no = (url.searchParams.get('no') || '').trim(), color = url.searchParams.get('color') || '';
+      let boid = (url.searchParams.get('boid') || '').trim();
+      if (!['SET', 'MINIFIG', 'PART'].includes(type) || !/^[A-Za-z0-9._\-]{1,40}$/.test(no) || (boid && !/^\d{1,9}(-\d{1,4})?$/.test(boid)))
+        return json({ status: 'error', message: 'Pedido inválido' }, 400);
+      try {
+        if (!boid) boid = await boBoid(env, ctx, type, no, color);
+        if (!boid) return json({ status: 'error', message: 'notfound' }, 404);
+        const [p, fx] = await Promise.all([boGet(env, ctx, 'catalog/price_history?boid=' + encodeURIComponent(boid), 12), gbpPorEuro(ctx)]);
+        const conv = v => { const n = parseFloat(v); if (!(n > 0)) return null; return Math.round((fx ? n / fx.rate : n) * 100) / 100; };
+        const col = (quando, nu, comQtd) => {
+          const q = comQtd ? (parseInt(p[quando + '_total_amount_' + nu]) || 0) : null;
+          const v = { qty: q, lots: comQtd ? (parseInt(p[quando + '_total_lots_' + nu]) || 0) : 0,
+            min: conv(p[quando + '_min_' + nu]), max: conv(p[quando + '_max_' + nu]), avg: conv(p[quando + '_average_' + nu]), qavg: conv(p[quando + '_qty_average_' + nu]) };
+          if (comQtd && !q) v.min = v.max = v.avg = v.qavg = null;
+          return v;
+        };
+        return json({ status: 'success', boid, cur: fx ? 'EUR' : 'GBP', fx,
+          N: col('current', 'new', true), U: col('current', 'used', true), SN: col('6months', 'new', false), SU: col('6months', 'used', false) });
+      } catch (e) { return json({ status: 'error', message: String(e.message || e) }, e.status === 401 || e.status === 403 ? 401 : 502); }
     }
     if (!METODOS.includes(metodo)) return json({ status: 'error', message: 'Método não permitido' }, 400);
 

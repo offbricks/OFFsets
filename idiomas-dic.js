@@ -1172,4 +1172,9 @@ window.OFF_DIC={"(LEGO Alemanha). Mantive o valor que já estava escrito.":["(LE
 "Falta guardar a chave do Brick Owl na Cloudflare (segredo BRICKOWL_KEY).":["The Brick Owl key still has to be saved in Cloudflare (secret BRICKOWL_KEY).","Brick Owl-nøglen skal stadig gemmes i Cloudflare (hemmelighed BRICKOWL_KEY)."],
 "O Brick Owl não aceitou a chave.":["Brick Owl did not accept the key.","Brick Owl accepterede ikke nøglen."],
 "O Brick Owl respondeu com um erro.":["Brick Owl replied with an error.","Brick Owl svarede med en fejl."],
-"Segundo o Brick Owl":["According to Brick Owl","Ifølge Brick Owl"]};
+"Segundo o Brick Owl":["According to Brick Owl","Ifølge Brick Owl"],
+"Brick Owl, em":["Brick Owl, on","Brick Owl, den"],
+"Preços do Brick Owl em libras (o câmbio não respondeu).":["Brick Owl prices in pounds (the exchange rate did not reply).","Brick Owl-priser i pund (valutakursen svarede ikke)."],
+"Preços do Brick Owl convertidos de libras com o câmbio do Banco Central Europeu":["Brick Owl prices converted from pounds at the European Central Bank rate","Brick Owl-priser omregnet fra pund med Den Europæiske Centralbanks kurs"],
+"Ver no Brick Owl":["See on Brick Owl","Se på Brick Owl"],
+"O Brick Owl não tem este artigo.":["Brick Owl does not have this item.","Brick Owl har ikke denne vare."]};
