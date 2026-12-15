@@ -1196,4 +1196,11 @@ window.OFF_DIC={"(LEGO Alemanha). Mantive o valor que já estava escrito.":["(LE
 "Nada para confirmar.":["Nothing to confirm.","Intet at bekræfte."],
 "Preço posto":["Price set","Pris sat"],
 "a confirmar":["to confirm","til bekræftelse"],
-"para confirmar":["to confirm","til bekræftelse"]};
+"para confirmar":["to confirm","til bekræftelse"],
+"Encontrei-o como":["I found it as","Jeg fandt det som"],
+"(não existe com -{n}).":["(it doesn't exist with -{n}).","(det findes ikke med -{n})."],
+"(experimentei -{n}, -{n}, -{n} e -{n}).":["(I tried -{n}, -{n}, -{n} and -{n}).","(jeg prøvede -{n}, -{n}, -{n} og -{n})."],
+"O set {n} não existe no Rebrickable (experimentei -{n}, -{n}, -{n} e -{n}).":["Set {n} does not exist on Rebrickable (I tried -{n}, -{n}, -{n} and -{n}).","Sæt {n} findes ikke på Rebrickable (jeg prøvede -{n}, -{n}, -{n} og -{n})."],
+"O set {n} não existe no Rebrickable.":["Set {n} does not exist on Rebrickable.","Sæt {n} findes ikke på Rebrickable."],
+"Dados preenchidos a partir do Rebrickable. Encontrei-o como {n}-{n} (não existe com -{n}).":["Data filled in from Rebrickable. I found it as {n}-{n} (it doesn't exist with -{n}).","Data udfyldt fra Rebrickable. Jeg fandt det som {n}-{n} (det findes ikke med -{n})."],
+"O Rebrickable não tem o set":["Rebrickable does not have set","Rebrickable har ikke sættet"]};

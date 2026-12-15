@@ -1,4 +1,4 @@
-/* OFFbricks – idiomas (V8.8.3)
+/* OFFbricks – idiomas (V8.8.4)
    A app está escrita em português. Em inglês ou dinamarquês, este ficheiro troca os textos que aparecem no ecrã
    pelos do dicionário (idiomas-dic.js), à medida que vão aparecendo. Os números ficam como estão ({n} no dicionário).
    Textos que não estão no dicionário (nomes de sets, peças, cores…) ficam iguais. */

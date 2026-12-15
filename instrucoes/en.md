@@ -2,7 +2,7 @@
 
 OFFbricks keeps your Lego set collection on your own phone, tablet or computer: sets, minifigures, missing parts and loose parts in drawers.
 
-**Set number.** Type the number however you like: just the number (75192) or with a suffix (75192-1, 6000-2…). The app saves it like that, adding nothing. 75192 and 75192-1 count as the same set. When it asks Rebrickable, BrickLink, Brick Owl or Brickset, the app adds "-1" only to that request (the sites need it), without changing what you saved.
+**Set number.** Type the number however you like: just the number (75192) or with a suffix (75192-1, 6000-2…). The app saves it like that, adding nothing. 75192 and 75192-1 count as the same set. When it asks Rebrickable, BrickLink, Brick Owl or Brickset, the app adds "-1" only to that request (the sites need it), without changing what you saved. If the number has no suffix and the set doesn't exist with -1 (some sets came out of LEGO as -2 or -3, for example with a different box), the app tries -2, -3 and -4, says "I found it as …-2" and remembers it for next time.
 
 ## Getting started
 

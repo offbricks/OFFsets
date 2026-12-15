@@ -2,7 +2,7 @@
 
 OFFbricks gemmer din Lego-samling på din egen telefon, tablet eller computer: sæt, minifigurer, manglende klodser og løse klodser i skuffer.
 
-**Sætnummer.** Skriv nummeret, som du vil: kun nummeret (75192) eller med et tillæg (75192-1, 6000-2…). Appen gemmer det sådan og tilføjer intet. 75192 og 75192-1 tæller som samme sæt. Når appen spørger Rebrickable, BrickLink, Brick Owl eller Brickset, tilføjer den "-1" kun i den forespørgsel (siderne kræver det), uden at ændre det, du har gemt.
+**Sætnummer.** Skriv nummeret, som du vil: kun nummeret (75192) eller med et tillæg (75192-1, 6000-2…). Appen gemmer det sådan og tilføjer intet. 75192 og 75192-1 tæller som samme sæt. Når appen spørger Rebrickable, BrickLink, Brick Owl eller Brickset, tilføjer den "-1" kun i den forespørgsel (siderne kræver det), uden at ændre det, du har gemt. Har nummeret intet tillæg, og findes sættet ikke med -1 (nogle sæt kom fra LEGO som -2 eller -3, fx med en anden æske), prøver appen -2, -3 og -4, skriver "Jeg fandt det som …-2" og husker det til næste gang.
 
 ## Kom i gang
 
