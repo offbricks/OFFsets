@@ -2,6 +2,8 @@
 
 A OFFbricks guarda a tua coleção de sets Lego no próprio telemóvel, tablet ou computador: sets, minifiguras, peças em falta e peças soltas em gavetas.
 
+**Número do set.** Escreve o número como quiseres: só o número (75192) ou com um sufixo (75192-1, 6000-2…). A app guarda-o assim, sem juntar nada. 75192 e 75192-1 contam como o mesmo set. Quando pergunta ao Rebrickable, ao BrickLink, ao Brick Owl ou ao Brickset, a app junta "-1" só nesse pedido (os sites precisam dele), sem mudar o que guardaste.
+
 ## Começar
 
 1. Abre a app no navegador e, no telemóvel, escolhe **Adicionar ao ecrã principal**. Passa a abrir como uma app normal e funciona sem internet.

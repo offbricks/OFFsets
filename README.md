@@ -733,3 +733,8 @@ As escolhas ficam guardadas para a vez seguinte.
 ## V8.8.2
 - Ficha da minifigura → "Em que sets aparece": tocar na imagem de um set mostra-a em grande (tocar outra vez fecha).
 - Nome **OFFbricks** em todo o lado: títulos de todas as páginas, botão "← OFFbricks", mensagens ("Definições do OFFbricks"…), manual (pt/en/da), nome no ecrã inicial (manifest e apple-mobile-web-app-title), cópia de segurança (`app:'OFFbricks'`, ficheiro `offbricks-AAAA-MM-DD.json` e `.csv`). As cópias antigas (`app:'OFFsets'`) continuam a importar-se (a importação não olha para esse campo). As chaves internas (`offsets.*` no localStorage, cache `offsets-…` do service worker) ficam iguais, para não perder dados.
+
+## V8.8.3
+- O número do set deixa de levar "-1" automático: guarda-se como foi escrito (`numClean`: só tira espaços). Pode ter -1, -2 ou outro sufixo à escolha. `normNum()` (que junta "-1" quando não há sufixo) fica só para comparar ("75192" = "75192-1") e para os pedidos ao Rebrickable, BrickLink, Brick Owl e Brickset, que precisam do sufixo (o Brick Owl, p. ex., não encontra "7635", só "7635-1").
+- Migração (uma vez, `offsets.mig883`): tira o "-1" final dos sets guardados (-2, -3… ficam). Cópias de segurança anteriores à V8.8.3 também perdem o "-1" ao importar; as novas ficam como estão. Importação de coleção do Rebrickable e "abrir no OFFbricks" a partir do OFFspares/OFFparts também sem "-1".
+- O número dos teus sets aparece em todo o lado tal como está guardado. Procurar na NET já não reescreve a caixa do número.
