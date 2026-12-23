@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planos · OFFbricks (pré-visualização)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#15171c);--card:light-dark(#fff,#1f232b);--ink:light-dark(#1b1b1b,#f1efe9);--mute:light-dark(#6a665e,#a5a29b);--line:light-dark(#e3ddd0,#2e333d);--y:#FFCF00;--r:#D01012;--b:#0055BF;--g:#237841}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Nunito,system-ui,sans-serif}
+header{background:var(--r);color:#fff;padding:22px 18px 56px;text-align:center}
+header h1{font:700 30px Fredoka,Nunito,sans-serif;margin:0}
+header p{margin:6px auto 0;max-width:520px;opacity:.95;font-weight:600}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 14px 40px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:-34px}
+.plan{position:relative;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px 18px 18px;display:flex;flex-direction:column}
+.plan h2{font:700 22px Fredoka,Nunito,sans-serif;margin:0}
+.plan .sub{color:var(--mute);font-weight:700;font-size:14px;margin-top:2px;min-height:20px}
+.price{font:700 38px Fredoka,Nunito,sans-serif;margin:14px 0 0;line-height:1}
+.price small{font:700 15px Nunito,sans-serif;color:var(--mute)}
+.note{font-size:14px;font-weight:700;margin-top:6px;min-height:40px;color:var(--mute)}
+.note b{color:var(--g)}
+ul{list-style:none;padding:0;margin:14px 0 18px;flex:1}
+li{padding:6px 0 6px 28px;position:relative;border-top:1px dashed var(--line);font-size:15px}
+li:first-child{border-top:0}
+li::before{content:"✓";position:absolute;left:4px;top:5px;font-weight:800;color:var(--g)}
+li.no{color:var(--mute)}
+li.no::before{content:"✕";color:var(--mute)}
+.btn{display:block;text-align:center;border-radius:14px;padding:12px;font:700 17px Fredoka,Nunito,sans-serif;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.plan.best{border-color:var(--y);box-shadow:0 0 0 3px var(--y)}
+.plan.best .btn{background:var(--b);border-color:var(--b);color:#fff}
+.tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--y);color:#1b1b1b;font:700 13px Fredoka,Nunito,sans-serif;padding:4px 12px;border-radius:999px;white-space:nowrap}
+.plan.life .btn{background:var(--r);border-color:var(--r);color:#fff}
+.keys{margin-top:22px;background:var(--card);border:2px solid var(--line);border-left:8px solid var(--y);border-radius:18px;padding:18px 18px 16px}
+.keys h3{font:700 20px Fredoka,Nunito,sans-serif;margin:0 0 6px}
+.keys p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:2px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px}
+.foot{text-align:center;color:var(--mute);font-size:13px;margin-top:18px}
+.prev{background:var(--y);color:#1b1b1b;text-align:center;font-weight:800;font-size:13px;padding:6px}
+</style>
+</head>
+<body>
+<div class="prev">Pré-visualização: esta página ainda não faz parte da app</div>
+<header>
+ <h1>Planos OFFbricks</h1>
+ <p>Começa de graça e passa a um plano quando a tua coleção crescer.</p>
+</header>
+<div class="wrap">
+ <div class="plans">
+  <div class="plan">
+   <h2>Grátis</h2>
+   <div class="sub">Para experimentar</div>
+   <div class="price">0 €</div>
+   <div class="note">Sem prazo</div>
+   <ul>
+    <li>Até 20 sets</li>
+    <li>Até 30 minifiguras</li>
+    <li>Até 100 peças no Armazém</li>
+    <li>Fichas completas e Armazém com gavetas</li>
+    <li class="no">Preços do BrickLink e do BrickOwl</li>
+    <li class="no">Procura das referências das minifiguras</li>
+    <li class="no">Preços de lançamento (Brickset)</li>
+    <li class="no">Cópia de segurança</li>
+   </ul>
+   <span class="btn">Começar grátis</span>
+  </div>
+  <div class="plan">
+   <h2>Mensal</h2>
+   <div class="sub">Tudo, mês a mês</div>
+   <div class="price">5,99 € <small>/ mês</small></div>
+   <div class="note">71,88 € por ano</div>
+   <ul>
+    <li>Sets, minifiguras e peças sem limite</li>
+    <li>Preços do BrickLink e do BrickOwl</li>
+    <li>Procura das referências das minifiguras</li>
+    <li>Preços de lançamento (Brickset)</li>
+    <li>Cópia de segurança</li>
+    <li>Cancelas quando quiseres</li>
+   </ul>
+   <span class="btn">Escolher mensal</span>
+  </div>
+  <div class="plan best">
+   <span class="tag">O mais escolhido</span>
+   <h2>Anual</h2>
+   <div class="sub">Tudo, um ano inteiro</div>
+   <div class="price">34,99 € <small>/ ano</small></div>
+   <div class="note">Cerca de 2,92 € por mês · <b>poupas mais de metade</b> em relação ao mensal</div>
+   <ul>
+    <li>Sets, minifiguras e peças sem limite</li>
+    <li>Preços do BrickLink e do BrickOwl</li>
+    <li>Procura das referências das minifiguras</li>
+    <li>Preços de lançamento (Brickset)</li>
+    <li>Cópia de segurança</li>
+    <li>Pagas uma vez por ano</li>
+   </ul>
+   <span class="btn">Escolher anual</span>
+  </div>
+  <div class="plan life">
+   <h2>Vitalício</h2>
+   <div class="sub">Pagas uma vez, é teu para sempre</div>
+   <div class="price">89,99 € <small>uma vez</small></div>
+   <div class="note">Fica mais barato do que o anual a partir de cerca de 2 anos e meio</div>
+   <ul>
+    <li>Sets, minifiguras e peças sem limite</li>
+    <li>Preços do BrickLink e do BrickOwl</li>
+    <li>Procura das referências das minifiguras</li>
+    <li>Preços de lançamento (Brickset)</li>
+    <li>Cópia de segurança</li>
+    <li>Todas as versões novas, sem pagar mais</li>
+   </ul>
+   <span class="btn">Escolher vitalício</span>
+  </div>
+ </div>
+
+ <div class="keys">
+  <h3>🔑 As tuas chaves</h3>
+  <p>Escolhe o plano que te der mais jeito, mensal, anual ou vitalício: em todos tens a app completa à tua espera! Só há um passo que é teu: para tudo funcionar a cem por cento, tens de pôr as tuas próprias chaves do Rebrickable, do BrickOwl, do Brickset e do BrickLink. São estas chaves que deixam a app ir buscar os preços, as referências das minifiguras e as fotos de cada set. É rápido de configurar e, depois disso, é só aproveitar a tua coleção ao máximo!</p>
+  <div class="chips"><span class="chip">Rebrickable</span><span class="chip">BrickOwl</span><span class="chip">Brickset</span><span class="chip">BrickLink</span></div>
+ </div>
+ <p class="foot">Preços com IVA incluído · © 2026 OFFbricks</p>
+</div>
+</body>
+</html>
